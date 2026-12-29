@@ -64,7 +64,18 @@ header{height:46px;display:grid;grid-template-columns:1fr auto 1fr;align-items:c
 #marked-download{flex-shrink:0}
 #looks{width:min(1080px,94vw);max-height:90vh;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 30px}#looks::backdrop{background:#000a}#looks form{float:right}#looks h2,#looks h3{margin:0 0 12px}#looks h3{color:var(--accent)}#looks section{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}#looks p{color:var(--sub);font-size:15px}#looks article div{display:flex;align-items:center;gap:10px;font-size:15px;padding:7px 0;border-top:1px solid var(--line)}#looks i{width:24px;height:24px;border-radius:50%;border:1px solid #8886}#looks code{margin-left:auto;color:var(--sub);font-size:13px}
 .chapter:has(.color-progress){grid-template-columns:27px minmax(0,1fr) auto}.color-progress{color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums}
-#looks summary{cursor:pointer;color:var(--accent);padding:12px 0;border-top:1px solid var(--line)}#looks details h3{font-size:17px}#looks details section{gap:12px 32px}</style>
+#looks summary{cursor:pointer;color:var(--accent);padding:12px 0;border-top:1px solid var(--line)}#looks details h3{font-size:17px}#looks details section{gap:12px 32px}
+body.focus-read header,body.focus-read #reader aside,body.focus-read .reading>.bar,
+body.focus-read .reading>.edition-tools,body.focus-read .reading>.controls,
+body.focus-read .page-caption{display:none}
+body.focus-read #reader,body.focus-read #reader:not(.art-only){
+  height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)
+}
+body.focus-read .reading{grid-template-rows:minmax(0,1fr)}
+body.focus-read .reading>.stage{grid-row:1;padding:0;outline:none}
+.stage{cursor:pointer;touch-action:manipulation}
+.stage img{user-select:none;-webkit-user-drag:none}
+</style>
 </head>
 <body>
 <header>
@@ -76,14 +87,14 @@ header{height:46px;display:grid;grid-template-columns:1fr auto 1fr;align-items:c
 <main id="reader" aria-label="Читалка">
   <aside aria-label="Оглавление"><div class="side-head"><h2>Главы</h2><p id="total"></p><input id="search" type="search" placeholder="Номер или название" aria-label="Поиск главы"></div><nav id="chapter-list" aria-label="Список глав"></nav></aside>
   <section class="reading" aria-label="Страница манги">
-    <div class="bar"><div class="location" id="location"></div><div class="bar-actions"><a id="art-flag" href="#color" hidden>Цветная страница ↗</a><a id="in-chapter" class="open-gallery" hidden>В главе ↗</a><button id="fit" type="button" title="Увеличить страницу по ширине">Крупнее</button></div></div>
+    <div class="bar"><div class="location" id="location"></div><div class="bar-actions"><button id="hide-tools" type="button">Скрыть</button><a id="art-flag" href="#color" hidden>Цветная страница ↗</a><a id="in-chapter" class="open-gallery" hidden>В главе ↗</a><button id="fit" type="button" title="Увеличить страницу по ширине">Крупнее</button></div></div>
     <div class="edition-tools" id="edition-tools" hidden>
       <label>Режим <select id="edition-mode"><option value="single">Чтение</option><option value="classic">Рядом</option><option value="overlay">Наложение</option></select></label>
       <label id="edition-variant-control">Версия <select id="edition-variant"><option value="original">Оригинал</option><option value="color" id="current-version">Цветная</option><option value="first" id="first-version">Первая раскраска</option></select></label>
       <label id="compare-control" hidden>Сравнить <select id="compare-pair"><option value="first-color">Первую и новую</option><option value="original-color">Оригинал и новую</option><option value="original-first">Оригинал и первую</option></select></label>
       <div id="edition-opacity-control" hidden><label for="edition-opacity">Непрозрачность</label><input id="edition-opacity" type="range" min="0" max="100" value="50"><output id="edition-opacity-value" for="edition-opacity">50%</output></div>
     </div>
-    <div class="stage" id="stage">
+    <div class="stage" id="stage" tabindex="0" aria-label="По краям — перелистнуть, по центру или Escape — показать или скрыть меню">
       <p id="color-note" role="status" hidden>Цветная копия этой страницы недоступна.</p>
       <div class="pages" id="pages" data-edition="single">
         <div class="page-pane">
@@ -163,27 +174,58 @@ function updateImage(img, url) {
 }
 let singleFallback = null;
 const nearPages = new Map();
-function warmNeighbors() {
-  const keep = new Set();
-  if (currentColorImage === $('page-color-single')) {
-    for (const step of [1, -1]) {
-      const pos = seek(active.c, active.p, step);
-      if (!pos) continue;
-      const chapter = chapters[pos.c];
-      if (!canReadInColor(chapter, pos.p)) continue;
-      const first = editionVariant === 'first' && chapter.firstPages?.includes(pos.p);
-      const url = colorPath(chapter, pos.p, first ? 'first' : 'color');
-      keep.add(url);
-      if (nearPages.has(url)) continue;
-      const image = new Image();
-      image.fetchPriority = 'low';
-      image.src = url;
-      nearPages.set(url, image);
-      image.decode().catch(() => nearPages.delete(url));
-    }
+const keep = new Set();
+let waiting = [];
+let loading = 0;
+function pumpPages() {
+  if (document.hidden || $('reader').hidden) return;
+  while (loading < 3 && waiting.length) {
+    const url = waiting.shift();
+    if (nearPages.has(url)) continue;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.decoding = 'async';
+    nearPages.set(url, image);
+    loading++;
+    image.onload = image.onerror = event => {
+      image.onload = image.onerror = null;
+      loading--;
+      if ((event.type === 'error' || !keep.has(url)) && nearPages.get(url) === image) nearPages.delete(url);
+      pumpPages();
+    };
+    image.src = url;
   }
-  for (const key of nearPages.keys()) if (!keep.has(key)) nearPages.delete(key);
 }
+function warmNeighbors() {
+  keep.clear();
+  if (!activeArt && !$('reader').hidden) {
+    const add = ({c, p}) => {
+      const ch = chapters[c];
+      const color = canReadInColor(ch, p);
+      const first = color && ch.firstPages?.includes(p);
+      const versions = !color ? ['original'] : editionMode === 'single'
+        ? [editionVariant === 'first' && !first ? 'color' : editionVariant]
+        : (first ? comparePair : 'original-color').split('-');
+      for (const version of versions) {
+        keep.add(version === 'original' ? imagePath(ch, p) : colorPath(ch, p, version));
+      }
+    };
+    const previous = seek(active.c, active.p, -1);
+    let pos = active;
+    const limit = navigator.connection?.saveData ? 2 : 120;
+    for (let i = 0; i < limit; i++) {
+      pos = seek(pos.c, pos.p, 1);
+      if (!pos || pos.c > active.c + 2) break;
+      add(pos);
+      if (i === 1 && previous) add(previous);
+    }
+    if (previous) add(previous);
+  }
+  for (const [url, image] of nearPages) if (!keep.has(url) && !image.onload) nearPages.delete(url);
+  waiting = [...keep].filter(url => !nearPages.has(url));
+  pumpPages();
+}
+document.addEventListener('visibilitychange', pumpPages);
 function showPageImages() {
   const original = $('page-image');
 
@@ -443,6 +485,8 @@ function draw() {
   const art = activeArt ? data.artworks[activeArt - 1] : null;
   $('reader').classList.toggle('art-only', Boolean(art));
   $('reader').hidden = gallery || archiveGallery;
+  setReadingFocus(!$('reader').hidden);
+  if ($('reader').hidden) warmNeighbors();
   $('archive-gallery').hidden = !archiveGallery;
   $('archive-tab').setAttribute('aria-current', archiveGallery ? 'page' : 'false');
   $('gallery').hidden = !gallery;
@@ -502,6 +546,18 @@ for (const id of ['page-image', 'page-color-single', 'page-color-classic', 'page
   $(id).onload = showPageImages;
   $(id).onerror = showPageImages;
 }
+function setReadingFocus(enabled) {
+  document.body.classList.toggle('focus-read', enabled);
+  if (!enabled) highlight(false);
+}
+$('stage').addEventListener('click', event => {
+  if (event.target.closest('button, a, input, select')) return;
+  const bounds = $('stage').getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width;
+  if (x < .30 || x > .70) turn(x < .30 ? -1 : 1);
+  else setReadingFocus(!document.body.classList.contains('focus-read'));
+});
+$('hide-tools').onclick = () => setReadingFocus(true);
 $('prev').onclick = () => turn(-1);
 $('next').onclick = () => turn(1);
 $('jump').onsubmit = event => {
@@ -513,6 +569,10 @@ $('search').oninput = buildChapters;
 window.addEventListener('hashchange', draw);
 window.addEventListener('keydown', event => {
   if ($('looks').open) return;
+  if (!$('reader').hidden && event.key === 'Escape') {
+    setReadingFocus(!document.body.classList.contains('focus-read'));
+    return;
+  }
   if ($('reader').hidden || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
   const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
