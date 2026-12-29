@@ -129,7 +129,11 @@ const make = (tag, name, text) => {
 const readSetting = key => { try { return localStorage.getItem('asuperu:' + key); } catch { return null; } };
 const saveSetting = (key, value) => { try { localStorage.setItem('asuperu:' + key, value); } catch {} };
 const link = (c, p) => '#read/' + chapters[c].volume + '/' + chapters[c].chapter + '/' + p;
-const imagePath = (chapter, page) => chapter.folder + '/' + encodeURIComponent(chapter.pages[page - 1]);
+const imagePath = (chapter, page) => {
+  const path = chapter.folder + '/' + encodeURIComponent(chapter.pages[page - 1]);
+  if (!chapter.colorPages.includes(page) || artworks.has(chapter.volume + ':' + chapter.chapter + ':' + page)) return path;
+  return 'https://raw.githubusercontent.com/RaMoonMilk/asuperu-kanojo/33003154aa3f327f5e222c5f7a3b440f32973c78/' + path;
+};
 const canReadInColor = (chapter, page) => chapter.colorPages?.includes(page) ?? false;
 const colorPath = (ch,p) => ch.folder + '/color/' + ch.pages[p-1];
 const index = new Map(chapters.map((chapter, c) => [chapter.volume + ':' + chapter.chapter, c]));
