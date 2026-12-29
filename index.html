@@ -169,39 +169,81 @@ function applyOpacity() {
   $('edition-opacity-value').value = editionOpacity + '%';
   $('pages').style.setProperty('--color-opacity', editionOpacity / 100);
 }
+const pageTimers = new WeakMap();
+function useMirror(img, url) {
+  if (location.hostname !== 'ramoonmilk.github.io' || !url?.startsWith('pages/') ||
+      img.getAttribute('src') !== url) return false;
+  clearTimeout(pageTimers.get(img));
+  img.src = 'https://raw.githubusercontent.com/RaMoonMilk/asuperu-kanojo/main/' + url;
+  return true;
+}
 function updateImage(img, url) {
+  if (img.getAttribute('src') === url) return;
+  clearTimeout(pageTimers.get(img));
   if (url === null) {
     if (img.hasAttribute('src')) img.removeAttribute('src');
     return;
   }
-  if (img.getAttribute('src') !== url) img.src = url;
+  img.src = url;
+  if (location.hostname === 'ramoonmilk.github.io' && url.startsWith('pages/')) {
+    pageTimers.set(img, setTimeout(() => {
+      if (!img.complete) useMirror(img, url);
+    }, 10000));
+  }
 }
 let singleFallback = null;
 const nearPages = new Map();
 const keep = new Set();
 let waiting = [];
-let loading = 0;
+const pendingPages = new Map();
+const retries = new Map();
+const immediate = new Set();
+
+function preparePage(image) {
+  image.fetchPriority = 'auto';
+  image.decode?.().catch(() => {}); // Браузер повторит декодирование при показе.
+}
 function pumpPages() {
   if (document.hidden || $('reader').hidden) return;
-  while (loading < 3 && waiting.length) {
+  while (pendingPages.size < 3 && waiting.length) {
     const url = waiting.shift();
-    if (nearPages.has(url)) continue;
+    if (!keep.has(url) || nearPages.has(url) || retries.get(url)) continue;
     const image = new Image();
-    image.fetchPriority = 'low';
+    image.fetchPriority = immediate.has(url) ? 'auto' : 'low';
     image.decoding = 'async';
     nearPages.set(url, image);
-    loading++;
-    image.onload = image.onerror = event => {
+    const finish = outcome => {
+      if (pendingPages.get(url) !== finish) return;
+      clearTimeout(timeout);
       image.onload = image.onerror = null;
-      loading--;
-      if ((event.type === 'error' || !keep.has(url)) && nearPages.get(url) === image) nearPages.delete(url);
+      pendingPages.delete(url);
+      if (outcome === 'load') {
+        retries.delete(url);
+        if (immediate.has(url)) preparePage(image);
+      } else {
+        nearPages.delete(url);
+        image.removeAttribute('src');
+        if (outcome === 'cancel') return;
+        if (keep.has(url) && !retries.has(url)) {
+          retries.set(url, setTimeout(() => {
+            retries.set(url, null);
+            waiting.unshift(url);
+            pumpPages();
+          }, 600));
+        }
+      }
       pumpPages();
     };
+    pendingPages.set(url, finish);
+    const timeout = setTimeout(() => finish('timeout'), 15000);
+    image.onload = () => finish('load');
+    image.onerror = () => finish('error');
     image.src = url;
   }
 }
 function warmNeighbors() {
   keep.clear();
+  immediate.clear();
   if (!activeArt && !$('reader').hidden) {
     const add = ({c, p}) => {
       const ch = chapters[c];
@@ -221,15 +263,38 @@ function warmNeighbors() {
       pos = seek(pos.c, pos.p, 1);
       if (!pos || pos.c > active.c + 2) break;
       add(pos);
+      if (i < 2) for (const url of keep) immediate.add(url);
       if (i === 1 && previous) add(previous);
     }
     if (previous) add(previous);
   }
-  for (const [url, image] of nearPages) if (!keep.has(url) && !image.onload) nearPages.delete(url);
+  for (const [url, timer] of retries) {
+    if (keep.has(url)) continue;
+    clearTimeout(timer);
+    retries.delete(url);
+  }
+  for (const [url, image] of nearPages) {
+    if (!keep.has(url)) {
+      pendingPages.get(url)?.('cancel');
+      nearPages.delete(url);
+    } else if (immediate.has(url)) {
+      if (pendingPages.has(url)) image.fetchPriority = 'auto';
+      else preparePage(image);
+    }
+  }
   waiting = [...keep].filter(url => !nearPages.has(url));
   pumpPages();
 }
 document.addEventListener('visibilitychange', pumpPages);
+window.addEventListener('online', () => {
+  for (const timer of retries.values()) clearTimeout(timer);
+  retries.clear();
+  warmNeighbors();
+  for (const id of pageImageIds) {
+    const img = $(id);
+    if (img.getAttribute('src') && img.complete && !img.naturalWidth) img.src = img.getAttribute('src');
+  }
+});
 function showPageImages() {
   const original = $('page-image');
 
@@ -546,9 +611,15 @@ function turn(delta) {
   const target = seek(active.c, active.p, delta);
   if (target) location.hash = link(target.c, target.p);
 }
-for (const id of ['page-image', 'page-color-single', 'page-color-classic', 'page-overlay']) {
-  $(id).onload = showPageImages;
-  $(id).onerror = showPageImages;
+const pageImageIds = ['page-image', 'page-color-single', 'page-color-classic', 'page-overlay'];
+for (const id of pageImageIds) {
+  const img = $(id);
+  img.onload = showPageImages;
+  img.onerror = () => {
+    const url = img.getAttribute('src');
+    if (!url || !img.complete || img.naturalWidth) return;
+    if (!useMirror(img, url)) showPageImages();
+  };
 }
 function setReadingFocus(enabled) {
   document.body.classList.toggle('focus-read', enabled);
