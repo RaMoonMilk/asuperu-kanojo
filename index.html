@@ -482,7 +482,7 @@ body.focus-read #editor{display:none}
     </ul>
   </div>
 </div>
-</template><script src="pages/happiness/chapters.js?v=vol1-173"></script>
+</template><script src="pages/happiness/chapters.js?v=twilight-1"></script>
 <script>
 const book = new URLSearchParams(location.search).get('manga') === 'happiness' ? 'happiness' : 'asuperu';
 const editing = book === 'happiness' && (location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
@@ -523,7 +523,7 @@ const imagePath = (chapter, page) => {
 const hasColorVersion = (chapter, page) => chapter.colorPages?.includes(page) ?? false;
 const canReadInColor = (chapter, page) => hasColorVersion(chapter, page) || chapter.originalColorPages?.includes(page);
 const colorPath = (chapter, page) => chapter.colorFolder
-  ? chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg?v=vol1-173'
+  ? chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg?v=twilight-1'
   : chapter.folder + '/color/' + chapter.pages[page - 1];
 const index = new Map(chapters.map((chapter, c) => [chapter.volume + ':' + chapter.chapter, c]));
 const artworks = new Map(data.artworks.map(art => [art.volume + ':' + art.chapter + ':' + art.page, art]));
