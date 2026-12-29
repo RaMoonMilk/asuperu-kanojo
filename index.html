@@ -2,7 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Манга">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#151615">
 <title>Asuperu Kanojo · Читалка</title>
 <style>
 :root{color-scheme:dark;--canvas:#151615;--panel:#1b1c1b;--over:#242624;--line:#343734;--ink:#efeee8;--sub:#afafa6;--accent:#eed49a;--accent-ink:#292216;--stage:#111211}
@@ -74,6 +80,8 @@ body.focus-read #reader,body.focus-read #reader:not(.art-only){
 body.focus-read .reading{grid-template-rows:minmax(0,1fr)}
 body.focus-read .reading>.stage{grid-row:1;padding:0;outline:none}
 .stage{cursor:pointer;touch-action:manipulation}
+.stage,.mobile-ui,.controls .turn{-webkit-tap-highlight-color:transparent}
+.reading #stage:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .stage img{user-select:none;-webkit-user-drag:none}
 #library{max-width:960px;margin:auto;padding:clamp(24px,6vw,74px) 24px}
 #library h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;margin:0 0 28px}
@@ -96,6 +104,70 @@ body.in-library header{display:flex;justify-content:flex-end;height:46px}
 #mark-color[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
 body.focus-read #editor{display:none}
 @media(max-width:640px){#edit-label{display:none}#editor{padding:4px;justify-content:center;font-size:13px}.gallery-intro{flex-wrap:wrap}header .tabs{overflow-x:auto}}
+.mobile-ui,#sheet{display:none}
+@media(max-width:700px), (pointer:coarse) and (max-height:540px){
+  body{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+    padding:var(--top) env(safe-area-inset-right) var(--bottom) env(safe-area-inset-left);
+    --accent:#ffb596;--stage:#161617;--panel:#212123;--over:#303034;--sub:#bfbcc0}
+  :root[data-theme=light] body{--accent:#aa4228;--stage:#f6f4f0;--panel:#fff;--over:#f2efeb;--sub:#6b6662}
+  body:has(#reader:not([hidden])){background:var(--stage)}
+  body:has(#reader:not([hidden])) header,#reader aside,.reading>.bar,.reading>.controls,
+  .reading>.edition-tools,.reading>#editor,.reading .page-caption{display:none}
+  #reader,#reader:not(.art-only),#reader.art-only,body.focus-read #reader:not(.art-only),body.focus-read #reader.art-only{
+    height:calc(100dvh - var(--top) - var(--bottom));grid-template: minmax(0,1fr) / minmax(0,1fr)}
+  .reading{background:var(--stage);grid-template:52px minmax(0,1fr) 82px / minmax(0,1fr)}
+  .reading>.stage{grid-row:2;padding:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;outline:none}
+  .stage img{-webkit-touch-callout:none}
+  body:not(.focus-read) .mobile-ui{display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
+  .mobile-ui button,.mobile-ui a,#sheet button,#sheet a{border:0;min-height:44px;min-width:44px;display:flex;
+    justify-content:center;align-items:center;padding:0;background:transparent;color:var(--ink);border-radius:12px}
+  .mobile-ui :is(button,a):active,#sheet :is(button,a):active{background:var(--over)}
+  .mobile-ui svg,#sheet svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #mobile-title{flex:1;font-weight:700;font-size:16px;letter-spacing:-.45px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dock{display:none}
+  body:not(.focus-read) #dock{display:grid;grid-template-columns:44px 1fr 44px;grid-template-rows:28px 44px;
+    gap:0 12px;padding:0 16px 10px;font-size:15px;font-variant-numeric:tabular-nums}
+  #scrub{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent);height:28px;background:none;border:none}
+  #dock #chapters-button{gap:9px;justify-self:center;padding:0 14px;font-weight:600;font-size:15px}
+  #position{color:var(--sub);font-weight:500;font-size:14px}
+  #chapters-button svg{width:16px;color:var(--accent)}
+  #sheet[open]{display:flex;flex-direction:column;margin:auto auto 0;width:min(100%,580px);max-width:100%;
+    max-height:85dvh;padding:10px 18px calc(18px + var(--bottom));border:0;border-radius:24px 24px 0 0;
+    background:var(--panel);color:var(--ink);font-size:16px;overscroll-behavior:contain}
+  #sheet::backdrop{background:#0007}
+  #sheet .sheet-head,#sheet .options>*{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #sheet .sheet-head{font-size:21px;letter-spacing:-.6px;padding-left:4px;margin-bottom:8px}
+  #sheet .options{display:grid;gap:4px;overflow:auto}
+  #sheet .options>:is(button,a){padding:0 6px;font-size:16px}
+  #sheet .options>:is(button,a)::after{content:"›";color:var(--sub);font-size:22px}
+  #sheet .edition-tools{display:grid;padding:0 6px 10px;gap:6px;font-size:16px}
+  #sheet .edition-tools label{justify-content:space-between;width:100%}
+  #sheet .edition-tools{grid-template-columns:minmax(0,1fr)}
+  #sheet .edition-tools select{width:61%;min-width:0}
+  #sheet .sheet-head button{background:var(--over);border-radius:50%;min-width:36px;min-height:36px}
+  #sheet .sheet-head svg{width:18px;height:18px}
+  #sheet .sheet-head button:focus:not(:focus-visible){outline:none}
+  #scrub{-webkit-appearance:none;appearance:none}
+  #scrub::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--percent),var(--line) var(--percent))}
+  #scrub::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--accent)}
+  #scrub:active::-webkit-slider-thumb{transform:scale(1.3)}
+  #scrub::-moz-range-track{height:3px;background:var(--line)}
+  #scrub::-moz-range-progress{background:var(--accent)}
+  #sheet select,#sheet input{font-size:16px;border:none;background:var(--over);min-height:42px;padding-inline:12px}
+  #sheet aside{border:none;overflow:hidden}
+  #sheet .side-head{padding:0 0 12px}
+  #sheet :is(h2,#total){display:none}
+  #sheet #chapter-list{display:block;padding:0;overscroll-behavior:contain}
+  #sheet .volume{margin:20px 6px 6px;font-size:13px;letter-spacing:.4px}
+  #sheet .chapter{display:grid;grid-template-columns:35px 1fr auto;padding:8px 10px;min-height:48px;font-size:16px}
+  #sheet .chapter[aria-current=true]{color:var(--accent);background:var(--over);box-shadow:none}
+  #sheet .chapter b{font-size:14px}
+  @media(max-height:540px){
+    .reading{grid-template-rows:44px minmax(0,1fr) 52px}
+    body:not(.focus-read) #dock{grid-template:44px / 44px 1fr auto 44px;padding:0 12px;gap:6px}
+    #scrub{grid-column:2;grid-row:1}
+  }
+}
 </style>
 </head>
 <body>
@@ -108,12 +180,12 @@ body.focus-read #editor{display:none}
   <h1>Оглавление</h1>
   <div class="shelf">
     <a class="book" href="?manga=asuperu#read" data-book="asuperu">
-      <img src="pages/001/001.webp" alt="">
+      <img loading="lazy" src="pages/001/001.webp" alt="">
       <strong>Трудная девушка</strong><small>100 глав · Оригинал и раскраска</small>
       <span>Начать чтение →</span>
     </a>
     <a class="book" href="?manga=happiness#read" data-book="happiness">
-      <img src="pages/happiness/cover.jpg" alt="">
+      <img loading="lazy" src="pages/happiness/cover.jpg" alt="">
       <strong>Счастье</strong><small>50 глав · Первая глава в цвете · 18+</small>
       <span>Начать чтение →</span>
     </a>
@@ -123,6 +195,11 @@ body.focus-read #editor{display:none}
 <main id="reader" aria-label="Читалка">
   <aside aria-label="Оглавление"><div class="side-head"><h2>Главы</h2><p id="total"></p><input id="search" type="search" placeholder="Номер или название" aria-label="Поиск главы"></div><nav id="chapter-list" aria-label="Список глав"></nav></aside>
   <section class="reading" aria-label="Страница манги">
+    <div class="mobile-ui">
+      <a href="#library" aria-label="Книги"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></a>
+      <button id="mobile-title" aria-label="Скрыть панели чтения"></button>
+      <button id="preferences" aria-label="Настройки чтения"><svg viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg></button>
+    </div>
     <div class="bar"><div class="location" id="location"></div><div class="bar-actions"><button id="hide-tools" type="button">Скрыть</button><a id="art-flag" href="#color" hidden>Цветная страница ↗</a><a id="in-chapter" class="open-gallery" hidden>В главе ↗</a><button id="fit" type="button" title="Увеличить страницу по ширине">Крупнее</button></div></div>
     <div class="edition-tools" id="edition-tools" hidden>
       <label>Режим <select id="edition-mode"><option value="single">Чтение</option><option value="classic" selected>Рядом</option><option value="overlay">Наложение</option></select></label>
@@ -135,7 +212,7 @@ body.focus-read #editor{display:none}
       <button id="mark-color" type="button">Отметить цветной</button>
       <button id="archive-page" type="button" title="Скрыть из чтения. Вернуть можно в архиве">В архив</button>
     </div>
-    <div class="stage" id="stage" tabindex="0" aria-label="По краям — перелистнуть, по центру или Escape — показать или скрыть меню">
+    <div class="stage" id="stage" tabindex="0" aria-label="Сверху или Escape — показать или скрыть меню, слева — назад, по центру и справа — вперёд">
       <p id="color-note" role="status" hidden>Цветная копия этой страницы недоступна.</p>
       <div class="pages" id="pages" data-edition="single">
         <div class="page-pane">
@@ -156,9 +233,25 @@ body.focus-read #editor{display:none}
         </div>
       </div>
     </div>
-    <div class="controls"><button class="turn" id="prev" type="button">← Назад</button><form class="page-controls" id="jump"><label for="page-number">Страница</label><input id="page-number" type="number" min="1" required><span id="page-total"></span><button type="submit">Перейти</button></form><button class="turn" id="next" type="button">Дальше →</button></div>
+    <div class="mobile-ui" id="dock">
+      <input type="range" id="scrub" min="1" aria-label="Страница">
+      <button id="back-page" aria-label="Предыдущая страница"><svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></svg></button>
+      <button id="chapters-button"><span id="chapter-name"></span><span id="position"></span><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
+      <button id="forward-page" aria-label="Следующая страница"><svg viewBox="0 0 24 24"><path d="m13 5 7 7-7 7M4 12h16"/></svg></button>
+    </div>
+    <div class="controls"><button class="turn" id="prev" type="button">← Назад</button><form class="page-controls" id="jump"><label for="page-number">Страница</label><input id="page-number" aria-label="Страница" inputmode="numeric" type="number" min="1" required><span id="page-total"></span><button type="submit">Перейти</button></form><button class="turn" id="next" type="button">Дальше →</button></div>
   </section>
 </main>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head"><strong id="sheet-title"></strong><button id="close-sheet" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="options" hidden>
+    <button id="mobile-fit"></button>
+    <button id="mobile-theme"></button>
+    <button id="mobile-looks">Образы</button>
+    <a href="#color" id="mobile-colors">Цветные страницы</a>
+    <a id="mobile-return">К странице главы</a>
+  </div>
+</dialog>
 <main id="gallery" hidden>
   <div class="gallery-intro"><div><h1>Цветные страницы</h1><p>Открой любую карточку и листай цветные страницы стрелками.</p></div><a class="open-gallery" href="#art/1">Листать цветные →</a></div>
   <div class="grid" id="art-grid"></div>
@@ -484,6 +577,13 @@ body.focus-read #editor{display:none}
 </div>
 </template><script src="pages/happiness/chapters.js?v=twilight-1"></script>
 <script>
+const phone = matchMedia('(max-width:700px), (pointer:coarse) and (max-height:540px)');
+if (location.search === '?resume' && !location.hash) {
+  try {
+    const last = localStorage.getItem('reader:last');
+    history.replaceState(null, '', './' + (last === 'happiness' ? '?manga=happiness#read' : last === 'asuperu' ? '#read' : '#library'));
+  } catch {}
+}
 const book = new URLSearchParams(location.search).get('manga') === 'happiness' ? 'happiness' : 'asuperu';
 const editing = book === 'happiness' && (location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
 const data = book === 'happiness' ? window.happinessData : JSON.parse(document.getElementById('reader-data').textContent);
@@ -533,7 +633,7 @@ let selectedChapter;
 let activeArt = 0;
 const editionModes = new Set(['single', 'classic', 'overlay']);
 const savedEditionMode = readSetting('edition-mode');
-let editionMode = editionModes.has(savedEditionMode) ? savedEditionMode : 'classic';
+let editionMode = editionModes.has(savedEditionMode) ? savedEditionMode : phone.matches ? 'single' : 'classic';
 let editionVariant = readSetting('edition-variant') || 'color';
 const validPairs = ['first-color', 'original-color', 'original-first'];
 let comparePair = readSetting('compare-pair');
@@ -636,7 +736,7 @@ function warmNeighbors() {
     };
     const previous = seek(active.c, active.p, -1);
     let pos = active;
-    const limit = navigator.connection?.saveData ? 2 : 120;
+    const limit = navigator.connection?.saveData ? 2 : phone.matches ? 6 : 120;
     for (let i = 0; i < limit; i++) {
       pos = seek(pos.c, pos.p, 1);
       if (!pos || pos.c > active.c + 2) break;
@@ -891,6 +991,7 @@ if (editing) {
 const dark = matchMedia('(prefers-color-scheme: dark)');
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#151615' : '#eeeee9';
   $('theme').textContent = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
 }
 setTheme(readSetting('theme') || (dark.matches ? 'dark' : 'light'));
@@ -929,6 +1030,7 @@ function buildChapters() {
     const a = make('a', 'chapter');
     a.href = link(c, 1);
     a.dataset.index = String(c);
+    a.onclick = () => { if (sheet.open) closeSheet(); };
     a.append(make('b', '', chapter.chapter), make('span', '', chapter.title || 'Глава ' + chapter.chapter));
     if (chapter.colorPages?.length || chapter.originalColorPages?.length) {
       const visible = chapter.pages.map((_, i) => i + 1).filter(p => !isArchived(c, p));
@@ -1017,6 +1119,7 @@ function drawArchive() {
   $('archive-gallery').scrollTop = scroll;
 }
 function draw() {
+  const enteringReader = $('reader').hidden || !$('page-number').value;
   const library = location.hash === '#library' || (!location.hash && !new URLSearchParams(location.search).has('manga'));
   document.body.classList.toggle('in-library', library);
   $('library').hidden = !library;
@@ -1057,6 +1160,7 @@ function draw() {
     if (!$('art-grid').childElementCount) buildGallery();
     return;
   }
+  if (enteringReader && phone.matches) setReadingFocus(true);
   const route = location.hash === '#read' || !location.hash
     ? readSetting('position') || '' : location.hash;
   const match = route.match(/^#(?:read|review)\/([^/]+)\/([^/]+)\/(\d+)$/);
@@ -1068,7 +1172,8 @@ function draw() {
   if (editing) updateEditor(c,p);
   if (!art) {
     saveSetting('position', link(c, p));
-    if (match && route === location.hash && route !== link(c, p)) location.replace(link(c, p));
+    try { localStorage.setItem('reader:last', book); } catch {}
+    if (location.hash !== link(c,p)) history.replaceState(null, '', link(c,p));
   }
   const title = 'Том ' + chapter.volume + ' · Глава ' + chapter.chapter;
   $('location').replaceChildren(document.createTextNode(title + ' '), make('span', '', chapter.title ? '· ' + chapter.title : ''));
@@ -1087,8 +1192,15 @@ function draw() {
   $('page-number').max = last;
   $('page-number').value = art ? activeArt : p;
   $('page-total').textContent = '/ ' + last;
+  $('mobile-title').textContent = $('book-title').textContent;
+  $('chapter-name').textContent = art ? 'Галерея' : 'Глава ' + chapter.chapter;
+  $('scrub').max = last;
+  $('scrub').value = activeArt || p;
+  syncScrub();
   $('prev').disabled = art ? activeArt === 1 : !seek(c, p, -1);
   $('next').disabled = art ? activeArt === last : !seek(c, p, 1);
+  $('back-page').disabled = $('prev').disabled;
+  $('forward-page').disabled = $('next').disabled;
   if (!art) highlight(true);
 }
 function turn(delta) {
@@ -1097,7 +1209,9 @@ function turn(delta) {
     if (target >= 1 && target <= data.artworks.length) location.hash = '#art/' + target;
     return;
   }
-  const target = seek(active.c, active.p, delta);
+  const pending = location.hash.match(/^#read\/([^/]+)\/([^/]+)\/(\d+)$/);
+  const c = pending && index.get(pending[1] + ':' + pending[2]);
+  const target = pending && c != null ? seek(c, Number(pending[3]), delta) : seek(active.c, active.p, delta);
   if (target) location.hash = link(target.c, target.p);
 }
 const pageImageIds = ['page-image', 'page-color-single', 'page-color-classic', 'page-overlay'];
@@ -1112,16 +1226,94 @@ for (const id of pageImageIds) {
 }
 function setReadingFocus(enabled) {
   document.body.classList.toggle('focus-read', enabled);
-  if (!enabled) highlight(false);
+  if (!enabled) highlight(phone.matches && !$('reader').hidden);
 }
-$('stage').addEventListener('click', event => {
+let swipe;
+let suppressTap = false;
+const stage = $('stage');
+const zoomed = () => (window.visualViewport?.scale || 1) > 1.02;
+stage.addEventListener('touchstart', event => {
+  suppressTap = event.touches.length !== 1 || zoomed();
+  swipe = suppressTap ? null : event.touches[0];
+}, {passive:true});
+stage.addEventListener('touchcancel', () => { swipe = null; suppressTap = true; });
+stage.addEventListener('touchend', event => {
+  const start = swipe;
+  swipe = null;
+  if (!start || zoomed() || event.touches.length) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  if (Math.hypot(dx, dy) > 12) suppressTap = true;
+  if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.6)) turn(dx < 0 ? 1 : -1);
+}, {passive:true});
+stage.addEventListener('mousedown', event => {
+  if (event.sourceCapabilities?.firesTouchEvents === false) suppressTap = false;
+});
+const sheet = $('sheet');
+const options = sheet.querySelector('.options');
+const chapterNav = document.querySelector('#reader aside');
+function closeSheet() {
+  sheet.close();
+  $('reader').prepend(chapterNav);
+  $('editor').before($('edition-tools'));
+}
+function syncOptions() {
+  $('mobile-fit').textContent = widthMode ? 'Вместить страницу' : 'По ширине экрана';
+  $('mobile-theme').textContent = $('theme').textContent;
+  $('mobile-colors').hidden = !data.artworks.length;
+  $('mobile-return').hidden = !activeArt;
+  $('mobile-return').href = $('in-chapter').href;
+}
+$('preferences').onclick = () => {
+  $('sheet-title').textContent = 'Чтение';
+  options.hidden = false;
+  options.prepend($('edition-tools'));
+  syncOptions();
+  sheet.showModal();
+};
+$('chapters-button').onclick = () => {
+  if (activeArt) { location.hash = '#color'; return; }
+  $('sheet-title').textContent = 'Главы';
+  options.hidden = true;
+  sheet.append(chapterNav);
+  sheet.showModal();
+  highlight(true);
+};
+$('close-sheet').onclick = closeSheet;
+sheet.oncancel = closeSheet;
+sheet.onclick = event => { if (event.clientY < sheet.getBoundingClientRect().top) closeSheet(); };
+phone.addEventListener('change', closeSheet);
+window.addEventListener('hashchange', () => { if (sheet.open) closeSheet(); });
+$('mobile-theme').onclick = () => { $('theme').click(); syncOptions(); };
+$('mobile-fit').onclick = () => { $('fit').click(); closeSheet(); };
+$('mobile-looks').onclick = () => { closeSheet(); $('looks').showModal(); };
+$('back-page').onclick = () => turn(-1);
+$('forward-page').onclick = () => turn(1);
+function syncScrub() {
+  const slider = $('scrub');
+  const fraction = (slider.valueAsNumber - 1) / Math.max(1, slider.max - 1);
+  slider.style.setProperty('--percent', (100 * fraction) + '%');
+  $('position').textContent = slider.value + ' / ' + slider.max;
+}
+$('scrub').oninput = syncScrub;
+$('scrub').onchange = () => {
+  location.hash = activeArt ? '#art/' + $('scrub').value : link(active.c, Number($('scrub').value));
+};
+
+stage.addEventListener('click', event => {
+  if (suppressTap || zoomed()) { suppressTap = false; return; }
   if (event.target.closest('button, a, input, select')) return;
   const bounds = $('stage').getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width;
-  if (x < .30 || x > .70) turn(x < .30 ? -1 : 1);
-  else setReadingFocus(!document.body.classList.contains('focus-read'));
+  const hidden = document.body.classList.contains('focus-read');
+  if (event.clientY - bounds.top < 52 && (hidden || !phone.matches)) {
+    setReadingFocus(!hidden);
+    return;
+  }
+  turn(x < .30 ? -1 : 1);
 });
-$('hide-tools').onclick = () => setReadingFocus(true);
+$('mobile-title').onclick = $('hide-tools').onclick = () => setReadingFocus(true);
 $('prev').onclick = () => turn(-1);
 $('next').onclick = () => turn(1);
 $('jump').onsubmit = event => {
@@ -1132,7 +1324,7 @@ $('jump').onsubmit = event => {
 $('search').oninput = buildChapters;
 window.addEventListener('hashchange', draw);
 window.addEventListener('keydown', event => {
-  if ($('looks').open) return;
+  if ($('looks').open || sheet.open) return;
   if (!$('reader').hidden && event.key === 'Escape') {
     setReadingFocus(!document.body.classList.contains('focus-read'));
     return;
@@ -1145,6 +1337,32 @@ window.addEventListener('keydown', event => {
 $('art-count').textContent = data.artworks.length;
 buildChapters();
 draw();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+// GitHub Pages returns Last-Modified for the site. Avoid interrupting a
+// session mid-page. Check on launch and when the app returns to the front.
+const loadedAt = Date.parse(document.lastModified);
+let checking = false;
+async function checkUpdate() {
+  if (checking || document.hidden || !navigator.onLine || !loadedAt || location.protocol === 'file:') return;
+  checking = true;
+  try {
+    const response = await fetch('./index.html', {method:'HEAD', cache:'no-store'});
+    if (response.ok && Date.parse(response.headers.get('last-modified')) > loadedAt) {
+      const revision = response.headers.get('last-modified');
+      // A stale CDN node must not cause repeated automatic reloads.
+      try {
+        if (sessionStorage.getItem('reader:reload') === revision) return;
+        sessionStorage.setItem('reader:reload', revision);
+      } catch { return; }
+      location.reload();
+    }
+  } catch {} finally { checking = false; }
+}
+window.addEventListener('pageshow', checkUpdate);
+document.addEventListener('visibilitychange', checkUpdate);
+window.addEventListener('online', checkUpdate);
 </script>
 </body>
 </html>
