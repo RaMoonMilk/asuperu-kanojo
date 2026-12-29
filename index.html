@@ -340,7 +340,7 @@ body.focus-read #editor{display:none}
   <div class="happiness-looks-heading">
     <div>
       <h2 id="looks-name">Образы</h2>
-      <p>«Счастье» · глава 1</p>
+      <p>«Счастье» · том 1</p>
     </div>
     <form method="dialog">
       <button type="submit" autofocus>Закрыть</button>
@@ -399,6 +399,45 @@ body.focus-read #editor{display:none}
         <ul class="happiness-looks-palettes">
           <li><span class="happiness-looks-swatch" style="--swatch:#EEE6E7" aria-hidden="true"></span><span>Кожа<small>#EEE6E7</small></span></li>
           <li><span class="happiness-looks-swatch" style="--swatch:#B5AEC6" aria-hidden="true"></span><span>Тени<small>#B5AEC6</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="happiness-looks-group" role="group" aria-labelledby="happiness-looks-outfits">
+    <h3 id="happiness-looks-outfits">Одежда</h3>
+    <ul class="happiness-looks-deck">
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/3/4" onclick="this.closest('dialog').close()" aria-label="Школьная форма, глава 3, страница 4">
+          <img data-chapter="3" data-page="4" alt="Школьная форма" style="--focus:51%">
+          <span>Гл. 3 · стр. 4 ↗</span>
+        </a>
+        <h4>Школьная форма</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#495975" aria-hidden="true"></span><span>Пиджак<small>#495975</small></span></li>
+          <li><span class="happiness-looks-swatch" style="--swatch:#662937" aria-hidden="true"></span><span>Галстук<small>#662937</small></span></li>
+        </ul>
+      </li>
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/4/5" onclick="this.closest('dialog').close()" aria-label="Пальто Макото, глава 4, страница 5">
+          <img data-chapter="4" data-page="5" alt="Пальто Макото" style="--focus:13%">
+          <span>Гл. 4 · стр. 5 ↗</span>
+        </a>
+        <h4>Пальто Макото</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#8898AF" aria-hidden="true"></span><span>Шерсть на свету<small>#8898AF</small></span></li>
+          <li><span class="happiness-looks-swatch" style="--swatch:#50636C" aria-hidden="true"></span><span>Тень<small>#50636C</small></span></li>
+        </ul>
+      </li>
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/4/6" onclick="this.closest('dialog').close()" aria-label="Клетчатый шарф Госё, глава 4, страница 6">
+          <img data-chapter="4" data-page="6" alt="Клетчатый шарф Госё" style="--focus:95%">
+          <span>Гл. 4 · стр. 6 ↗</span>
+        </a>
+        <h4>Клетчатый шарф Госё</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#CA8E8D" aria-hidden="true"></span><span>Светлая клетка<small>#CA8E8D</small></span></li>
+          <li><span class="happiness-looks-swatch" style="--swatch:#76444B" aria-hidden="true"></span><span>Тёмная клетка<small>#76444B</small></span></li>
         </ul>
       </li>
     </ul>
@@ -464,8 +503,8 @@ if (book === 'happiness') {
   $('looks').setAttribute('aria-labelledby','looks-name');
   $('looks').addEventListener('toggle', () => {
     if (!$('looks').open) return;
-    const chapter = chapters[0];
     for (const img of $('looks').querySelectorAll('img[data-page]')) {
+      const chapter = chapters.find(ch => +ch.volume === 1 && +ch.chapter === Number(img.dataset.chapter || 1));
       const page = Number(img.dataset.page);
       const url = hasColorVersion(chapter,page) ? colorPath(chapter,page) : imagePath(chapter,page);
       if (!img.hasAttribute('src')) img.src = url;
