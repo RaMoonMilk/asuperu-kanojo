@@ -17,11 +17,11 @@ header{height:46px;display:grid;grid-template-columns:1fr auto 1fr;align-items:c
 .edition-tools select{min-height:30px;padding:2px 7px}
 .edition-tools input[type=range]{width:clamp(74px,12vw,150px);accent-color:var(--accent)}
 .edition-tools output{min-width:4ch;font-variant-numeric:tabular-nums;text-align:right}
-.reading{grid-template-rows:36px auto minmax(0,1fr) 42px}
+.reading{grid-template-rows:36px auto auto minmax(0,1fr) 42px}
 .reading>.bar{grid-row:1}
 .reading>.edition-tools{grid-row:2}
-.reading>.stage{grid-row:3}
-.reading>.controls{grid-row:4}
+.reading>.stage{grid-row:4}
+.reading>.controls{grid-row:5}
 .pages{display:grid;grid-template-columns:minmax(0,1fr);height:100%;gap:8px}
 .pages[data-edition=classic]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .page-pane{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
@@ -90,6 +90,12 @@ body.in-library .tabs,body.in-library .brand{display:none}
 body.in-library header{display:flex;justify-content:flex-end;height:46px}
 @media(max-width:960px){.brand div{display:none}}
 @media(max-width:580px){.shelf{grid-template-columns:1fr}.book{display:grid;grid-template-columns:34% 1fr;gap:6px 16px;padding:12px}.book img{height:auto;grid-row:1/4}.book strong,.book small,.book span{margin:0}.book strong{align-self:end}.book span{align-self:start}#library{padding:24px 14px}}
+#editor{grid-row:3;display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+#editor button{min-height:34px;padding:4px 10px}
+#edit-label{color:var(--sub);margin-right:auto}
+#mark-color[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+body.focus-read #editor{display:none}
+@media(max-width:640px){#edit-label{display:none}#editor{padding:4px;justify-content:center;font-size:13px}.gallery-intro{flex-wrap:wrap}header .tabs{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -108,7 +114,7 @@ body.in-library header{display:flex;justify-content:flex-end;height:46px}
     </a>
     <a class="book" href="?manga=happiness#read" data-book="happiness">
       <img src="pages/happiness/cover.jpg" alt="">
-      <strong>Счастье</strong><small>50 глав · Оригинал · 18+</small>
+      <strong>Счастье</strong><small>50 глав · Первая глава в цвете · 18+</small>
       <span>Начать чтение →</span>
     </a>
   </div>
@@ -123,6 +129,11 @@ body.in-library header{display:flex;justify-content:flex-end;height:46px}
       <label id="edition-variant-control">Версия <select id="edition-variant"><option value="original">Оригинал</option><option value="color" id="current-version">Цветная</option><option value="first" id="first-version">Первая раскраска</option></select></label>
       <label id="compare-control" hidden>Сравнить <select id="compare-pair"><option value="first-color">Первую и новую</option><option value="original-color">Оригинал и новую</option><option value="original-first">Оригинал и первую</option></select></label>
       <div id="edition-opacity-control" hidden><label for="edition-opacity">Непрозрачность</label><input id="edition-opacity" type="range" min="0" max="100" value="50"><output id="edition-opacity-value" for="edition-opacity">50%</output></div>
+    </div>
+    <div id="editor" hidden>
+      <span id="edit-label"></span>
+      <button id="mark-color" type="button">Отметить цветной</button>
+      <button id="archive-page" type="button" title="Скрыть из чтения. Вернуть можно в архиве">В архив</button>
     </div>
     <div class="stage" id="stage" tabindex="0" aria-label="По краям — перелистнуть, по центру или Escape — показать или скрыть меню">
       <p id="color-note" role="status" hidden>Цветная копия этой страницы недоступна.</p>
@@ -157,9 +168,285 @@ body.in-library header{display:flex;justify-content:flex-end;height:46px}
   <div class="grid" id="archive-grid"></div>
 </main>
 <script id="reader-data" type="application/json">{"chapters": [{"id": 384433, "volume": "1", "chapter": "1", "title": "Посещение", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/001", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "firstPages": [], "svgPages": []}, {"id": 384438, "volume": "1", "chapter": "2", "title": "Ночевка", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/002", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "firstPages": [], "svgPages": []}, {"id": 384440, "volume": "1", "chapter": "3", "title": "Стук", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp"], "folder": "pages/003", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], "firstPages": [], "svgPages": []}, {"id": 384441, "volume": "1", "chapter": "4", "title": "Кто-то, как я", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp"], "folder": "pages/004", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "firstPages": [], "svgPages": []}, {"id": 384442, "volume": "1", "chapter": "5", "title": "Скажи Йокои", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp"], "folder": "pages/005", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "firstPages": [], "svgPages": []}, {"id": 384461, "volume": "1", "chapter": "6", "title": "Скольжение", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp"], "folder": "pages/006", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "firstPages": [], "svgPages": []}, {"id": 384462, "volume": "1", "chapter": "7", "title": "Воспоминания", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp"], "folder": "pages/007", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "firstPages": [], "svgPages": []}, {"id": 388021, "volume": "1", "chapter": "8", "title": "Мне жаль", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/008", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "firstPages": [], "svgPages": []}, {"id": 400012, "volume": "2", "chapter": "9", "title": "Нормальный человек", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp"], "folder": "pages/009", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], "svgPages": [], "firstPages": []}, {"id": 403255, "volume": "2", "chapter": "10", "title": "Разве у тебя не болит в груди?", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp"], "folder": "pages/010", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 403626, "volume": "2", "chapter": "11", "title": "10 секунд", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp"], "folder": "pages/011", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "svgPages": [], "firstPages": []}, {"id": 405059, "volume": "2", "chapter": "12", "title": "Я понимаю, почему", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp"], "folder": "pages/012", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], "svgPages": [], "firstPages": []}, {"id": 407534, "volume": "2", "chapter": "13", "title": "Дневник наблюдений Сайто-сан", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/013", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 408574, "volume": "2", "chapter": "14", "title": "Секс", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp"], "folder": "pages/014", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "svgPages": [], "firstPages": []}, {"id": 430102, "volume": "2", "chapter": "15", "title": "На твоей стороне", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp"], "folder": "pages/015", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "svgPages": [], "firstPages": []}, {"id": 432462, "volume": "2", "chapter": "16", "title": "Фотография с балкона", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp"], "folder": "pages/016", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "svgPages": [], "firstPages": []}, {"id": 434913, "volume": "3", "chapter": "17", "title": "День депрессии (часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp"], "folder": "pages/017", "colorPages": [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 435015, "volume": "3", "chapter": "18", "title": "День депрессии (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp"], "folder": "pages/018", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], "svgPages": [], "firstPages": []}, {"id": 435018, "volume": "3", "chapter": "19", "title": "Взаимопонимание", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp", "029.webp", "030.webp"], "folder": "pages/019", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "svgPages": [], "firstPages": []}, {"id": 435659, "volume": "3", "chapter": "20", "title": "Адский сезон", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/020", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 437195, "volume": "3", "chapter": "21", "title": "В Токио (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/021", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "svgPages": [], "firstPages": []}, {"id": 442723, "volume": "3", "chapter": "22", "title": "В Токио (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp"], "folder": "pages/022", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "svgPages": [], "firstPages": []}, {"id": 464551, "volume": "3", "chapter": "23", "title": "Давай купим", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp", "029.webp"], "folder": "pages/023", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], "svgPages": [], "firstPages": []}, {"id": 494273, "volume": "3", "chapter": "24", "title": "Перед тем как уснуть", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp"], "folder": "pages/024", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], "svgPages": [], "firstPages": []}, {"id": 578264, "volume": "4", "chapter": "25", "title": "120 Йен", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp"], "folder": "pages/025", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], "svgPages": [], "firstPages": []}, {"id": 605240, "volume": "4", "chapter": "26", "title": "Отец Йокои", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/026", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 633997, "volume": "4", "chapter": "27", "title": "Не верил (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp", "029.webp"], "folder": "pages/027", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], "svgPages": [], "firstPages": []}, {"id": 635099, "volume": "4", "chapter": "28", "title": "Не верил (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp", "029.webp", "030.webp", "031.webp", "032.webp"], "folder": "pages/028", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "svgPages": [], "firstPages": []}, {"id": 668046, "volume": "4", "chapter": "29", "title": "Создадим воспоминания", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/029", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 669015, "volume": "4", "chapter": "30", "title": "Наблюдение за Йокои", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp"], "folder": "pages/030", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "svgPages": [], "firstPages": []}, {"id": 1065067, "volume": "4", "chapter": "31", "title": "Шаг за шагом...", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp", "029.webp", "030.webp", "031.webp", "032.webp", "033.webp", "034.webp", "035.webp", "036.webp", "037.webp"], "folder": "pages/031", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 36], "svgPages": [], "firstPages": []}, {"id": 1067302, "volume": "4", "chapter": "32", "title": "Лицо, которое мне нравится", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/032", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "svgPages": [], "firstPages": []}, {"id": 1128785, "volume": "5", "chapter": "33", "title": "Паутинка (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp"], "folder": "pages/033", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "svgPages": [], "firstPages": []}, {"id": 1135801, "volume": "5", "chapter": "34", "title": "Паутинка (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp", "029.webp", "030.webp", "031.webp"], "folder": "pages/034", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "svgPages": [], "firstPages": []}, {"id": 1137183, "volume": "5", "chapter": "35", "title": "24 Года", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/035", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "svgPages": [], "firstPages": []}, {"id": 1210428, "volume": "5", "chapter": "36", "title": "(Необдуманное) Подшучивание", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/036", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 1300227, "volume": "5", "chapter": "37", "title": "Шаги морской черепахи", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp"], "folder": "pages/037", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], "svgPages": [], "firstPages": []}, {"id": 1300738, "volume": "5", "chapter": "38", "title": "Неизвестный уровень боли", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/038", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 1347752, "volume": "5", "chapter": "39", "title": "Семья Шимизу (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp"], "folder": "pages/039", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 1373512, "volume": "6", "chapter": "40", "title": "Семья Шимизу (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp"], "folder": "pages/040", "colorPages": [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "svgPages": [], "firstPages": []}, {"id": 1556327, "volume": "6", "chapter": "41", "title": "Семья Шимизу (Часть 3)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp"], "folder": "pages/041", "colorPages": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 1559774, "volume": "6", "chapter": "42", "title": "Все до единого", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp"], "folder": "pages/042", "colorPages": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 1561217, "volume": "6", "chapter": "43", "title": "Признаки зимы", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp"], "folder": "pages/043", "colorPages": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 1655857, "volume": "6", "chapter": "44", "title": "Равные", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/044", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 1698656, "volume": "6", "chapter": "45", "title": "Путаница с реальностью", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/045", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 1708715, "volume": "6", "chapter": "46", "title": "Ты правда этого хочешь?", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/046", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 1768085, "volume": "6", "chapter": "47", "title": "Комната в комнате", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/047", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 1865392, "volume": "6", "chapter": "48", "title": "Зрители", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/048", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "svgPages": [], "firstPages": []}, {"id": 1939778, "volume": "7", "chapter": "49", "title": "Лошадь и дракон", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/049", "colorPages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "svgPages": [], "firstPages": []}, {"id": 2048728, "volume": "7", "chapter": "50", "title": "Человек разумный", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/050", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2140681, "volume": "7", "chapter": "51", "title": "Снег Йонаги (часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp"], "folder": "pages/051", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], "svgPages": [], "firstPages": []}, {"id": 2248292, "volume": "7", "chapter": "52", "title": "Снег Йонаги (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/052", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2250745, "volume": "7", "chapter": "53", "title": "Снег Йонаги (Часть 3)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp"], "folder": "pages/053", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], "svgPages": [], "firstPages": []}, {"id": 2261655, "volume": "7", "chapter": "54", "title": "Снег Йонаги (Часть 4)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/054", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2393661, "volume": "7", "chapter": "55", "title": "Снег Йонаги (Часть 5)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp"], "folder": "pages/055", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 2402349, "volume": "7", "chapter": "56", "title": "Снег Йонаги (часть 6)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/056", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2404054, "volume": "7", "chapter": "57", "title": "Снег Йонаги (часть 7)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/057", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2408149, "volume": "8", "chapter": "58", "title": "Снег Йонаги (часть 8)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/058", "colorPages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2408565, "volume": "8", "chapter": "59", "title": "Снег Йонаги (часть 9)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/059", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2409221, "volume": "8", "chapter": "60", "title": "Снег Йонаги (часть 10)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/060", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2410016, "volume": "8", "chapter": "61", "title": "Снег Йонаги (часть 11)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp"], "folder": "pages/061", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "svgPages": [], "firstPages": []}, {"id": 2410670, "volume": "8", "chapter": "62", "title": "Снег Йонаги (часть 12)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp"], "folder": "pages/062", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], "svgPages": [], "firstPages": []}, {"id": 2413536, "volume": "8", "chapter": "63", "title": "Снег Йонаги (часть 13)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/063", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2417054, "volume": "8", "chapter": "64", "title": "Снег Йонаги (часть 14)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp"], "folder": "pages/064", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 2417955, "volume": "8", "chapter": "65", "title": "Снег Йонаги (часть 15)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/065", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2418317, "volume": "8", "chapter": "66", "title": "Снег Йонаги (Финал)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp"], "folder": "pages/066", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], "svgPages": [], "firstPages": []}, {"id": 2420517, "volume": "9", "chapter": "67", "title": "Гашияма", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/067", "colorPages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2425127, "volume": "9", "chapter": "68", "title": "Стресс (Начало)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/068", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2450971, "volume": "9", "chapter": "69", "title": "Стресс (Середина)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp"], "folder": "pages/069", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 2480531, "volume": "9", "chapter": "70", "title": "Стресс (Финал)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/070", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2537071, "volume": "9", "chapter": "71", "title": "Красный город (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/071", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "svgPages": [], "firstPages": []}, {"id": 2538556, "volume": "9", "chapter": "72", "title": "Красный город (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp"], "folder": "pages/072", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], "svgPages": [], "firstPages": []}, {"id": 2539308, "volume": "9", "chapter": "73", "title": "Болезненное возвращение", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp"], "folder": "pages/073", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "svgPages": [], "firstPages": []}, {"id": 2548312, "volume": "9", "chapter": "74", "title": "Мне нужна твоя помощь", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/074", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2548313, "volume": "10", "chapter": "75", "title": "Весна изменений", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/075", "colorPages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2566608, "volume": "10", "chapter": "76", "title": "Секс (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/076", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2566609, "volume": "10", "chapter": "77", "title": "Секс (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/077", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2572622, "volume": "10", "chapter": "78", "title": "Выразительная внешность (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/078", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2572624, "volume": "10", "chapter": "79", "title": "Выразительная внешность (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/079", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2626150, "volume": "10", "chapter": "80", "title": "Выразительная внешность (часть 3)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/080", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2626151, "volume": "10", "chapter": "81", "title": "Вздох облегчения", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/081", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2637687, "volume": "10", "chapter": "82", "title": "Гармония в группе", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/082", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2676232, "volume": "11", "chapter": "83", "title": "Новый взгляд", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/083", "colorPages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 2700058, "volume": "11", "chapter": "84", "title": "Токсичная работа (Часть 1)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/084", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2735920, "volume": "11", "chapter": "85", "title": "Токсичная работа (Часть 2)", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/085", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2775303, "volume": "11", "chapter": "86", "title": "Помехи", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/086", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2818438, "volume": "11", "chapter": "87", "title": "Лист", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/087", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2849563, "volume": "11", "chapter": "88", "title": "Последствия дождя. Часть 1", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/088", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2876312, "volume": "11", "chapter": "89", "title": "Последствия дождя. Часть 2.", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp"], "folder": "pages/089", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 2892878, "volume": "11", "chapter": "90", "title": "Отчёт о двадцати годах", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/090", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 2929531, "volume": "11", "chapter": "91", "title": "Тяжелые времена. Часть 1", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp"], "folder": "pages/091", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "svgPages": [], "firstPages": []}, {"id": 2990051, "volume": "12", "chapter": "92", "title": "Тяжелые времена. Часть 2", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp"], "folder": "pages/092", "colorPages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "svgPages": [], "firstPages": []}, {"id": 3003390, "volume": "12", "chapter": "93", "title": "Тяжелые времена. Часть 3", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/093", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 3150531, "volume": "12", "chapter": "94", "title": "Тяжелые времена. Часть 4", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/094", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 3184418, "volume": "12", "chapter": "95", "title": "Тяжелые времена. Часть 5", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/095", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 3274897, "volume": "12", "chapter": "96", "title": "Тяжелые времена. Часть 6", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/096", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 3312488, "volume": "12", "chapter": "97", "title": "Тяжелые времена. Часть 7", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp"], "folder": "pages/097", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "svgPages": [], "firstPages": []}, {"id": 3374473, "volume": "12", "chapter": "98", "title": "Я хочу заняться любовью", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/098", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 3507886, "volume": "12", "chapter": "99", "title": "Жизнь", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp"], "folder": "pages/099", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "svgPages": [], "firstPages": []}, {"id": 3507888, "volume": "12", "chapter": "100", "title": "О чём я хочу тебе рассказать", "pages": ["001.webp", "002.webp", "003.webp", "004.webp", "005.webp", "006.webp", "007.webp", "008.webp", "009.webp", "010.webp", "011.webp", "012.webp", "013.webp", "014.webp", "015.webp", "016.webp", "017.webp", "018.webp", "019.webp", "020.webp", "021.webp", "022.webp", "023.webp", "024.webp", "025.webp", "026.webp", "027.webp", "028.webp", "029.webp", "030.webp", "031.webp", "032.webp"], "folder": "pages/100", "colorPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "svgPages": [], "firstPages": []}], "artworks": [{"volume": "1", "chapter": "1", "page": 1, "label": "Обложка · девушка в жёлтом свитере и парень в синей кофте"}, {"volume": "2", "chapter": "9", "page": 1, "label": "Обложка · девушка поправляет круглые очки"}, {"volume": "3", "chapter": "17", "page": 1, "label": "Обложка · девушка на скамейке под звёздным небом"}, {"volume": "4", "chapter": "32", "page": 20, "label": "Цветная вставка с персонажем Dragon Ball на странице с бонусными панелями"}, {"volume": "6", "chapter": "40", "page": 1, "label": "Обложка · двое в ванной, девушка держит душ"}, {"volume": "7", "chapter": "49", "page": 1, "label": "Обложка · девушка в берете на фоне дома"}, {"volume": "8", "chapter": "58", "page": 1, "label": "Обложка · двое держатся за руки на дороге у моря"}, {"volume": "8", "chapter": "66", "page": 14, "label": "Иллюстрация без текста · двое на дороге вдоль берега"}, {"volume": "9", "chapter": "67", "page": 1, "label": "Обложка · девушка в жёлто-зелёном свитере"}, {"volume": "9", "chapter": "70", "page": 12, "label": "Раскрашенный кадр · девушка в зелёной футболке под одеялом"}, {"volume": "10", "chapter": "75", "page": 1, "label": "Обложка · парень на каменистом берегу и птица над ним"}, {"volume": "11", "chapter": "83", "page": 1, "label": "Обложка · через окно видно девушку у кровати"}, {"volume": "12", "chapter": "92", "page": 1, "label": "Обложка · зарисовки лиц и рука с ручкой"}], "archive": ["384442:25", "384461:24", "384462:28", "388021:19", "388021:20", "408574:24", "430102:28", "432462:18", "434913:2", "434913:3", "435015:27", "435018:30", "435659:20", "437195:19", "437195:20", "442723:25", "464551:29", "494273:26", "578264:26", "605240:22", "605240:23", "633997:29", "635099:30", "635099:31", "635099:32", "668046:20", "668046:21", "669015:23", "669015:24", "1065067:34", "1065067:35", "1065067:37", "1067302:23", "1128785:17", "1135801:31", "1137183:23", "1210428:21", "1300227:27", "1300738:21", "1347752:22", "1373512:2", "1373512:3", "1373512:24", "1556327:1", "1556327:22", "1559774:1", "1559774:22", "1561217:1", "1561217:22", "1939778:2", "2250745:26", "2261655:21", "2408149:2", "2418317:27", "2420517:2", "2425127:21", "2537071:23", "2548313:2", "2676232:2", "2990051:2", "3507888:32"]}</script>
-<script src="pages/happiness/chapters.js"></script>
+<template id="happiness-looks"><style>
+  #looks:has(.happiness-looks) {
+    width: min(1040px, calc(100vw - 24px));
+    max-width: none;
+    max-height: min(92vh, calc(100dvh - 24px));
+    padding: 0;
+  }
+
+  #looks .happiness-looks {
+    padding: clamp(16px, 4vw, 40px);
+    color: var(--ink);
+  }
+
+  #looks .happiness-looks-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: clamp(18px, 4vw, 32px);
+  }
+
+  #looks .happiness-looks-heading form {
+    float: none;
+    margin: 0;
+  }
+
+  #looks .happiness-looks h2,
+  #looks .happiness-looks h3,
+  #looks .happiness-looks h4 {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.12;
+  }
+
+  #looks .happiness-looks h2 {
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: -.045em;
+  }
+
+  #looks .happiness-looks h3 {
+    font-size: clamp(23px, 3vw, 32px);
+    letter-spacing: -.025em;
+  }
+
+  #looks .happiness-looks h4 { font-size: 19px; }
+
+  #looks .happiness-looks p {
+    margin: 8px 0 0;
+    color: var(--sub);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  #looks .happiness-looks-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: clamp(16px, 3vw, 32px);
+    align-items: center;
+    padding: clamp(12px, 2vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--canvas);
+  }
+
+  #looks .happiness-looks-palettes,
+  #looks .happiness-looks-deck {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #looks .happiness-looks-palettes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 8px 12px;
+    margin-top: 16px;
+  }
+
+  #looks .happiness-looks-palettes li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  #looks .happiness-looks-swatch {
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--swatch);
+  }
+
+  #looks .happiness-looks small {
+    display: block;
+    color: var(--sub);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #looks .happiness-looks-group { margin-top: clamp(24px, 5vw, 44px); }
+
+  #looks .happiness-looks-deck {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  #looks .happiness-looks-card {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--canvas);
+  }
+
+  #looks .happiness-looks-card h4 { margin-top: 12px; }
+
+  #looks .happiness-looks-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: var(--panel);
+  }
+
+  #looks .happiness-looks-feature .happiness-looks-frame { aspect-ratio: 5 / 3; }
+
+  #looks .happiness-looks-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center var(--focus, 50%);
+  }
+
+  #looks .happiness-looks-frame img:not([src]) { visibility: hidden; }
+
+  #looks .happiness-looks-frame span {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  #looks .happiness-looks-frame:hover span,
+  #looks .happiness-looks-frame:focus-visible span { color: var(--accent); }
+
+  @media (max-width: 710px) {
+    #looks .happiness-looks-feature { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 620px) {
+    #looks .happiness-looks-deck { grid-template-columns: minmax(0, 1fr); }
+    #looks .happiness-looks-card .happiness-looks-frame { aspect-ratio: 3 / 2; }
+  }
+</style>
+
+<div class="happiness-looks">
+  <div class="happiness-looks-heading">
+    <div>
+      <h2 id="looks-name">Образы</h2>
+      <p>«Счастье» · глава 1</p>
+    </div>
+    <form method="dialog">
+      <button type="submit" autofocus>Закрыть</button>
+    </form>
+  </div>
+
+  <div class="happiness-looks-feature" role="group" aria-labelledby="happiness-looks-nora">
+    <a class="happiness-looks-frame" href="#read/1/1/39" onclick="this.closest('dialog').close()" aria-label="Нора, открыть страницу 39">
+      <img data-page="39" alt="Нора в бордовом плаще на фоне ночного неба">
+      <span>Стр. 39 ↗</span>
+    </a>
+    <div>
+      <h3 id="happiness-looks-nora">Нора</h3>
+      <p>Эталон окраски со страницы 39.</p>
+      <ul class="happiness-looks-palettes">
+        <li><span class="happiness-looks-swatch" style="--swatch:#F8EBE5" aria-hidden="true"></span><span>Кожа<small>#F8EBE5</small></span></li>
+        <li><span class="happiness-looks-swatch" style="--swatch:#08070C" aria-hidden="true"></span><span>Волосы<small>#08070C</small></span></li>
+        <li><span class="happiness-looks-swatch" style="--swatch:#4C1819" aria-hidden="true"></span><span>Плащ<small>#4C1819</small></span></li>
+        <li><span class="happiness-looks-swatch" style="--swatch:#807675" aria-hidden="true"></span><span>Платье<small>#807675</small></span></li>
+        <li><span class="happiness-looks-swatch" style="--swatch:#D82322" aria-hidden="true"></span><span>Кровь<small>#D82322</small></span></li>
+        <li><span class="happiness-looks-swatch" style="--swatch:#ED0000" aria-hidden="true"></span><span>Яркая кровь<small>#ED0000</small></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="happiness-looks-group" role="group" aria-labelledby="happiness-looks-makoto">
+    <h3 id="happiness-looks-makoto">Макото</h3>
+    <p>Рабочие оттенки кожи. После укуса тепло постепенно уходит, а тени становятся прохладнее.</p>
+    <ul class="happiness-looks-deck">
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/1/10" onclick="this.closest('dialog').close()" aria-label="Макото до укуса, открыть страницу 10">
+          <img data-page="10" alt="Макото в очках и школьной форме среди одноклассников" style="--focus:6%">
+          <span>Стр. 10 ↗</span>
+        </a>
+        <h4>До укуса</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#F4C9AE" aria-hidden="true"></span><span>Кожа<small>#F4C9AE</small></span></li>
+        </ul>
+      </li>
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/1/29" onclick="this.closest('dialog').close()" aria-label="Макото после укуса, открыть страницу 29">
+          <img data-page="29" alt="Макото после укуса" style="--focus:4%">
+          <span>Стр. 29 ↗</span>
+        </a>
+        <h4>После укуса</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#E9C6BD" aria-hidden="true"></span><span>Кожа<small>#E9C6BD</small></span></li>
+        </ul>
+      </li>
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/1/38" onclick="this.closest('dialog').close()" aria-label="Макото после пробуждения, открыть страницу 38">
+          <img data-page="38" alt="Макото в палате, крупный план" style="--focus:69%">
+          <span>Стр. 38 ↗</span>
+        </a>
+        <h4>После пробуждения</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#EEE6E7" aria-hidden="true"></span><span>Кожа<small>#EEE6E7</small></span></li>
+          <li><span class="happiness-looks-swatch" style="--swatch:#B5AEC6" aria-hidden="true"></span><span>Тени<small>#B5AEC6</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="happiness-looks-group" role="group" aria-labelledby="happiness-looks-places">
+    <h3 id="happiness-looks-places">Школа, ночь и больница</h3>
+    <ul class="happiness-looks-deck">
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/1/8" onclick="this.closest('dialog').close()" aria-label="Школа, открыть страницу 8">
+          <img data-page="8" alt="Школьное здание перед началом занятий" style="--focus:10%">
+          <span>Стр. 8 ↗</span>
+        </a>
+        <h4>Школа</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#495975" aria-hidden="true"></span><span>Пиджак<small>#495975</small></span></li>
+          <li><span class="happiness-looks-swatch" style="--swatch:#662937" aria-hidden="true"></span><span>Галстук<small>#662937</small></span></li>
+        </ul>
+      </li>
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/1/2" onclick="this.closest('dialog').close()" aria-label="Ночной город, открыть страницу 2">
+          <img data-page="2" alt="Луна над ночным городом" style="--focus:16%">
+          <span>Стр. 2 ↗</span>
+        </a>
+        <h4>Ночь</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#0A0736" aria-hidden="true"></span><span>Небо<small>#0A0736</small></span></li>
+          <li><span class="happiness-looks-swatch" style="--swatch:#50636C" aria-hidden="true"></span><span>Куртка<small>#50636C</small></span></li>
+          <li><span class="happiness-looks-swatch" style="--swatch:#89969C" aria-hidden="true"></span><span>Шапка<small>#89969C</small></span></li>
+        </ul>
+      </li>
+      <li class="happiness-looks-card">
+        <a class="happiness-looks-frame" href="#read/1/1/36" onclick="this.closest('dialog').close()" aria-label="Больница, открыть страницу 36">
+          <img data-page="36" alt="Люди в больничной палате" style="--focus:8%">
+          <span>Стр. 36 ↗</span>
+        </a>
+        <h4>Больница</h4>
+        <ul class="happiness-looks-palettes">
+          <li><span class="happiness-looks-swatch" style="--swatch:#D9E7E5" aria-hidden="true"></span><span>Палата<small>#D9E7E5</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+</template><script src="pages/happiness/chapters.js"></script>
 <script>
 const book = new URLSearchParams(location.search).get('manga') === 'happiness' ? 'happiness' : 'asuperu';
+const editing = book === 'happiness' && (location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
 const data = book === 'happiness' ? window.happinessData : JSON.parse(document.getElementById('reader-data').textContent);
 const chapters = data.chapters;
 const $ = id => document.getElementById(id);
@@ -172,8 +459,18 @@ const make = (tag, name, text) => {
 if (book === 'happiness') {
   $('book-title').textContent = 'Счастье';
   $('book-original').textContent = 'Happiness';
-  $('color-tab').hidden = true;
-  document.querySelector('a[href="#looks"]').hidden = true;
+  $('color-tab').hidden = !data.artworks.length;
+  $('looks').replaceChildren($('happiness-looks').content.cloneNode(true));
+  $('looks').setAttribute('aria-labelledby','looks-name');
+  $('looks').addEventListener('toggle', () => {
+    if (!$('looks').open) return;
+    const chapter = chapters[0];
+    for (const img of $('looks').querySelectorAll('img[data-page]')) {
+      const page = Number(img.dataset.page);
+      const url = hasColorVersion(chapter,page) ? colorPath(chapter,page) : imagePath(chapter,page);
+      if (!img.hasAttribute('src')) img.src = url;
+    }
+  });
 }
 const settingKey = key => (key === 'theme' ? 'asuperu' : book) + ':' + key;
 const readSetting = key => { try { return localStorage.getItem(settingKey(key)); } catch { return null; } };
@@ -181,11 +478,14 @@ const saveSetting = (key, value) => { try { localStorage.setItem(settingKey(key)
 const link = (c, p) => '#read/' + chapters[c].volume + '/' + chapters[c].chapter + '/' + p;
 const imagePath = (chapter, page) => {
   const path = chapter.folder + '/' + encodeURIComponent(chapter.pages[page - 1]);
-  if (!chapter.colorPages.includes(page) || artworks.has(chapter.volume + ':' + chapter.chapter + ':' + page)) return path;
+  if (book === 'happiness' || !chapter.colorPages.includes(page) || artworks.has(chapter.volume + ':' + chapter.chapter + ':' + page)) return path;
   return 'https://raw.githubusercontent.com/RaMoonMilk/asuperu-kanojo/33003154aa3f327f5e222c5f7a3b440f32973c78/' + path;
 };
-const canReadInColor = (chapter, page) => chapter.colorPages?.includes(page) ?? false;
-const colorPath = (ch,p) => ch.folder + '/color/' + ch.pages[p-1];
+const hasColorVersion = (chapter, page) => chapter.colorPages?.includes(page) ?? false;
+const canReadInColor = (chapter, page) => hasColorVersion(chapter, page) || chapter.originalColorPages?.includes(page);
+const colorPath = (chapter, page) => chapter.colorFolder
+  ? chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg'
+  : chapter.folder + '/color/' + chapter.pages[page - 1];
 const index = new Map(chapters.map((chapter, c) => [chapter.volume + ':' + chapter.chapter, c]));
 const artworks = new Map(data.artworks.map(art => [art.volume + ':' + art.chapter + ':' + art.page, art]));
 let active = { c: 0, p: 1 };
@@ -286,7 +586,7 @@ function warmNeighbors() {
   if (!activeArt && !$('reader').hidden) {
     const add = ({c, p}) => {
       const ch = chapters[c];
-      const color = canReadInColor(ch, p);
+      const color = hasColorVersion(ch, p);
       const first = color && ch.firstPages?.includes(p);
       const versions = !color ? ['original'] : editionMode === 'single'
         ? [editionVariant === 'first' && !first ? 'color' : editionVariant]
@@ -337,8 +637,8 @@ window.addEventListener('online', () => {
 function showPageImages() {
   const original = $('page-image');
 
-  // SVG содержит исходную тушь. При ошибке остаётся цветной растр той же страницы.
-  if (currentColorImage?.complete && !currentColorImage.naturalWidth &&
+  // Где есть отдельный цветной растр, он служит запасной копией SVG.
+  if (!chapters[active.c].colorFolder && currentColorImage?.complete && !currentColorImage.naturalWidth &&
       currentColorImage.getAttribute('src')?.endsWith('.svg')) {
     const url = colorPath(chapters[active.c], active.p, 'color');
     if (url.endsWith('.svg')) updateImage(currentColorImage, url.replace(/\.svg$/, '.png'));
@@ -359,7 +659,7 @@ function showPageImages() {
 }
 
 function drawEdition(chapter, page, title) {
-  const enabled = !activeArt && canReadInColor(chapter, page);
+  const enabled = !activeArt && hasColorVersion(chapter, page);
   const mode = enabled ? editionMode : 'single';
   $('edition-tools').hidden = !enabled;
   $('edition-mode').value = mode;
@@ -455,11 +755,100 @@ function seek(c, p, delta) {
     if (!isArchived(c, p)) return {c, p};
   }
 }
-window.addEventListener('storage', event => {
-  return;
-  restored = restoredPages(event.newValue);
-  draw();
-});
+// Локальная разметка хранит только отклонения от авторской подборки.
+const defaults = new Map(data.artworks.map(a => [pageKey(index.get(a.volume + ':' + a.chapter), a.page), a]));
+const editsKey = 'page-edits-v1';
+let edits = {};
+function loadEdits() {
+  try { edits = JSON.parse(readSetting(editsKey)) || {}; } catch { edits = {}; }
+  archive.clear();
+  for (const key of Object.keys(edits)) {
+    if (knownPages.has(key) && edits[key]?.hidden && archive.size < knownPages.size - 1) archive.add(key);
+  }
+  refreshMarks();
+}
+function refreshMarks() {
+  data.artworks = [];
+  artworks.clear();
+  for (const [key, {c,p}] of knownPages) {
+    if (archive.has(key) || !(edits[key]?.color ?? defaults.has(key))) continue;
+    const {volume, chapter} = chapters[c];
+    const art = defaults.get(key) || {volume, chapter, page:p, label:'Отмечено вручную'};
+    data.artworks.push(art);
+    artworks.set(volume + ':' + chapter + ':' + p, art);
+  }
+  $('art-count').textContent = data.artworks.length;
+  $('archive-count').textContent = archive.size;
+  $('art-grid').replaceChildren();
+  document.querySelector('#gallery .open-gallery').hidden = !data.artworks.length;
+  document.querySelector('#gallery p').textContent = data.artworks.length ?
+    'Открой карточку, чтобы листать цветные оригиналы.' : 'В читалке нажми «Отметить цветной», чтобы добавить страницу.';
+}
+function changeMark(key, patch) {
+  loadEdits();
+  const entry = {...edits[key], ...patch};
+  if (!entry.hidden) delete entry.hidden;
+  if (entry.color === defaults.has(key)) delete entry.color;
+  if (Object.keys(entry).length) edits[key] = entry;
+  else delete edits[key];
+  try { localStorage.setItem(settingKey(editsKey), JSON.stringify(edits)); }
+  catch { loadEdits(); alert('Chrome не сохранил правку. Проверь доступ к хранилищу сайта.'); return false; }
+  loadEdits();
+  return true;
+}
+function updateEditor(c,p) {
+  const key = pageKey(c,p);
+  const marked = edits[key]?.color ?? defaults.has(key);
+  $('mark-color').textContent = marked ? 'Снять отметку цвета' : 'Отметить цветной';
+  $('mark-color').setAttribute('aria-pressed', String(marked));
+  $('archive-page').disabled = archive.size >= knownPages.size - 1;
+  $('edit-label').textContent = 'Глава ' + chapters[c].chapter + ' · Стр. ' + p;
+}
+if (editing) {
+  $('editor').hidden = false;
+  $('archive-tab').hidden = $('color-tab').hidden = false;
+  loadEdits();
+  $('mark-color').onclick = () => {
+    const {c,p} = active, key = pageKey(c,p);
+    if (!changeMark(key, {color: !(edits[key]?.color ?? defaults.has(key))})) return;
+    if (activeArt) location.hash = '#color';
+    else { draw(); setReadingFocus(false); }
+  };
+  $('archive-page').onclick = () => {
+    const {c,p} = active;
+    const next = seek(c,p,1) || seek(c,p,-1);
+    if (!next || !changeMark(pageKey(c,p), {hidden:true})) return;
+    if (activeArt) location.hash = '#color';
+    else {
+      history.replaceState(null, '', link(next.c,next.p));
+      draw();
+      setReadingFocus(false);
+    }
+  };
+  const download = document.querySelector('#archive-gallery a[download]');
+  download.hidden = false;
+  download.download = 'Счастье — разметка.json';
+  download.textContent = 'Скачать разметку · JSON';
+  download.onclick = () => {
+    const hidden = [...archive].map(key => {
+      const {c,p} = knownPages.get(key);
+      const {volume,chapter} = chapters[c];
+      return {volume,chapter,page:p};
+    });
+    const json = JSON.stringify({title:'Счастье', hidden, artworks:data.artworks, edits}, null, 2);
+    const url = URL.createObjectURL(new Blob([json],{type:'application/json'}));
+    download.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+  window.addEventListener('storage', e => {
+    if (e.key !== settingKey(editsKey)) return;
+    const menu = !document.body.classList.contains('focus-read');
+    loadEdits();
+    draw();
+    if (menu) setReadingFocus(false);
+  });
+}
+
 const dark = matchMedia('(prefers-color-scheme: dark)');
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
@@ -502,7 +891,7 @@ function buildChapters() {
     a.href = link(c, 1);
     a.dataset.index = String(c);
     a.append(make('b', '', chapter.chapter), make('span', '', chapter.title || 'Глава ' + chapter.chapter));
-    if (chapter.colorPages?.length) {
+    if (chapter.colorPages?.length || chapter.originalColorPages?.length) {
       const visible = chapter.pages.map((_, i) => i + 1).filter(p => !isArchived(c, p));
       const number = visible.filter(p => canReadInColor(chapter, p)).length;
       const count = make('small', 'color-progress', number + '/' + visible.length);
@@ -540,7 +929,13 @@ function buildGallery() {
     caption.append(make('b', '', 'Том ' + art.volume + ' · Глава ' + art.chapter + ' · Стр. ' + art.page),
       make('span', '', art.label));
     a.append(preview, caption);
-    grid.append(a);
+    if (editing) {
+      const card = make('article','marked-card');
+      const remove = make('button','keep','Снять отметку цвета');
+      remove.onclick = () => { changeMark(pageKey(c,art.page), {color:false}); draw(); };
+      card.append(a,remove);
+      grid.append(card);
+    } else grid.append(a);
   }
 }
 function drawArchive() {
@@ -574,8 +969,7 @@ function drawArchive() {
     keep.type = 'button';
     keep.setAttribute('aria-label', 'Вернуть в чтение · ' + label);
     keep.onclick = () => {
-      restored.add(key);
-      saveSetting('archive-restored', JSON.stringify([...restored]));
+      if (!changeMark(key, {hidden:false})) return;
       draw();
     };
     card.append(original, keep);
@@ -600,8 +994,8 @@ function draw() {
     warmNeighbors();
     return;
   }
-  const gallery = data.artworks.length > 0 && location.hash === '#color';
-  const archiveGallery = false;
+  const gallery = (editing || data.artworks.length > 0) && location.hash === '#color';
+  const archiveGallery = editing && location.hash === '#archive';
   $('archive-count').textContent = archive.size - restored.size;
   $('total').textContent = chapters.length + ' глав · ' + (knownPages.size - archive.size + restored.size) + ' страниц';
   const artMatch = data.artworks.length && location.hash.match(/^#art\/(\d+)$/);
@@ -609,7 +1003,7 @@ function draw() {
   const art = activeArt ? data.artworks[activeArt - 1] : null;
   $('reader').classList.toggle('art-only', Boolean(art));
   $('reader').hidden = gallery || archiveGallery;
-  setReadingFocus(!$('reader').hidden);
+  if ($('reader').hidden) setReadingFocus(false);
   if ($('reader').hidden) warmNeighbors();
   $('archive-gallery').hidden = !archiveGallery;
   $('archive-tab').setAttribute('aria-current', archiveGallery ? 'page' : 'false');
@@ -632,6 +1026,7 @@ function draw() {
   if (!art && isArchived(c, p)) ({c, p} = seek(c, p, 1) || seek(c, p, -1));
   const chapter = chapters[c];
   active = {c, p};
+  if (editing) updateEditor(c,p);
   if (!art) {
     saveSetting('position', link(c, p));
     if (match && route === location.hash && route !== link(c, p)) location.replace(link(c, p));
