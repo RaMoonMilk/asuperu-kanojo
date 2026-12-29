@@ -89,7 +89,7 @@ body.focus-read .reading>.stage{grid-row:1;padding:0;outline:none}
   <section class="reading" aria-label="Страница манги">
     <div class="bar"><div class="location" id="location"></div><div class="bar-actions"><button id="hide-tools" type="button">Скрыть</button><a id="art-flag" href="#color" hidden>Цветная страница ↗</a><a id="in-chapter" class="open-gallery" hidden>В главе ↗</a><button id="fit" type="button" title="Увеличить страницу по ширине">Крупнее</button></div></div>
     <div class="edition-tools" id="edition-tools" hidden>
-      <label>Режим <select id="edition-mode"><option value="single">Чтение</option><option value="classic">Рядом</option><option value="overlay">Наложение</option></select></label>
+      <label>Режим <select id="edition-mode"><option value="single">Чтение</option><option value="classic" selected>Рядом</option><option value="overlay">Наложение</option></select></label>
       <label id="edition-variant-control">Версия <select id="edition-variant"><option value="original">Оригинал</option><option value="color" id="current-version">Цветная</option><option value="first" id="first-version">Первая раскраска</option></select></label>
       <label id="compare-control" hidden>Сравнить <select id="compare-pair"><option value="first-color">Первую и новую</option><option value="original-color">Оригинал и новую</option><option value="original-first">Оригинал и первую</option></select></label>
       <div id="edition-opacity-control" hidden><label for="edition-opacity">Непрозрачность</label><input id="edition-opacity" type="range" min="0" max="100" value="50"><output id="edition-opacity-value" for="edition-opacity">50%</output></div>
@@ -155,7 +155,7 @@ let selectedChapter;
 let activeArt = 0;
 const editionModes = new Set(['single', 'classic', 'overlay']);
 const savedEditionMode = readSetting('edition-mode');
-let editionMode = editionModes.has(savedEditionMode) ? savedEditionMode : 'single';
+let editionMode = editionModes.has(savedEditionMode) ? savedEditionMode : 'classic';
 let editionVariant = readSetting('edition-variant') || 'color';
 const validPairs = ['first-color', 'original-color', 'original-first'];
 let comparePair = readSetting('compare-pair');
