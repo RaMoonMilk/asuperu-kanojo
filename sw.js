@@ -2,7 +2,7 @@
 // responses when the network is down. Let the browser manage image memory.
 const cacheName = 'asuperu-reader-v1';
 const root = new URL(self.registration.scope);
-const catalog = new URL('pages/happiness/chapters.js', root);
+const catalogs = new Set(['happiness','koi-goku-no-toshi'].map(key => new URL('pages/' + key + '/chapters.js', root).pathname));
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {
@@ -11,7 +11,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== root.origin) return;
   const reader = request.mode === 'navigate' &&
     [root.pathname, root.pathname + 'index.html'].includes(url.pathname);
-  if (!reader && url.pathname !== catalog.pathname) return;
+  if (!reader && !catalogs.has(url.pathname)) return;
   const key = reader ? root.href : url.href;
   event.respondWith((async () => {
     try {
