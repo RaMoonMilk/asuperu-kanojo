@@ -115,8 +115,12 @@ body.focus-read #editor{display:none}
   .reading>.edition-tools,.reading>#editor,.reading .page-caption{display:none}
   #reader,#reader:not(.art-only),#reader.art-only,body.focus-read #reader:not(.art-only),body.focus-read #reader.art-only{
     height:calc(100dvh - var(--top) - var(--bottom));grid-template: minmax(0,1fr) / minmax(0,1fr)}
-  .reading{background:var(--stage);grid-template:52px minmax(0,1fr) 82px / minmax(0,1fr)}
-  .reading>.stage{grid-row:2;padding:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;outline:none}
+  .reading{position:relative;background:var(--stage);grid-template:minmax(0,1fr) / minmax(0,1fr)}
+  .reading>.mobile-ui{position:absolute;inset:0 0 auto;height:52px;z-index:1;background:var(--stage)}
+  .reading>#dock{inset:auto 0 0;height:82px}
+  .reading>.stage{grid-row:1;padding:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;outline:none}
+  .reading>.stage.zoomed{touch-action:manipulation;overscroll-behavior:auto}
+  .stage.width .pages{padding-bottom:50dvh}
   .stage img{-webkit-touch-callout:none}
   body:not(.focus-read) .mobile-ui{display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
   .mobile-ui button,.mobile-ui a,#sheet button,#sheet a{border:0;min-height:44px;min-width:44px;display:flex;
@@ -163,7 +167,8 @@ body.focus-read #editor{display:none}
   #sheet .chapter[aria-current=true]{color:var(--accent);background:var(--over);box-shadow:none}
   #sheet .chapter b{font-size:14px}
   @media(max-height:540px){
-    .reading{grid-template-rows:44px minmax(0,1fr) 52px}
+    .reading>.mobile-ui{height:44px}
+    .reading>#dock{height:52px}
     body:not(.focus-read) #dock{grid-template:44px / 44px 1fr auto 44px;padding:0 12px;gap:6px}
     #scrub{grid-column:2;grid-row:1}
   }
@@ -628,7 +633,10 @@ const colorPath = (chapter, page) => chapter.colorFolder
 const index = new Map(chapters.map((chapter, c) => [chapter.volume + ':' + chapter.chapter, c]));
 const artworks = new Map(data.artworks.map(art => [art.volume + ':' + art.chapter + ':' + art.page, art]));
 let active = { c: 0, p: 1 };
-let widthMode = readSetting('fit') === 'width';
+const landscapePhone = matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 540px)');
+const fitKey = () => landscapePhone.matches ? 'landscape-fit' : 'fit';
+const preferredFit = () => (readSetting(fitKey()) || (landscapePhone.matches ? 'width' : 'height')) === 'width';
+let widthMode = preferredFit();
 let selectedChapter;
 let activeArt = 0;
 const editionModes = new Set(['single', 'classic', 'overlay']);
@@ -1011,8 +1019,16 @@ function applyFit() {
 $('fit').onclick = () => {
   widthMode = !widthMode;
   applyFit();
-  saveSetting('fit', widthMode ? 'width' : 'height');
+  saveSetting(fitKey(), widthMode ? 'width' : 'height');
 };
+function startPage() {
+  $('stage').scrollTo(0, 0);
+}
+landscapePhone.addEventListener('change', () => {
+  widthMode = preferredFit();
+  applyFit();
+  startPage();
+});
 applyFit();
 function buildChapters() {
   const list = $('chapter-list');
@@ -1186,7 +1202,7 @@ function draw() {
     $('location').replaceChildren(document.createTextNode(title + ' · Стр. ' + p + ' '), make('span', '', '· ' + art.label));
   }
   drawEdition(chapter, p, title);
-  $('stage').scrollTop = 0;
+  startPage();
   const last = art ? data.artworks.length : chapter.pages.length;
   $('jump').querySelector('label').textContent = art ? 'Цветная страница' : 'Страница';
   $('page-number').max = last;
@@ -1231,16 +1247,31 @@ function setReadingFocus(enabled) {
 let swipe;
 let suppressTap = false;
 const stage = $('stage');
-const zoomed = () => (window.visualViewport?.scale || 1) > 1.02;
+const zoomed = () => (window.visualViewport?.scale || 1) > 1.01;
+function syncZoom() {
+  const enlarged = zoomed();
+  stage.classList.toggle('zoomed', enlarged);
+  if (enlarged) {
+    swipe = null;
+    suppressTap = true;
+  }
+}
+window.visualViewport?.addEventListener('resize', syncZoom);
+window.addEventListener('pageshow', syncZoom);
+syncZoom();
 stage.addEventListener('touchstart', event => {
   suppressTap = event.touches.length !== 1 || zoomed();
-  swipe = suppressTap ? null : event.touches[0];
+  const touch = event.touches[0];
+  swipe = suppressTap ? null : {clientX:touch.clientX, clientY:touch.clientY, top:stage.scrollTop};
 }, {passive:true});
 stage.addEventListener('touchcancel', () => { swipe = null; suppressTap = true; });
 stage.addEventListener('touchend', event => {
   const start = swipe;
   swipe = null;
-  if (!start || zoomed() || event.touches.length) return;
+  if (!start || zoomed() || event.touches.length || Math.abs(stage.scrollTop - start.top) > 3) {
+    suppressTap = true;
+    return;
+  }
   const end = event.changedTouches[0];
   const dx = end.clientX - start.clientX;
   const dy = end.clientY - start.clientY;
