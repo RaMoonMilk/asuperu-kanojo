@@ -80,12 +80,15 @@ body.focus-read #reader,body.focus-read #reader:not(.art-only){
 body.focus-read .reading{grid-template-rows:minmax(0,1fr)}
 body.focus-read .reading>.stage{grid-row:1;padding:0;outline:none}
 .stage{cursor:pointer;touch-action:manipulation}
+#stage:has(#partial-color-note:not([hidden])){position:relative}
+#partial-color-note{position:absolute;z-index:2;inset:auto 8px 8px auto;margin:0;padding:4px 8px;border-radius:6px;background:var(--panel);color:var(--ink);font-size:13px;pointer-events:none}
 .stage,.mobile-ui,.controls .turn{-webkit-tap-highlight-color:transparent}
 .reading #stage:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .stage img{user-select:none;-webkit-user-drag:none}
 #library{max-width:960px;margin:auto;padding:clamp(24px,6vw,74px) 24px}
 #library h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;margin:0 0 28px}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,44px)}
+@media(min-width:900px){.shelf:has([data-book=koi]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .book{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .book img{display:block;width:100%;height:clamp(210px,46vh,475px);object-fit:contain;background:var(--stage);border-radius:5px}
 .book strong{font-size:clamp(20px,3vw,28px);margin:16px 0 4px;letter-spacing:-.025em}
@@ -194,6 +197,11 @@ body.focus-read #editor{display:none}
       <strong>Счастье</strong><small>50 глав · Первая глава в цвете · 18+</small>
       <span>Начать чтение →</span>
     </a>
+    <a class="book" href="?manga=koi#read" data-book="koi">
+      <img src="pages/koi-goku-no-toshi/cover.jpg" alt="">
+      <strong>Город - Любовная тюрьма</strong><small>48 глав · Koi Goku no Toshi · 18+</small>
+      <span>Начать чтение →</span>
+    </a>
   </div>
 </main>
 <dialog id="looks" aria-labelledby="looks-name"><form method="dialog"><button>Закрыть</button></form><h2 id="looks-name">Образы · Первое посещение</h2><p>Том 1 · Глава 1　 /　 Базовые цвета при нейтральном освещении</p><section><article><h3>Ёкои</h3><div><i style="background:#593924"></i>Глаза · карие<code>#593924</code></div><div><i style="background:#14141C"></i>Волосы<code>#14141C</code></div><div><i style="background:#FDD5B8"></i>Кожа<code>#FDD5B8</code></div><div><i style="background:#48677B"></i>Ворот и рукава<code>#48677B</code></div><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div><div><i style="background:#444563"></i>Брюки<code>#444563</code></div><div><i style="background:#98A9C2"></i>Отвороты<code>#98A9C2</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div></article><article><h3>Сайто</h3><div><i style="background:#100D0E"></i>Глаза · почти чёрные<code>#100D0E</code></div><div><i style="background:#E4C193"></i>Волосы<code>#E4C193</code></div><div><i style="background:#FFD6BD"></i>Кожа<code>#FFD6BD</code></div><div><i style="background:#F5DFC5"></i>Ворот и свитер<code>#F5DFC5</code></div><div><i style="background:#E5D0B8"></i>Пальто<code>#E5D0B8</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#D5D8D5"></i>Оправа<code>#D5D8D5</code></div><div><i style="background:#C93650"></i>Серьга<code>#C93650</code></div><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E8D4B6"></i>Сумка<code>#E8D4B6</code></div><div><i style="background:#EFE4D0"></i>Носки<code>#EFE4D0</code></div><div><i style="background:#C68D53"></i>Сапоги<code>#C68D53</code></div></article><article><h3>Квартира</h3><div><i style="background:#EFDCD1"></i>Стены<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#ABA0A4"></i>Потолок<code>#ABA0A4</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#EDC59F"></i>Низкий стол<code>#EDC59F</code></div><div><i style="background:#EBD8C0"></i>Рабочий стол<code>#EBD8C0</code></div><div><i style="background:#8B99AC"></i>Компьютер<code>#8B99AC</code></div><div><i style="background:#DCCDC4"></i>Кресло<code>#DCCDC4</code></div><div><i style="background:#C3D4E3"></i>Постель<code>#C3D4E3</code></div><div><i style="background:#95A4B2"></i>Рама окна<code>#95A4B2</code></div></article></section><p>У Сайто глаза почти чёрные, с едва тёплым нижним краем. У Ёкои карие. Зрачки у обоих чёрные. У Сайто ворот и рукава связаны из той же бежевой пряжи, что и свитер.</p><details><summary>Другие образы и предметы первого тома</summary><!-- looks:start --><section><article><p>Глава 1</p><h3>Дом Ёкои · лестница и вход</h3><div><i style="background:#EEDFD1"></i>Фасад<code>#EEDFD1</code></div><div><i style="background:#64778A"></i>Лестница и перила<code>#64778A</code></div><div><i style="background:#B7D6EE"></i>Стекло<code>#B7D6EE</code></div><div><i style="background:#DAD5CE"></i>Дверь<code>#DAD5CE</code></div><div><i style="background:#C9CCD2"></i>Бетон<code>#C9CCD2</code></div></article><article><p>Глава 1</p><h3>Растительность у дома и бани</h3><div><i style="background:#818A69"></i>Листва<code>#818A69</code></div><div><i style="background:#44533F"></i>Тени в листве<code>#44533F</code></div><div><i style="background:#BCC19D"></i>Листва на свету<code>#BCC19D</code></div></article><article><p>Глава 2</p><h3>Ёкои · доставка газет</h3><div><i style="background:#536B82"></i>Спина и рукава<code>#536B82</code></div><div><i style="background:#F1E6D5"></i>Перед куртки<code>#F1E6D5</code></div><div><i style="background:#201F29"></i>Манжеты и пояс<code>#201F29</code></div><div><i style="background:#918379"></i>Джинсы<code>#918379</code></div><div><i style="background:#F1E6D5"></i>Сумка<code>#F1E6D5</code></div></article><article><p>Глава 2</p><h3>Квартира Ёкои · телефон Сайто</h3><div><i style="background:#FAF9F5"></i>Рамка<code>#FAF9F5</code></div><div><i style="background:#BEBAB9"></i>Корпус<code>#BEBAB9</code></div><div><i style="background:#B1C0D8"></i>Экран<code>#B1C0D8</code></div></article><article><p>Глава 3</p><h3>Ёкои · прогулка в парке</h3><div><i style="background:#8C8C8B"></i>Рубашка в клетку<code>#8C8C8B</code></div><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div><div><i style="background:#48677B"></i>Горловина<code>#48677B</code></div><div><i style="background:#222436"></i>Спортивные брюки<code>#222436</code></div><div><i style="background:#F9F7F0"></i>Лампас<code>#F9F7F0</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div></article><article><p>Глава 3</p><h3>Квартира Ёкои · перевязка</h3><div><i style="background:#FAF9F5"></i>Бинт<code>#FAF9F5</code></div><div><i style="background:#A4A5A6"></i>Зажим<code>#A4A5A6</code></div><div><i style="background:#A6BCB4"></i>Упаковка<code>#A6BCB4</code></div></article><article><p>Глава 3</p><h3>Прогулка в парке · Хати и девочка</h3><div><i style="background:#C18652"></i>Шерсть<code>#C18652</code></div><div><i style="background:#FFF2D7"></i>Отметины<code>#FFF2D7</code></div><div><i style="background:#222128"></i>Ошейник<code>#222128</code></div><div><i style="background:#F3D6CE"></i>Кофта<code>#F3D6CE</code></div><div><i style="background:#B46E78"></i>Юбка<code>#B46E78</code></div><div><i style="background:#FFF6E8"></i>Гольфы<code>#FFF6E8</code></div></article><article><p>Глава 4</p><h3>Квартира Ёкои · вещи в комнате</h3><div><i style="background:#8B99AC"></i>Мышь<code>#8B99AC</code></div><div><i style="background:#FFF9ED"></i>Циферблат<code>#FFF9ED</code></div><div><i style="background:#929BA5"></i>Обод часов<code>#929BA5</code></div><div><i style="background:#597869"></i>Удостоверение<code>#597869</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#F0F3F6"></i>Подушка<code>#F0F3F6</code></div><div><i style="background:#D6E8EF"></i>Стакан<code>#D6E8EF</code></div><div><i style="background:#ABB9C7"></i>Блистер<code>#ABB9C7</code></div><div><i style="background:#15151D"></i>Маркер<code>#15151D</code></div><div><i style="background:#FFF9ED"></i>Записка<code>#FFF9ED</code></div></article><article><p>Глава 4</p><h3>Рисунки и воспоминания Сайто</h3><div><i style="background:#9EB4B8"></i>Тени<code>#9EB4B8</code></div><div><i style="background:#5B6B87"></i>Форма<code>#5B6B87</code></div><div><i style="background:#FFF0D3"></i>Бумага<code>#FFF0D3</code></div><div><i style="background:#323759"></i>Ночь<code>#323759</code></div><div><i style="background:#509DA4"></i>Море<code>#509DA4</code></div><div><i style="background:#86804C"></i>Панцирь<code>#86804C</code></div></article><article><p>Глава 6</p><h3>Ёкои · домашний реглан</h3><div><i style="background:#667F94"></i>Рукава и ворот<code>#667F94</code></div><div><i style="background:#FFF9E9"></i>Реглан<code>#FFF9E9</code></div><div><i style="background:#222436"></i>Брюки<code>#222436</code></div></article><article><p>Глава 6</p><h3>Ёкои · дорога в баню</h3><div><i style="background:#48677B"></i>Рубашка в клетку<code>#48677B</code></div><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div><div><i style="background:#48677B"></i>Горловина<code>#48677B</code></div><div><i style="background:#222436"></i>Спортивные брюки<code>#222436</code></div><div><i style="background:#F9F7F0"></i>Лампас<code>#F9F7F0</code></div><div><i style="background:#697C90"></i>Рюкзак<code>#697C90</code></div></article><article><p>Глава 6</p><h3>Гашияма · карикатура</h3><div><i style="background:#D1E6D9"></i>Футболка<code>#D1E6D9</code></div><div><i style="background:#100D0E"></i>Волосы<code>#100D0E</code></div></article><article><p>Глава 6</p><h3>Мать и Юта · баня</h3><div><i style="background:#996044"></i>Волосы<code>#996044</code></div><div><i style="background:#FFF9ED"></i>Блузка<code>#FFF9ED</code></div><div><i style="background:#D7806E"></i>Цветы<code>#D7806E</code></div><div><i style="background:#788A9D"></i>Джинсы<code>#788A9D</code></div><div><i style="background:#39717A"></i>Футболка Юты<code>#39717A</code></div></article><article><p>Глава 6</p><h3>Общественная баня</h3><div><i style="background:#414B60"></i>Крыша<code>#414B60</code></div><div><i style="background:#DAA96D"></i>Шкафчики<code>#DAA96D</code></div><div><i style="background:#BE7772"></i>Занавеска<code>#BE7772</code></div><div><i style="background:#B7D7C7"></i>Шампунь<code>#B7D7C7</code></div><div><i style="background:#E8D4B6"></i>Таз<code>#E8D4B6</code></div><div><i style="background:#FFF9ED"></i>Полотенце<code>#FFF9ED</code></div><div><i style="background:#B8DCDE"></i>Стены<code>#B8DCDE</code></div><div><i style="background:#F4E8D2"></i>Пол<code>#F4E8D2</code></div><div><i style="background:#9ED7DF"></i>Вода<code>#9ED7DF</code></div><div><i style="background:#86AAD1"></i>Панно<code>#86AAD1</code></div></article><article><p>Глава 6</p><h3>Сома · доставка газет</h3><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div><div><i style="background:#17171B"></i>Рукава<code>#17171B</code></div><div><i style="background:#697C90"></i>Джинсы<code>#697C90</code></div><div><i style="background:#D4A253"></i>Ремень<code>#D4A253</code></div></article><article><p>Глава 7</p><h3>Ёкои · ночная доставка</h3><div><i style="background:#48677B"></i>Рубашка в клетку<code>#48677B</code></div><div><i style="background:#697C90"></i>Сумка<code>#697C90</code></div><div><i style="background:#FFF9E9"></i>Ремень<code>#FFF9E9</code></div><div><i style="background:#DDE5E8"></i>Рабочая куртка<code>#DDE5E8</code></div><div><i style="background:#F1F0E8"></i>Шлем<code>#F1F0E8</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div><div><i style="background:#637E99"></i>Шорты<code>#637E99</code></div><div><i style="background:#DDE6EF"></i>Полоски<code>#DDE6EF</code></div></article><article><p>Глава 7</p><h3>Воспоминания Ёкои</h3><div><i style="background:#C4D3E2"></i>Фон<code>#C4D3E2</code></div><div><i style="background:#EAE1D6"></i>Футболка<code>#EAE1D6</code></div><div><i style="background:#333C51"></i>Форма<code>#333C51</code></div></article><article><p>Глава 7</p><h3>Ночная доставка</h3><div><i style="background:#E1E7ED"></i>Телефон<code>#E1E7ED</code></div><div><i style="background:#D5E5DF"></i>Мопед<code>#D5E5DF</code></div><div><i style="background:#48525F"></i>Корзина<code>#48525F</code></div><div><i style="background:#273650"></i>Небо<code>#273650</code></div><div><i style="background:#FCE4AB"></i>Свет фонарей<code>#FCE4AB</code></div></article><article><p>Глава 7</p><h3>Школьная форма · воспоминания</h3><div><i style="background:#303B58"></i>Матросский воротник<code>#303B58</code></div><div><i style="background:#E9EFF5"></i>Отделка<code>#E9EFF5</code></div><div><i style="background:#31394F"></i>Юбка<code>#31394F</code></div></article><article><p>Глава 8</p><h3>Ёкои · после душа</h3><div><i style="background:#FFF9ED"></i>Футболка<code>#FFF9ED</code></div><div><i style="background:#333B52"></i>Шорты<code>#333B52</code></div><div><i style="background:#A5BBC9"></i>Полотенце<code>#A5BBC9</code></div></article><article><p>Глава 8</p><h3>Квартира Ёкои · доставка</h3><div><i style="background:#C89B6A"></i>Коробка<code>#C89B6A</code></div><div><i style="background:#C18A53"></i>Медведь<code>#C18A53</code></div><div><i style="background:#E3C293"></i>Мордочка<code>#E3C293</code></div></article><article><p>Глава 8</p><h3>Сайто · душ на дому</h3><div><i style="background:#D5D8D5"></i>Серьга<code>#D5D8D5</code></div></article><article><p>Глава 8</p><h3>Сайто · после душа</h3><div><i style="background:#B8CAD9"></i>Футболка<code>#B8CAD9</code></div><div><i style="background:#384962"></i>Полоски<code>#384962</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 9</p><h3>Ёкои · в магазине</h3><div><i style="background:#8C8C8B"></i>Рубашка в клетку<code>#8C8C8B</code></div><div><i style="background:#374765"></i>Футболка<code>#374765</code></div><div><i style="background:#282834"></i>Брюки<code>#282834</code></div></article><article><p>Глава 9</p><h3>Ёкои · у футона</h3><div><i style="background:#53647D"></i>Футболка<code>#53647D</code></div><div><i style="background:#353748"></i>Брюки<code>#353748</code></div></article><article><p>Глава 9</p><h3>Сайто · утро</h3><div><i style="background:#DCE6F1"></i>Футболка<code>#DCE6F1</code></div><div><i style="background:#534554"></i>Брюки<code>#534554</code></div></article><article><p>Глава 9</p><h3>Утро · квартира Ёкои</h3><div><i style="background:#D2DFEB"></i>Одеяло<code>#D2DFEB</code></div><div><i style="background:#D5E3F0"></i>Подушка<code>#D5E3F0</code></div><div><i style="background:#9CAEC1"></i>Пол<code>#9CAEC1</code></div></article><article><p>Глава 9</p><h3>Форма из воспоминаний</h3><div><i style="background:#303B52"></i>Форма<code>#303B52</code></div><div><i style="background:#EEE4CA"></i>Отделка<code>#EEE4CA</code></div></article><article><p>Глава 10</p><h3>Ёкои дома, футболка с V-образным вырезом</h3><div><i style="background:#52677C"></i>Футболка<code>#52677C</code></div><div><i style="background:#222436"></i>Горловина<code>#222436</code></div></article><article><p>Глава 10</p><h3>Квартира Ёкои, разговор и рукопись</h3><div><i style="background:#C18A53"></i>Медведь<code>#C18A53</code></div></article><article><p>Глава 10</p><h3>Сайто дома, футболка с полосами</h3><div><i style="background:#FFF4E7"></i>Футболка<code>#FFF4E7</code></div><div><i style="background:#333B52"></i>Полосы на рукаве<code>#333B52</code></div><div><i style="background:#9FAAB4"></i>Брюки<code>#9FAAB4</code></div></article><article><p>Глава 11</p><h3>Ёкои на улице и в больнице</h3><div><i style="background:#577084"></i>Куртка<code>#577084</code></div><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div></article><article><p>Глава 11</p><h3>Медицинский центр Микава</h3><div><i style="background:#B7BEC6"></i>Фасад<code>#B7BEC6</code></div><div><i style="background:#B6C0C7"></i>Пол<code>#B6C0C7</code></div></article><article><p>Глава 11</p><h3>Сайто в клетчатой рубашке</h3><div><i style="background:#E8D9C8"></i>Футболка<code>#E8D9C8</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 11</p><h3>Сайто на улице и в больнице</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#C68D53"></i>Ботинки<code>#C68D53</code></div></article><article><p>Глава 11</p><h3>Супермаркет Ониматсу</h3><div><i style="background:#E8DBCB"></i>Фасад<code>#E8DBCB</code></div></article><article><p>Глава 12</p><h3>Ёкои · по дороге домой</h3><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div></article><article><p>Глава 12</p><h3>Женщина в медицинском центре</h3><div><i style="background:#18171B"></i>Волосы<code>#18171B</code></div><div><i style="background:#58505B"></i>Сумка<code>#58505B</code></div></article><article><p>Глава 12</p><h3>Квартира Ёкои · напольное сиденье</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div></article><article><p>Глава 12</p><h3>Медицинский центр</h3><div><i style="background:#D6CEC5"></i>Фасад<code>#D6CEC5</code></div><div><i style="background:#DBDBD3"></i>Фон<code>#DBDBD3</code></div><div><i style="background:#D0D5D5"></i>Пол<code>#D0D5D5</code></div><div><i style="background:#91A0AA"></i>Скамья<code>#91A0AA</code></div></article><article><p>Глава 12</p><h3>Мужчина в медицинском центре</h3><div><i style="background:#19181D"></i>Волосы<code>#19181D</code></div><div><i style="background:#677572"></i>Куртка<code>#677572</code></div><div><i style="background:#272A31"></i>Футболка<code>#272A31</code></div><div><i style="background:#5C6772"></i>Брюки<code>#5C6772</code></div></article><article><p>Глава 12</p><h3>Саванна и дерево</h3><div><i style="background:#A6BAC8"></i>Небо<code>#A6BAC8</code></div></article><article><p>Глава 12</p><h3>Сайто · домашняя клетка</h3><div><i style="background:#E8D9C8"></i>Футболка<code>#E8D9C8</code></div><div><i style="background:#78899A"></i>Синяя клетка<code>#78899A</code></div><div><i style="background:#A18879"></i>Коричневая клетка<code>#A18879</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#EFE4D0"></i>Гольфы<code>#EFE4D0</code></div></article><article><p>Глава 12</p><h3>Сайто · по дороге домой</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#C68D53"></i>Ботинки<code>#C68D53</code></div></article><article><p>Глава 13</p><h3>Ёкои · домашняя футболка и шорты</h3><div><i style="background:#8197AC"></i>Футболка<code>#8197AC</code></div><div><i style="background:#454D60"></i>Шорты<code>#454D60</code></div></article><article><p>Глава 13</p><h3>Ёкои · клетчатая рубашка</h3><div><i style="background:#78848D"></i>Рубашка в клетку<code>#78848D</code></div><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div></article><article><p>Глава 13</p><h3>Кассир в супермаркете</h3><div><i style="background:#A48670"></i>Волосы<code>#A48670</code></div></article><article><p>Глава 13</p><h3>Квартира Ёкои · работа и рисунки</h3><div><i style="background:#8B99AC"></i>Монитор<code>#8B99AC</code></div><div><i style="background:#EBD8C0"></i>Стол<code>#EBD8C0</code></div></article><article><p>Глава 13</p><h3>Продавщица в супермаркете</h3><div><i style="background:#BAC0C0"></i>Волосы<code>#BAC0C0</code></div><div><i style="background:#A27B71"></i>Футболка<code>#A27B71</code></div></article><article><p>Глава 13</p><h3>Сайто · домашняя худи</h3><div><i style="background:#737887"></i>Брюки<code>#737887</code></div></article><article><p>Глава 13</p><h3>Соседка · одежда в клетку</h3><div><i style="background:#A98D79"></i>Волосы<code>#A98D79</code></div><div><i style="background:#AAA0AA"></i>Футболка<code>#AAA0AA</code></div></article><article><p>Глава 13</p><h3>Супермаркет</h3><div><i style="background:#DFDBD1"></i>Фон<code>#DFDBD1</code></div><div><i style="background:#EFE4CF"></i>Упаковка<code>#EFE4CF</code></div></article><article><p>Глава 14</p><h3>Ёкои · дождливое утро</h3><div><i style="background:#78899A"></i>Рубашка в клетку<code>#78899A</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div></article><article><p>Глава 14</p><h3>Ёкои · дома после дождя</h3><div><i style="background:#8A919F"></i>Джинсы<code>#8A919F</code></div><div><i style="background:#F3ECDC"></i>Гольфы<code>#F3ECDC</code></div></article><article><p>Глава 14</p><h3>Ёкои · утро</h3><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div><div><i style="background:#222436"></i>Спортивные брюки<code>#222436</code></div><div><i style="background:#F9F7F0"></i>Лампас<code>#F9F7F0</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div></article><article><p>Глава 14</p><h3>Воспоминания Такамацу</h3><div><i style="background:#A799A8"></i>Постель<code>#A799A8</code></div><div><i style="background:#F7E6E2"></i>Верх<code>#F7E6E2</code></div><div><i style="background:#A7ADBA"></i>Тени<code>#A7ADBA</code></div></article><article><p>Глава 14</p><h3>Гость · первое утро</h3><div><i style="background:#78655A"></i>Волосы<code>#78655A</code></div></article><article><p>Глава 14</p><h3>Дом Ёкои · утро и дождь</h3><div><i style="background:#EEDFD1"></i>Фасад<code>#EEDFD1</code></div><div><i style="background:#DAD5CE"></i>Дверь<code>#DAD5CE</code></div><div><i style="background:#C9CCD2"></i>Бетон<code>#C9CCD2</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#C3D4E3"></i>Постель<code>#C3D4E3</code></div><div><i style="background:#E2EAF1"></i>Подушка<code>#E2EAF1</code></div></article><article><p>Глава 14</p><h3>Квартира Ёкои · за работой</h3><div><i style="background:#EBD8C0"></i>Стол<code>#EBD8C0</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#8B99AC"></i>Монитор<code>#8B99AC</code></div></article><article><p>Глава 14</p><h3>Квартира Такамацу</h3><div><i style="background:#F1DDD2"></i>Фон<code>#F1DDD2</code></div><div><i style="background:#CBA585"></i>Стол<code>#CBA585</code></div><div><i style="background:#D5B390"></i>Стулья<code>#D5B390</code></div><div><i style="background:#FAF5EC"></i>Чашка<code>#FAF5EC</code></div><div><i style="background:#99704C"></i>Чай<code>#99704C</code></div><div><i style="background:#D7C6CD"></i>Занавеска<code>#D7C6CD</code></div></article><article><p>Глава 14</p><h3>Сайто · дождливое утро</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#DFD0BF"></i>Куртка<code>#DFD0BF</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 14</p><h3>Сайто · дома после дождя</h3><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#F3ECDC"></i>Гольфы<code>#F3ECDC</code></div></article><article><p>Глава 14</p><h3>Сайто · утро</h3><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 14</p><h3>Такамацу · дождливое утро</h3><div><i style="background:#CCC2D2"></i>Свитер<code>#CCC2D2</code></div><div><i style="background:#8B7E7B"></i>Юбка<code>#8B7E7B</code></div></article><article><p>Глава 14</p><h3>Такамацу · первое утро</h3><div><i style="background:#D3ABB4"></i>Блузка<code>#D3ABB4</code></div></article><article><p>Глава 15</p><h3>Школа · детство Сайто</h3><div><i style="background:#242732"></i>Волосы<code>#242732</code></div><div><i style="background:#B5CBD0"></i>Верх<code>#B5CBD0</code></div><div><i style="background:#F3ECDC"></i>Гольфы<code>#F3ECDC</code></div></article><article><p>Глава 16</p><h3>Ёкои · поездка за покупками</h3><div><i style="background:#506782"></i>Футболка<code>#506782</code></div><div><i style="background:#222436"></i>Брюки<code>#222436</code></div></article><article><p>Глава 16</p><h3>Пакет из магазина</h3><div><i style="background:#FFFAF3"></i>Упаковка<code>#FFFAF3</code></div><div><i style="background:#DA9264"></i>Логотип<code>#DA9264</code></div></article><article><p>Глава 16</p><h3>Сайто · поездка за покупками</h3><div><i style="background:#EED9BB"></i>Футболка<code>#EED9BB</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 17</p><h3>Ёкои в парке</h3><div><i style="background:#708498"></i>Рубашка в клетку<code>#708498</code></div><div><i style="background:#384962"></i>Горловина<code>#384962</code></div><div><i style="background:#48515E"></i>Джинсы<code>#48515E</code></div></article><article><p>Глава 17</p><h3>Сайто в парке</h3><div><i style="background:#E5D0B8"></i>Перед куртки<code>#E5D0B8</code></div><div><i style="background:#638887"></i>Футболка<code>#638887</code></div><div><i style="background:#34303F"></i>Брюки<code>#34303F</code></div></article><article><p>Глава 17</p><h3>Сайто в школе</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#3D4A66"></i>Матросский воротник<code>#3D4A66</code></div><div><i style="background:#E5DCBE"></i>Отделка<code>#E5DCBE</code></div></article><article><p>Глава 17</p><h3>Сайто дома</h3><div><i style="background:#94A79A"></i>Футболка<code>#94A79A</code></div><div><i style="background:#34303F"></i>Брюки<code>#34303F</code></div></article><article><p>Глава 19</p><h3>Ёкои · парк</h3><div><i style="background:#6E8290"></i>Рубашка в клетку<code>#6E8290</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div></article><article><p>Глава 19</p><h3>Ёкои · утро дома</h3><div><i style="background:#52677C"></i>Футболка<code>#52677C</code></div><div><i style="background:#222436"></i>Ошейник<code>#222436</code></div></article><article><p>Глава 19</p><h3>Квартира Ёкои · утро</h3><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#F0F3F6"></i>Подушка<code>#F0F3F6</code></div><div><i style="background:#EBD8C0"></i>Стол<code>#EBD8C0</code></div><div><i style="background:#FFF9ED"></i>Циферблат<code>#FFF9ED</code></div><div><i style="background:#929BA5"></i>Обод часов<code>#929BA5</code></div></article><article><p>Глава 19</p><h3>Парк · дорожка и ручей</h3><div><i style="background:#8C9C9B"></i>Вода<code>#8C9C9B</code></div></article><article><p>Глава 19</p><h3>Сайто · домашняя клетка</h3><div><i style="background:#E8D9C8"></i>Футболка<code>#E8D9C8</code></div><div><i style="background:#78899A"></i>Синяя клетка<code>#78899A</code></div><div><i style="background:#A18879"></i>Коричневая клетка<code>#A18879</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 19</p><h3>Сайто · прогулка и магазин</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#383342"></i>Брюки<code>#383342</code></div><div><i style="background:#C68D53"></i>Ботинки<code>#C68D53</code></div></article><article><p>Глава 19</p><h3>Сайто · утро дома</h3><div><i style="background:#FFF4E7"></i>Футболка<code>#FFF4E7</code></div><div><i style="background:#333B52"></i>Полоски<code>#333B52</code></div><div><i style="background:#9FAAB4"></i>Брюки<code>#9FAAB4</code></div></article><article><p>Глава 20</p><h3>Ёкои · рабочая рубашка</h3><div><i style="background:#8D9DAF"></i>Полоски<code>#8D9DAF</code></div><div><i style="background:#F1E6D5"></i>Ремень<code>#F1E6D5</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div></article><article><p>Глава 20</p><h3>Жара · квартира и улица</h3><div><i style="background:#ADC9E3"></i>Небо<code>#ADC9E3</code></div><div><i style="background:#D5E5DF"></i>Мопед<code>#D5E5DF</code></div></article><article><p>Глава 20</p><h3>Сайто · жаркое утро</h3><div><i style="background:#72847F"></i>Футболка<code>#72847F</code></div></article><article><p>Глава 20</p><h3>Сайто · футболка в вертикальную полоску</h3><div><i style="background:#B8CAD9"></i>Футболка<code>#B8CAD9</code></div><div><i style="background:#384962"></i>Полоски<code>#384962</code></div><div><i style="background:#9FAAB4"></i>Брюки<code>#9FAAB4</code></div></article><article><p>Глава 21</p><h3>Врач в кабинете</h3><div><i style="background:#99928B"></i>Волосы<code>#99928B</code></div><div><i style="background:#F3EEE3"></i>Пальто<code>#F3EEE3</code></div><div><i style="background:#DFE3E0"></i>Футболка<code>#DFE3E0</code></div></article><article><p>Глава 21</p><h3>Класс</h3><div><i style="background:#DFD9CF"></i>Фон<code>#DFD9CF</code></div><div><i style="background:#CBB194"></i>Стол<code>#CBB194</code></div></article><article><p>Глава 21</p><h3>Комната Сайто · воспоминания</h3><div><i style="background:#E6DDD5"></i>Фон<code>#E6DDD5</code></div><div><i style="background:#CBD5DC"></i>Шторы<code>#CBD5DC</code></div><div><i style="background:#D6DDE4"></i>Постель<code>#D6DDE4</code></div><div><i style="background:#D8C6AF"></i>Стол<code>#D8C6AF</code></div><div><i style="background:#8B99AC"></i>Монитор<code>#8B99AC</code></div><div><i style="background:#C18A53"></i>Медведь<code>#C18A53</code></div></article><article><p>Глава 21</p><h3>Медкабинет школы</h3><div><i style="background:#DAD8D1"></i>Фон<code>#DAD8D1</code></div><div><i style="background:#BDCCD2"></i>Шторы<code>#BDCCD2</code></div><div><i style="background:#CED2D1"></i>Пол<code>#CED2D1</code></div></article><article><p>Глава 21</p><h3>Молодой учитель · беседа с родителями</h3><div><i style="background:#877565"></i>Волосы<code>#877565</code></div><div><i style="background:#F4ECE1"></i>Футболка<code>#F4ECE1</code></div></article><article><p>Глава 21</p><h3>Сайто · домашняя одежда в воспоминаниях</h3><div><i style="background:#C9C2BF"></i>Футболка<code>#C9C2BF</code></div><div><i style="background:#818897"></i>Брюки<code>#818897</code></div><div><i style="background:#F0ECE6"></i>Гольфы<code>#F0ECE6</code></div></article><article><p>Глава 21</p><h3>Сайто · начальная школа</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#78889A"></i>Футболка<code>#78889A</code></div><div><i style="background:#868489"></i>Шорты<code>#868489</code></div><div><i style="background:#EDE4D5"></i>Гольфы<code>#EDE4D5</code></div><div><i style="background:#738096"></i>Обувь<code>#738096</code></div></article><article><p>Глава 21</p><h3>Сайто · тёмная клетка</h3><div><i style="background:#333A46"></i>Футболка<code>#333A46</code></div></article><article><p>Глава 21</p><h3>Сайто · школьная форма</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#3D4A66"></i>Форма<code>#3D4A66</code></div><div><i style="background:#343F57"></i>Юбка<code>#343F57</code></div><div><i style="background:#F0ECE6"></i>Гольфы<code>#F0ECE6</code></div><div><i style="background:#70554B"></i>Обувь<code>#70554B</code></div></article><article><p>Глава 21</p><h3>Учитель у доски</h3><div><i style="background:#272733"></i>Волосы<code>#272733</code></div></article><article><p>Глава 21</p><h3>Школьная медсестра</h3><div><i style="background:#27232A"></i>Волосы<code>#27232A</code></div><div><i style="background:#F5EEE3"></i>Пальто<code>#F5EEE3</code></div><div><i style="background:#708589"></i>Футболка<code>#708589</code></div></article><article><p>Глава 22</p><h3>Компьютер Сайто</h3><div><i style="background:#8795A9"></i>Монитор<code>#8795A9</code></div><div><i style="background:#D7DDE0"></i>Мышь<code>#D7DDE0</code></div><div><i style="background:#CBB49D"></i>Стол<code>#CBB49D</code></div></article><article><p>Глава 22</p><h3>Междугородний автобус</h3><div><i style="background:#162338"></i>Небо<code>#162338</code></div></article><article><p>Глава 22</p><h3>Сайто · дорога в Токио</h3><div><i style="background:#E4C193"></i>Волосы<code>#E4C193</code></div><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#E8D4B6"></i>Сумка<code>#E8D4B6</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#C68D53"></i>Ботинки<code>#C68D53</code></div></article><article><p>Глава 22</p><h3>Сайто · за компьютером</h3><div><i style="background:#74899C"></i>Футболка<code>#74899C</code></div><div><i style="background:#737D8D"></i>Брюки<code>#737D8D</code></div></article><article><p>Глава 22</p><h3>Сайто · парк и светофор</h3><div><i style="background:#737D8D"></i>Брюки<code>#737D8D</code></div></article><article><p>Глава 22</p><h3>Станция Синдзюку</h3><div><i style="background:#D5D0C9"></i>Бетон<code>#D5D0C9</code></div></article><article><p>Глава 23</p><h3>Ёкои · караоке и дорога домой</h3><div><i style="background:#52647B"></i>Горловина<code>#52647B</code></div></article><article><p>Глава 23</p><h3>Ёкои · ночь с ознобом</h3><div><i style="background:#FFF9E9"></i>Футболка<code>#FFF9E9</code></div><div><i style="background:#8997AA"></i>Шорты<code>#8997AA</code></div></article><article><p>Глава 23</p><h3>Караоке</h3><div><i style="background:#C9CCD2"></i>Бетон<code>#C9CCD2</code></div></article><article><p>Глава 23</p><h3>Квартира Ёкои · кондиционер</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#E2EAF1"></i>Подушка<code>#E2EAF1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div></article><article><p>Глава 23</p><h3>Квартира Ёкои · помощь при ознобе</h3><div><i style="background:#B4C6D7"></i>Таз<code>#B4C6D7</code></div><div><i style="background:#E2EAF1"></i>Подушка<code>#E2EAF1</code></div></article><article><p>Глава 23</p><h3>Сайто · вечер у кондиционера</h3><div><i style="background:#B4ACA5"></i>Брюки<code>#B4ACA5</code></div><div><i style="background:#F3ECDC"></i>Гольфы<code>#F3ECDC</code></div></article><article><p>Глава 23</p><h3>Сайто · караоке и дорога домой</h3><div><i style="background:#F3E5DE"></i>Ошейник<code>#F3E5DE</code></div></article><article><p>Глава 23</p><h3>Сайто · школьное воспоминание в караоке</h3><div><i style="background:#181A20"></i>Волосы<code>#181A20</code></div></article><article><p>Глава 24</p><h3>Ёкои · день визита соседки</h3><div><i style="background:#9BAFC2"></i>Рубашка в клетку<code>#9BAFC2</code></div><div><i style="background:#374257"></i>Брюки<code>#374257</code></div></article><article><p>Глава 24</p><h3>Ёкои · до разговора за компьютером</h3><div><i style="background:#647787"></i>Полоски<code>#647787</code></div><div><i style="background:#252D3A"></i>Горловина<code>#252D3A</code></div></article><article><p>Глава 24</p><h3>Ёкои · укладывает Сайто</h3><div><i style="background:#333E54"></i>Футболка<code>#333E54</code></div><div><i style="background:#F1EBE0"></i>Горловина<code>#F1EBE0</code></div></article><article><p>Глава 24</p><h3>Квартира Ёкои · перед сном</h3><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#E2EAF1"></i>Подушка<code>#E2EAF1</code></div><div><i style="background:#202833"></i>Экран<code>#202833</code></div></article><article><p>Глава 24</p><h3>Пожилая соседка · визит</h3><div><i style="background:#756F7A"></i>Юбка<code>#756F7A</code></div></article><article><p>Глава 24</p><h3>Сайто · день визита соседки</h3><div><i style="background:#D1DDE2"></i>Футболка<code>#D1DDE2</code></div></article><article><p>Глава 24</p><h3>Сайто · до разговора за компьютером</h3><div><i style="background:#E0D5DD"></i>Горловина<code>#E0D5DD</code></div><div><i style="background:#A6ABB7"></i>Брюки<code>#A6ABB7</code></div></article><article><p>Глава 24</p><h3>Сайто · засыпает</h3><div><i style="background:#B4C1D2"></i>Футболка<code>#B4C1D2</code></div><div><i style="background:#A6ABB7"></i>Брюки<code>#A6ABB7</code></div></article><article><p>Глава 25</p><h3>Ёкои дома</h3><div><i style="background:#75889C"></i>Футболка<code>#75889C</code></div><div><i style="background:#343640"></i>Брюки<code>#343640</code></div></article><article><p>Глава 25</p><h3>Сайто на кухне</h3><div><i style="background:#94A79A"></i>Футболка<code>#94A79A</code></div><div><i style="background:#34303F"></i>Брюки<code>#34303F</code></div></article><article><p>Глава 27</p><h3>Ёкои · перед ночной сменой</h3><div><i style="background:#48677B"></i>Рубашка в клетку<code>#48677B</code></div></article><article><p>Глава 27</p><h3>Ёкои · после смены</h3><div><i style="background:#DDE5E8"></i>Рабочая куртка<code>#DDE5E8</code></div><div><i style="background:#F1F0E8"></i>Шлем<code>#F1F0E8</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div></article><article><p>Глава 27</p><h3>Ёкои · после стрижки</h3><div><i style="background:#667B8E"></i>Свитер<code>#667B8E</code></div><div><i style="background:#69748A"></i>Брюки<code>#69748A</code></div></article><article><p>Глава 27</p><h3>Квартира Ёкои</h3><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#EDC59F"></i>Стол<code>#EDC59F</code></div><div><i style="background:#EBD8C0"></i>Стол<code>#EBD8C0</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#F0F3F6"></i>Подушка<code>#F0F3F6</code></div><div><i style="background:#FFF9ED"></i>Циферблат<code>#FFF9ED</code></div><div><i style="background:#929BA5"></i>Обод часов<code>#929BA5</code></div></article><article><p>Глава 27</p><h3>Сайто · воспоминание о первом посещении</h3><div><i style="background:#F5DFC5"></i>Свитер<code>#F5DFC5</code></div></article><article><p>Глава 27</p><h3>Сайто · домашняя клетка после стрижки</h3><div><i style="background:#E8D9C8"></i>Футболка<code>#E8D9C8</code></div><div><i style="background:#78899A"></i>Синяя клетка<code>#78899A</code></div><div><i style="background:#A18879"></i>Коричневая клетка<code>#A18879</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#17232D"></i>Лампас<code>#17232D</code></div><div><i style="background:#AE9389"></i>Сумка<code>#AE9389</code></div></article><article><p>Глава 27</p><h3>Такамацу · домашний халат</h3><div><i style="background:#A98D79"></i>Волосы<code>#A98D79</code></div><div><i style="background:#433133"></i>Глаза<code>#433133</code></div><div><i style="background:#F0E4DC"></i>Отделка<code>#F0E4DC</code></div><div><i style="background:#A7838D"></i>Цветы<code>#A7838D</code></div></article><article><p>Глава 27</p><h3>Улица и доставка</h3><div><i style="background:#C9CCD2"></i>Бетон<code>#C9CCD2</code></div><div><i style="background:#D5E5DF"></i>Мопед<code>#D5E5DF</code></div><div><i style="background:#48525F"></i>Корзина<code>#48525F</code></div><div><i style="background:#2F3E56"></i>Небо<code>#2F3E56</code></div><div><i style="background:#EED3AA"></i>Свет фонарей<code>#EED3AA</code></div></article><article><p>Глава 28</p><h3>Ёкои · домашний реглан</h3><div><i style="background:#FFF9E9"></i>Реглан<code>#FFF9E9</code></div><div><i style="background:#667B8E"></i>Рукава<code>#667B8E</code></div><div><i style="background:#344354"></i>Горловина<code>#344354</code></div><div><i style="background:#222436"></i>Брюки<code>#222436</code></div><div><i style="background:#69748A"></i>Лампас<code>#69748A</code></div></article><article><p>Глава 28</p><h3>Больница</h3><div><i style="background:#DEDCD5"></i>Фасад<code>#DEDCD5</code></div><div><i style="background:#A0B4C5"></i>Стекло<code>#A0B4C5</code></div><div><i style="background:#C6D4DD"></i>Шторы<code>#C6D4DD</code></div><div><i style="background:#DCE6EA"></i>Постель<code>#DCE6EA</code></div></article><article><p>Глава 28</p><h3>Мама Сайто · школьные воспоминания</h3><div><i style="background:#9F7B65"></i>Волосы<code>#9F7B65</code></div><div><i style="background:#A893AA"></i>Свитер<code>#A893AA</code></div><div><i style="background:#E7E0D6"></i>Брюки<code>#E7E0D6</code></div><div><i style="background:#E7D2B8"></i>Сумка<code>#E7D2B8</code></div></article><article><p>Глава 28</p><h3>Сайто · дома после больницы</h3><div><i style="background:#918298"></i>Верх<code>#918298</code></div><div><i style="background:#AF9BAE"></i>Ошейник<code>#AF9BAE</code></div><div><i style="background:#6C6879"></i>Брюки<code>#6C6879</code></div></article><article><p>Глава 28</p><h3>Сайто · школьное воспоминание</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#3D4A66"></i>Форма<code>#3D4A66</code></div><div><i style="background:#E5DCBE"></i>Отделка<code>#E5DCBE</code></div><div><i style="background:#343F57"></i>Юбка<code>#343F57</code></div><div><i style="background:#F0ECE6"></i>Гольфы<code>#F0ECE6</code></div></article><article><p>Глава 28</p><h3>Такамацу · больница</h3><div><i style="background:#BCA9A6"></i>Юбка<code>#BCA9A6</code></div></article><article><p>Глава 29</p><h3>Ёкои · меланжевый джемпер</h3><div><i style="background:#344354"></i>Горловина<code>#344354</code></div></article><article><p>Глава 29</p><h3>Ёкои · однотонный V-джемпер</h3><div><i style="background:#455C73"></i>Горловина<code>#455C73</code></div><div><i style="background:#8F929A"></i>Брюки<code>#8F929A</code></div></article><article><p>Глава 29</p><h3>Героиня манги Ёкои</h3><div><i style="background:#A18D83"></i>Волосы<code>#A18D83</code></div><div><i style="background:#3D4A66"></i>Форма<code>#3D4A66</code></div></article><article><p>Глава 29</p><h3>Квартира Ёкои · раскадровка</h3><div><i style="background:#8B99AC"></i>Монитор<code>#8B99AC</code></div><div><i style="background:#EBD8C0"></i>Стол<code>#EBD8C0</code></div></article><article><p>Глава 29</p><h3>Сайто · домашняя футболка</h3><div><i style="background:#918298"></i>Футболка<code>#918298</code></div><div><i style="background:#373744"></i>Брюки<code>#373744</code></div></article><article><p>Глава 29</p><h3>Сайто · светлый ажурный свитер</h3><div><i style="background:#A6ABB7"></i>Брюки<code>#A6ABB7</code></div></article><article><p>Глава 30</p><h3>Ёкои · молочный реглан</h3><div><i style="background:#222436"></i>Брюки<code>#222436</code></div></article><article><p>Глава 30</p><h3>Ёкои · светлый полосатый свитшот</h3><div><i style="background:#8396A9"></i>Полоски<code>#8396A9</code></div></article><article><p>Глава 30</p><h3>Кояма и Ёкои · школьное воспоминание</h3><div><i style="background:#414C60"></i>Форма<code>#414C60</code></div><div><i style="background:#F3EBDD"></i>Футболка<code>#F3EBDD</code></div></article><article><p>Глава 30</p><h3>Рядом с домом · собака</h3><div><i style="background:#74675F"></i>Мордочка<code>#74675F</code></div></article><article><p>Глава 30</p><h3>Сайто · светлая водолазка с вырезами</h3><div><i style="background:#373744"></i>Брюки<code>#373744</code></div></article><article><p>Глава 30</p><h3>Школьная мастерская</h3><div><i style="background:#D8C2A7"></i>Стулья<code>#D8C2A7</code></div><div><i style="background:#DED7CE"></i>Фон<code>#DED7CE</code></div><div><i style="background:#D5D3CC"></i>Пол<code>#D5D3CC</code></div></article><article><p>Глава 31</p><h3>Ёкои · клетчатая рубашка и сумка</h3><div><i style="background:#758295"></i>Джинсы<code>#758295</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div></article><article><p>Глава 31</p><h3>Абэ · у двери</h3><div><i style="background:#9AA58D"></i>Верх<code>#9AA58D</code></div><div><i style="background:#EAE4DC"></i>Ошейник<code>#EAE4DC</code></div></article><article><p>Глава 31</p><h3>Квартира Ёкои · стакан и упаковка лекарства</h3><div><i style="background:#D6E8EF"></i>Стекло<code>#D6E8EF</code></div></article><article><p>Глава 31</p><h3>Рюноскэ · дома</h3><div><i style="background:#242737"></i>Футболка<code>#242737</code></div></article><article><p>Глава 31</p><h3>Сайто · цветочный свитер</h3><div><i style="background:#90A298"></i>Свитер<code>#90A298</code></div><div><i style="background:#DDD7BF"></i>Цветы<code>#DDD7BF</code></div><div><i style="background:#465163"></i>Манжеты и пояс<code>#465163</code></div><div><i style="background:#918B91"></i>Брюки<code>#918B91</code></div></article><article><p>Глава 31</p><h3>Такамацу · у двери</h3><div><i style="background:#8B7E7B"></i>Юбка<code>#8B7E7B</code></div></article><article><p>Глава 31</p><h3>Школьные воспоминания</h3><div><i style="background:#414C62"></i>Юбка<code>#414C62</code></div></article><article><p>Глава 31</p><h3>Школьный класс</h3><div><i style="background:#D6CFC5"></i>Фон<code>#D6CFC5</code></div></article><article><p>Глава 32</p><h3>Ёкои · визит в кабинет и прогулка</h3><div><i style="background:#48677B"></i>Футболка<code>#48677B</code></div><div><i style="background:#7C889C"></i>Джинсы<code>#7C889C</code></div></article><article><p>Глава 32</p><h3>Врач · кабинет</h3><div><i style="background:#484A4C"></i>Волосы<code>#484A4C</code></div><div><i style="background:#F3EEE3"></i>Пальто<code>#F3EEE3</code></div><div><i style="background:#DFE3E0"></i>Футболка<code>#DFE3E0</code></div></article><article><p>Глава 32</p><h3>Знакомый на велосипеде</h3><div><i style="background:#2A2530"></i>Волосы<code>#2A2530</code></div><div><i style="background:#7F867D"></i>Куртка<code>#7F867D</code></div><div><i style="background:#4F596C"></i>Брюки<code>#4F596C</code></div><div><i style="background:#C3B39A"></i>Сумка<code>#C3B39A</code></div></article><article><p>Глава 32</p><h3>Медицинский кабинет</h3><div><i style="background:#EBE1D4"></i>Фон<code>#EBE1D4</code></div></article><article><p>Глава 32</p><h3>Сайто · визит в кабинет и прогулка</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#DFD0BF"></i>Куртка<code>#DFD0BF</code></div><div><i style="background:#977F77"></i>Сумка<code>#977F77</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 32</p><h3>Сайто · однотонный V-образный вырез</h3><div><i style="background:#7E879B"></i>Брюки<code>#7E879B</code></div></article><article><p>Глава 32</p><h3>Сайто · светлая водолазка с вырезами</h3><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 33</p><h3>Ёкои в джемпере</h3><div><i style="background:#414F64"></i>Футболка<code>#414F64</code></div><div><i style="background:#323340"></i>Брюки<code>#323340</code></div></article><article><p>Глава 33</p><h3>Сайто в клетчатой рубашке</h3><div><i style="background:#9EA9BB"></i>Рубашка в клетку<code>#9EA9BB</code></div><div><i style="background:#52657C"></i>Полоски<code>#52657C</code></div><div><i style="background:#393341"></i>Брюки<code>#393341</code></div></article><article><p>Глава 34</p><h3>Ёкои · воспоминание первого визита</h3><div><i style="background:#FFF9E9"></i>Реглан<code>#FFF9E9</code></div><div><i style="background:#444563"></i>Брюки<code>#444563</code></div></article><article><p>Глава 34</p><h3>Ёкои · дома в реглане</h3><div><i style="background:#FFF9E9"></i>Реглан<code>#FFF9E9</code></div><div><i style="background:#667B8E"></i>Рукава<code>#667B8E</code></div><div><i style="background:#344354"></i>Горловина<code>#344354</code></div><div><i style="background:#222436"></i>Брюки<code>#222436</code></div><div><i style="background:#69748A"></i>Лампас<code>#69748A</code></div></article><article><p>Глава 34</p><h3>Ёкои · магазин в худи</h3><div><i style="background:#C0C9CF"></i>Капюшон<code>#C0C9CF</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#F1E6D5"></i>Сумка<code>#F1E6D5</code></div></article><article><p>Глава 34</p><h3>Ёкои · ночная футболка и клетка на улице</h3><div><i style="background:#79899B"></i>Футболка<code>#79899B</code></div><div><i style="background:#D4CDD0"></i>Ошейник<code>#D4CDD0</code></div><div><i style="background:#657A8F"></i>Рубашка в клетку<code>#657A8F</code></div></article><article><p>Глава 34</p><h3>Ёкои · разговор дома</h3><div><i style="background:#414F64"></i>Свитер<code>#414F64</code></div><div><i style="background:#323340"></i>Брюки<code>#323340</code></div></article><article><p>Глава 34</p><h3>Квартира Ёкои</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#EDC59F"></i>Стол<code>#EDC59F</code></div><div><i style="background:#EBD8C0"></i>Стол<code>#EBD8C0</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#F0F3F6"></i>Подушка<code>#F0F3F6</code></div><div><i style="background:#FFF9ED"></i>Циферблат<code>#FFF9ED</code></div><div><i style="background:#929BA5"></i>Обод часов<code>#929BA5</code></div></article><article><p>Глава 34</p><h3>Лес и огонёк</h3><div><i style="background:#263343"></i>Небо<code>#263343</code></div></article><article><p>Глава 34</p><h3>Рюноскэ · у двери</h3><div><i style="background:#A28C76"></i>Волосы<code>#A28C76</code></div><div><i style="background:#504334"></i>Глаза<code>#504334</code></div><div><i style="background:#B5B0BC"></i>Капюшон<code>#B5B0BC</code></div><div><i style="background:#6B7483"></i>Джинсы<code>#6B7483</code></div></article><article><p>Глава 34</p><h3>Сайто · водолазка с гусиной лапкой</h3><div><i style="background:#9EA9BB"></i>Свитер<code>#9EA9BB</code></div><div><i style="background:#393341"></i>Брюки<code>#393341</code></div></article><article><p>Глава 34</p><h3>Сайто · воспоминание первого визита</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Верх<code>#E5D0B8</code></div><div><i style="background:#E8D4B6"></i>Сумка<code>#E8D4B6</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 34</p><h3>Сайто · домашний верх в крапинку</h3><div><i style="background:#B5ACBB"></i>Верх<code>#B5ACBB</code></div><div><i style="background:#686579"></i>Брюки<code>#686579</code></div></article><article><p>Глава 34</p><h3>Сайто · магазин в берете</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#72847F"></i>Футболка<code>#72847F</code></div><div><i style="background:#393341"></i>Брюки<code>#393341</code></div></article><article><p>Глава 34</p><h3>Сайто · полосатый домашний верх</h3><div><i style="background:#F0E6DE"></i>Верх<code>#F0E6DE</code></div><div><i style="background:#A690A3"></i>Полоски<code>#A690A3</code></div><div><i style="background:#737184"></i>Брюки<code>#737184</code></div></article><article><p>Глава 35</p><h3>Ёкои · джемпер на день рождения</h3><div><i style="background:#667B8E"></i>Свитер<code>#667B8E</code></div><div><i style="background:#344354"></i>Ошейник<code>#344354</code></div><div><i style="background:#596272"></i>Брюки<code>#596272</code></div></article><article><p>Глава 35</p><h3>Октябрь и день рождения</h3><div><i style="background:#2F3E56"></i>Небо<code>#2F3E56</code></div><div><i style="background:#BAB4AD"></i>Подушка<code>#BAB4AD</code></div></article><article><p>Глава 35</p><h3>Сайто · тёмная клетка на день рождения</h3><div><i style="background:#48556A"></i>Футболка<code>#48556A</code></div><div><i style="background:#8193A8"></i>Синяя клетка<code>#8193A8</code></div><div><i style="background:#B4ACAB"></i>Коричневая клетка<code>#B4ACAB</code></div><div><i style="background:#33313F"></i>Брюки<code>#33313F</code></div><div><i style="background:#F3ECDC"></i>Гольфы<code>#F3ECDC</code></div></article><article><p>Глава 36</p><h3>Ёкои · выход из дома</h3><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div></article><article><p>Глава 36</p><h3>Дом и дорога</h3><div><i style="background:#EEDFD1"></i>Фасад<code>#EEDFD1</code></div><div><i style="background:#DAD5CE"></i>Дверь<code>#DAD5CE</code></div><div><i style="background:#B7C7D7"></i>Небо<code>#B7C7D7</code></div></article><article><p>Глава 36</p><h3>Квартира Ёкои</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#E2EAF1"></i>Подушка<code>#E2EAF1</code></div><div><i style="background:#C18A53"></i>Медведь<code>#C18A53</code></div><div><i style="background:#FFF9ED"></i>Циферблат<code>#FFF9ED</code></div><div><i style="background:#929BA5"></i>Обод часов<code>#929BA5</code></div></article><article><p>Глава 36</p><h3>Сайто · светлая вязаная водолазка</h3><div><i style="background:#272335"></i>Брюки<code>#272335</code></div></article><article><p>Глава 36</p><h3>Сайто · школа</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#3D4A66"></i>Форма<code>#3D4A66</code></div></article><article><p>Глава 36</p><h3>Школьные шкафчики</h3><div><i style="background:#B6AAA3"></i>Обувь<code>#B6AAA3</code></div></article><article><p>Глава 37</p><h3>Такамацу · второй визит</h3><div><i style="background:#8D849F"></i>Свитер<code>#8D849F</code></div><div><i style="background:#8B7E7B"></i>Юбка<code>#8B7E7B</code></div></article><article><p>Глава 37</p><h3>Такамацу · первый визит</h3><div><i style="background:#A87C59"></i>Волосы<code>#A87C59</code></div><div><i style="background:#8B7E7B"></i>Юбка<code>#8B7E7B</code></div></article><article><p>Глава 38</p><h3>Ёкои · домашний реглан</h3><div><i style="background:#7C889C"></i>Джинсы<code>#7C889C</code></div></article><article><p>Глава 38</p><h3>Ёкои · однотонный домашний свитер</h3><div><i style="background:#7C889C"></i>Джинсы<code>#7C889C</code></div></article><article><p>Глава 38</p><h3>Аптека</h3><div><i style="background:#8F9B82"></i>Фасад<code>#8F9B82</code></div></article><article><p>Глава 38</p><h3>Квартира Ёкои</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#F8F0E2"></i>Чашка<code>#F8F0E2</code></div><div><i style="background:#D6E8EF"></i>Стекло<code>#D6E8EF</code></div></article><article><p>Глава 38</p><h3>Сайто · воспоминания о боли</h3><div><i style="background:#918B91"></i>Брюки<code>#918B91</code></div></article><article><p>Глава 38</p><h3>Сайто · у низкого стола</h3><div><i style="background:#8699AC"></i>Футболка<code>#8699AC</code></div><div><i style="background:#918B91"></i>Брюки<code>#918B91</code></div></article><article><p>Глава 39</p><h3>Ёкои · редакция</h3><div><i style="background:#7C889C"></i>Джинсы<code>#7C889C</code></div></article><article><p>Глава 39</p><h3>Редакция</h3><div><i style="background:#D5D0C7"></i>Пол<code>#D5D0C7</code></div></article><article><p>Глава 39</p><h3>Сайто · горизонтальная вязка</h3><div><i style="background:#535866"></i>Брюки<code>#535866</code></div></article><article><p>Глава 39</p><h3>Телефон и планшет</h3><div><i style="background:#FAF9F5"></i>Рамка<code>#FAF9F5</code></div></article><article><p>Глава 39</p><h3>Шимизу · редакция</h3><div><i style="background:#B3ACA1"></i>Отделка<code>#B3ACA1</code></div><div><i style="background:#7A8493"></i>Брюки<code>#7A8493</code></div></article><article><p>Глава 40</p><h3>Ёкои в гостях</h3><div><i style="background:#73899F"></i>Футболка<code>#73899F</code></div></article><article><p>Глава 40</p><h3>Сайто в гостях</h3><div><i style="background:#35455C"></i>Рубашка в клетку<code>#35455C</code></div><div><i style="background:#8798A9"></i>Полоски<code>#8798A9</code></div></article><article><p>Глава 42</p><h3>Ёкои · полосатый джемпер</h3><div><i style="background:#A5ADB7"></i>Ошейник<code>#A5ADB7</code></div><div><i style="background:#758496"></i>Джинсы<code>#758496</code></div></article><article><p>Глава 42</p><h3>Абэ · узорчатый джемпер</h3><div><i style="background:#C6B8AE"></i>Волосы<code>#C6B8AE</code></div><div><i style="background:#EAE4DC"></i>Ошейник<code>#EAE4DC</code></div></article><article><p>Глава 42</p><h3>Квартира и улица вечером</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#EDC59F"></i>Стол<code>#EDC59F</code></div><div><i style="background:#334456"></i>Небо<code>#334456</code></div></article><article><p>Глава 42</p><h3>Прачечная</h3><div><i style="background:#E8DFD4"></i>Фон<code>#E8DFD4</code></div><div><i style="background:#444B5A"></i>Корзина<code>#444B5A</code></div><div><i style="background:#DBBF9F"></i>Скамья<code>#DBBF9F</code></div></article><article><p>Глава 42</p><h3>Рюноскэ · в прачечной</h3><div><i style="background:#A28C76"></i>Волосы<code>#A28C76</code></div><div><i style="background:#504334"></i>Глаза<code>#504334</code></div><div><i style="background:#E4DED5"></i>Футболка<code>#E4DED5</code></div><div><i style="background:#333540"></i>Брюки<code>#333540</code></div></article><article><p>Глава 42</p><h3>Сайто · светлый трикотаж в крапинку</h3><div><i style="background:#7C7E91"></i>Брюки<code>#7C7E91</code></div><div><i style="background:#EEE7DF"></i>Гольфы<code>#EEE7DF</code></div><div><i style="background:#7C8B9B"></i>Обувь<code>#7C8B9B</code></div></article><article><p>Глава 42</p><h3>Школьное воспоминание под дождём</h3><div><i style="background:#E5DCBE"></i>Отделка<code>#E5DCBE</code></div></article><article><p>Глава 43</p><h3>Ёкои · домашний реглан</h3><div><i style="background:#667B8E"></i>Рукава<code>#667B8E</code></div><div><i style="background:#344354"></i>Ошейник<code>#344354</code></div></article><article><p>Глава 43</p><h3>Ёкои · куртка с высоким воротом</h3><div><i style="background:#667B8E"></i>Куртка<code>#667B8E</code></div><div><i style="background:#E8DFD3"></i>Футболка<code>#E8DFD3</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#D7CFBE"></i>Сумка<code>#D7CFBE</code></div></article><article><p>Глава 43</p><h3>Сайто · водолазка с двумя пуговицами</h3><div><i style="background:#B6A89F"></i>Манжеты и пояс<code>#B6A89F</code></div></article><article><p>Глава 43</p><h3>Такамацу · у перил</h3><div><i style="background:#A87C59"></i>Волосы<code>#A87C59</code></div><div><i style="background:#DCD1C3"></i>Юбка<code>#DCD1C3</code></div></article><article><p>Глава 44</p><h3>Квартира · вечер</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#1E2B43"></i>Небо<code>#1E2B43</code></div></article><article><p>Глава 44</p><h3>Сайто · домашняя клетка</h3><div><i style="background:#E8D9C8"></i>Футболка<code>#E8D9C8</code></div><div><i style="background:#78899A"></i>Синяя клетка<code>#78899A</code></div><div><i style="background:#A18879"></i>Коричневая клетка<code>#A18879</code></div></article><article><p>Глава 45</p><h3>Ёкои · зимняя прогулка</h3><div><i style="background:#344354"></i>Манжеты и пояс<code>#344354</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#748393"></i>Кеды<code>#748393</code></div></article><article><p>Глава 45</p><h3>Сайто · детские и школьные воспоминания</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#78889A"></i>Футболка<code>#78889A</code></div><div><i style="background:#3D4A66"></i>Форма<code>#3D4A66</code></div></article><article><p>Глава 45</p><h3>Сайто · зимняя прогулка</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#A7BACB"></i>Куртка<code>#A7BACB</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#817876"></i>Ботинки<code>#817876</code></div><div><i style="background:#BAA796"></i>Сумка<code>#BAA796</code></div></article><article><p>Глава 45</p><h3>Спальня в воспоминаниях</h3><div><i style="background:#E6DDD5"></i>Фон<code>#E6DDD5</code></div><div><i style="background:#D6DDE4"></i>Постель<code>#D6DDE4</code></div><div><i style="background:#CBD5DC"></i>Занавеска<code>#CBD5DC</code></div><div><i style="background:#929BA5"></i>Обод часов<code>#929BA5</code></div><div><i style="background:#FFF9ED"></i>Циферблат<code>#FFF9ED</code></div></article><article><p>Глава 46</p><h3>Ёкои · домашний тёмный свитер</h3><div><i style="background:#DED9D1"></i>Горловина<code>#DED9D1</code></div><div><i style="background:#7C889C"></i>Джинсы<code>#7C889C</code></div></article><article><p>Глава 46</p><h3>Вечерний коридор</h3><div><i style="background:#EEDFD1"></i>Фон<code>#EEDFD1</code></div></article><article><p>Глава 46</p><h3>Квартира Ёкои</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#C3D4E3"></i>Одеяло<code>#C3D4E3</code></div><div><i style="background:#EDC59F"></i>Стол<code>#EDC59F</code></div></article><article><p>Глава 46</p><h3>Сайто · цветочный домашний верх</h3><div><i style="background:#9B9AB3"></i>Футболка<code>#9B9AB3</code></div><div><i style="background:#333641"></i>Брюки<code>#333641</code></div></article><article><p>Глава 46</p><h3>Такамацу · зимнее пальто</h3><div><i style="background:#A69193"></i>Пальто<code>#A69193</code></div><div><i style="background:#DCD4CD"></i>Ошейник<code>#DCD4CD</code></div></article><article><p>Глава 47</p><h3>Ёкои · домашний реглан</h3><div><i style="background:#333641"></i>Брюки<code>#333641</code></div></article><article><p>Глава 47</p><h3>Ванная</h3><div><i style="background:#F0F1EB"></i>Таз<code>#F0F1EB</code></div><div><i style="background:#C9CCD2"></i>Пол<code>#C9CCD2</code></div></article><article><p>Глава 47</p><h3>Сайто · трикотаж в горизонтальную полоску</h3><div><i style="background:#535866"></i>Брюки<code>#535866</code></div></article><article><p>Глава 47</p><h3>Тетрадь</h3><div><i style="background:#FFF9ED"></i>Бумага<code>#FFF9ED</code></div></article><article><p>Глава 48</p><h3>Ёкои на прогулке</h3><div><i style="background:#61768B"></i>Перед куртки<code>#61768B</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#8994A0"></i>Шапка<code>#8994A0</code></div></article><article><p>Глава 48</p><h3>Сайто на прогулке</h3><div><i style="background:#E5D0B8"></i>Перед куртки<code>#E5D0B8</code></div><div><i style="background:#302A3D"></i>Брюки<code>#302A3D</code></div><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div></article><article><p>Глава 49</p><h3>Ёкои после работы</h3><div><i style="background:#343C49"></i>Перед куртки<code>#343C49</code></div><div><i style="background:#A9A9AF"></i>Капюшон<code>#A9A9AF</code></div></article><article><p>Глава 51</p><h3>Ёкои · зимняя куртка</h3><div><i style="background:#61768B"></i>Куртка<code>#61768B</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#697C90"></i>Рюкзак<code>#697C90</code></div></article><article><p>Глава 51</p><h3>Больница</h3><div><i style="background:#EEEDE5"></i>Фон<code>#EEEDE5</code></div><div><i style="background:#D6D6D2"></i>Пол<code>#D6D6D2</code></div><div><i style="background:#DCE6E7"></i>Шторы<code>#DCE6E7</code></div></article><article><p>Глава 51</p><h3>Квартира Ёкои</h3><div><i style="background:#EFDCD1"></i>Фон<code>#EFDCD1</code></div><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#EDC59F"></i>Стол<code>#EDC59F</code></div></article><article><p>Глава 51</p><h3>Мать Сайто</h3><div><i style="background:#9F7B65"></i>Волосы<code>#9F7B65</code></div><div><i style="background:#50382C"></i>Глаза<code>#50382C</code></div><div><i style="background:#5E5967"></i>Юбка<code>#5E5967</code></div></article><article><p>Глава 51</p><h3>Сайто · дома у планшета</h3><div><i style="background:#818797"></i>Брюки<code>#818797</code></div></article><article><p>Глава 51</p><h3>Сайто · зимний путь в Йонаго</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#72847F"></i>Водолазка<code>#72847F</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#C68D53"></i>Ботинки<code>#C68D53</code></div><div><i style="background:#E8D4B6"></i>Сумка<code>#E8D4B6</code></div></article><article><p>Глава 52</p><h3>Ёкои в Йонаго</h3><div><i style="background:#61768B"></i>Куртка<code>#61768B</code></div><div><i style="background:#303D50"></i>Манжеты и пояс<code>#303D50</code></div><div><i style="background:#8994A0"></i>Шапка<code>#8994A0</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#697C90"></i>Рюкзак<code>#697C90</code></div></article><article><p>Глава 52</p><h3>Дорога и вокзал</h3><div><i style="background:#C9CCD2"></i>Бетон<code>#C9CCD2</code></div></article><article><p>Глава 52</p><h3>Отец Сайто</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#9CAFC0"></i>Отделка<code>#9CAFC0</code></div></article><article><p>Глава 52</p><h3>Раменная в Йонаго</h3><div><i style="background:#E5DCCF"></i>Фон<code>#E5DCCF</code></div></article><article><p>Глава 52</p><h3>Сайто в Йонаго</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#72847F"></i>Водолазка<code>#72847F</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#C68D53"></i>Ботинки<code>#C68D53</code></div><div><i style="background:#D7C4B0"></i>Рюкзак<code>#D7C4B0</code></div></article><article><p>Глава 53</p><h3>Ёкои · зимняя поездка</h3><div><i style="background:#61768B"></i>Куртка<code>#61768B</code></div><div><i style="background:#8994A0"></i>Шапка<code>#8994A0</code></div><div><i style="background:#697C90"></i>Рюкзак<code>#697C90</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div><div><i style="background:#748393"></i>Обувь<code>#748393</code></div></article><article><p>Глава 53</p><h3>Больничная палата</h3><div><i style="background:#E2E0D8"></i>Фон<code>#E2E0D8</code></div><div><i style="background:#D0DCDF"></i>Шторы<code>#D0DCDF</code></div><div><i style="background:#E4EBEF"></i>Подушка<code>#E4EBEF</code></div></article><article><p>Глава 53</p><h3>Зимняя набережная</h3><div><i style="background:#8DA9BA"></i>Вода<code>#8DA9BA</code></div><div><i style="background:#B9CEDC"></i>Небо<code>#B9CEDC</code></div></article><article><p>Глава 53</p><h3>Мать Сайто · зима</h3><div><i style="background:#9F7B65"></i>Волосы<code>#9F7B65</code></div><div><i style="background:#8C7987"></i>Пальто<code>#8C7987</code></div></article><article><p>Глава 53</p><h3>Отец Сайто · палата</h3><div><i style="background:#252833"></i>Волосы<code>#252833</code></div><div><i style="background:#9CAFC0"></i>Отделка<code>#9CAFC0</code></div></article><article><p>Глава 53</p><h3>Сайто · зимняя поездка</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#E5D0B8"></i>Куртка<code>#E5D0B8</code></div><div><i style="background:#72847F"></i>Водолазка<code>#72847F</code></div><div><i style="background:#272335"></i>Брюки<code>#272335</code></div><div><i style="background:#C68D53"></i>Ботинки<code>#C68D53</code></div></article><article><p>Глава 55</p><h3>Детский сад</h3><div><i style="background:#57647B"></i>Форма<code>#57647B</code></div><div><i style="background:#E6D5AE"></i>Шапка<code>#E6D5AE</code></div></article><article><p>Глава 55</p><h3>Йонаго зимой</h3><div><i style="background:#F3E7D8"></i>Свет фонарей<code>#F3E7D8</code></div><div><i style="background:#CBD7E0"></i>Небо<code>#CBD7E0</code></div><div><i style="background:#635949"></i>Деревья<code>#635949</code></div></article><article><p>Глава 55</p><h3>Сайто в школьных воспоминаниях</h3><div><i style="background:#3D4A66"></i>Форма<code>#3D4A66</code></div><div><i style="background:#E5DCBE"></i>Отделка формы<code>#E5DCBE</code></div></article><article><p>Глава 55</p><h3>Школьные воспоминания</h3><div><i style="background:#E8DFD5"></i>Фон<code>#E8DFD5</code></div><div><i style="background:#B9BFC5"></i>Пол<code>#B9BFC5</code></div><div><i style="background:#EAE9DE"></i>Свет фонарей<code>#EAE9DE</code></div></article><article><p>Глава 56</p><h3>Икэгами Айно на станции</h3><div><i style="background:#DED1BF"></i>Пальто<code>#DED1BF</code></div></article><article><p>Глава 56</p><h3>Спутник Айно на станции</h3><div><i style="background:#627284"></i>Куртка<code>#627284</code></div><div><i style="background:#DCD1C2"></i>Капюшон<code>#DCD1C2</code></div></article><article><p>Глава 56</p><h3>Станция</h3><div><i style="background:#B0C1CF"></i>Стекло<code>#B0C1CF</code></div><div><i style="background:#C9C6C1"></i>Бетон<code>#C9C6C1</code></div><div><i style="background:#464A50"></i>Телефон<code>#464A50</code></div></article><article><p>Глава 57</p><h3>Айно у вокзала</h3><div><i style="background:#AC8C7B"></i>Волосы<code>#AC8C7B</code></div><div><i style="background:#DED1BF"></i>Куртка<code>#DED1BF</code></div><div><i style="background:#3B4354"></i>Горловина<code>#3B4354</code></div></article><article><p>Глава 57</p><h3>Спутник Айно</h3><div><i style="background:#17151D"></i>Волосы<code>#17151D</code></div><div><i style="background:#627284"></i>Куртка<code>#627284</code></div><div><i style="background:#DCD1C2"></i>Капюшон<code>#DCD1C2</code></div></article><article><p>Глава 58</p><h3>Ёкои в полосатом свитере</h3><div><i style="background:#75889C"></i>Футболка<code>#75889C</code></div><div><i style="background:#F4E7D7"></i>Полоски<code>#F4E7D7</code></div><div><i style="background:#69748A"></i>Джинсы<code>#69748A</code></div></article><article><p>Глава 58</p><h3>Сайто дома после поездки</h3><div><i style="background:#94A79A"></i>Водолазка<code>#94A79A</code></div><div><i style="background:#34303F"></i>Брюки<code>#34303F</code></div></article><article><p>Глава 61</p><h3>Парень с серьгами в кафе</h3><div><i style="background:#222633"></i>Волосы<code>#222633</code></div><div><i style="background:#3E4A60"></i>Перед куртки<code>#3E4A60</code></div><div><i style="background:#E1DCCF"></i>Рукава<code>#E1DCCF</code></div><div><i style="background:#333D4C"></i>Манжеты и пояс<code>#333D4C</code></div><div><i style="background:#777587"></i>Футболка<code>#777587</code></div><div><i style="background:#5C6779"></i>Джинсы<code>#5C6779</code></div></article><article><p>Глава 66</p><h3>Ёкои на кухне</h3><div><i style="background:#F4E7D7"></i>Реглан<code>#F4E7D7</code></div><div><i style="background:#527979"></i>Рукава и ворот<code>#527979</code></div><div><i style="background:#777B83"></i>Джинсы<code>#777B83</code></div></article><article><p>Глава 66</p><h3>Сайто в джемпере в горошек</h3><div><i style="background:#BC8280"></i>Футболка<code>#BC8280</code></div><div><i style="background:#4D4950"></i>Брюки<code>#4D4950</code></div></article><article><p>Глава 67</p><h3>Ёкои дома в январе</h3><div><i style="background:#F4E7D7"></i>Реглан<code>#F4E7D7</code></div><div><i style="background:#527979"></i>Рукава и ворот<code>#527979</code></div><div><i style="background:#777B83"></i>Джинсы<code>#777B83</code></div></article><article><p>Глава 67</p><h3>Квартира зимой</h3><div><i style="background:#A4B9CC"></i>Шторы<code>#A4B9CC</code></div><div><i style="background:#AAB3C1"></i>Пол<code>#AAB3C1</code></div><div><i style="background:#D3C6BA"></i>Постель<code>#D3C6BA</code></div></article><article><p>Глава 67</p><h3>Сайто в горошек</h3><div><i style="background:#BC8280"></i>Футболка<code>#BC8280</code></div><div><i style="background:#403647"></i>Брюки<code>#403647</code></div></article><article><p>Глава 67</p><h3>Тасияма</h3><div><i style="background:#C09B73"></i>Волосы<code>#C09B73</code></div><div><i style="background:#898F7D"></i>Пальто<code>#898F7D</code></div><div><i style="background:#343541"></i>Сумка<code>#343541</code></div></article><article><p>Глава 68</p><h3>Ёкои в синем</h3><div><i style="background:#56697E"></i>Свитер<code>#56697E</code></div><div><i style="background:#34303F"></i>Брюки<code>#34303F</code></div></article><article><p>Глава 68</p><h3>Сайто дома</h3><div><i style="background:#94A79A"></i>Свитер<code>#94A79A</code></div><div><i style="background:#BC8280"></i>Юбка<code>#BC8280</code></div></article><article><p>Глава 71</p><h3>Ёкои на улице</h3><div><i style="background:#56697E"></i>Пальто<code>#56697E</code></div><div><i style="background:#343541"></i>Шарф<code>#343541</code></div></article><article><p>Глава 71</p><h3>Сайто на улице</h3><div><i style="background:#F1E4CF"></i>Берет<code>#F1E4CF</code></div><div><i style="background:#BC8280"></i>Пальто<code>#BC8280</code></div><div><i style="background:#E8DCCA"></i>Шарф<code>#E8DCCA</code></div><div><i style="background:#F4E7D7"></i>Свитер<code>#F4E7D7</code></div></article><article><p>Глава 75</p><h3>Ёкои · разговор по телефону</h3><div><i style="background:#F4E7D7"></i>Реглан<code>#F4E7D7</code></div><div><i style="background:#527979"></i>Рукава и ворот<code>#527979</code></div><div><i style="background:#777B83"></i>Джинсы<code>#777B83</code></div></article><article><p>Глава 75</p><h3>Ёкои · серо-лиловый джемпер</h3><div><i style="background:#727B89"></i>Брюки<code>#727B89</code></div></article><article><p>Глава 75</p><h3>Квартира Ёкои</h3><div><i style="background:#F3EEE4"></i>Фон<code>#F3EEE4</code></div><div><i style="background:#D0C1B0"></i>Занавеска<code>#D0C1B0</code></div><div><i style="background:#7C6253"></i>Стол<code>#7C6253</code></div><div><i style="background:#F2F1ED"></i>Подушка<code>#F2F1ED</code></div></article><article><p>Глава 75</p><h3>Коридор у квартир</h3><div><i style="background:#AEA7A1"></i>Бетон<code>#AEA7A1</code></div></article><article><p>Глава 75</p><h3>Мать Сайто · разговор по телефону</h3><div><i style="background:#AB967F"></i>Волосы<code>#AB967F</code></div><div><i style="background:#F2E9DA"></i>Футболка<code>#F2E9DA</code></div></article><article><p>Глава 75</p><h3>Сайто · полосы</h3><div><i style="background:#77707D"></i>Брюки<code>#77707D</code></div><div><i style="background:#EDE3CF"></i>Сумка<code>#EDE3CF</code></div></article><article><p>Глава 75</p><h3>Сайто · футболка с цитрусами</h3><div><i style="background:#F3E9D3"></i>Футболка<code>#F3E9D3</code></div><div><i style="background:#84967F"></i>Листва<code>#84967F</code></div><div><i style="background:#676779"></i>Брюки<code>#676779</code></div></article><article><p>Глава 75</p><h3>Такамацу · у перил</h3><div><i style="background:#D7CFBE"></i>Сумка<code>#D7CFBE</code></div></article><article><p>Глава 76</p><h3>Ёкои · велосипед</h3><div><i style="background:#9A7F75"></i>Шапка<code>#9A7F75</code></div><div><i style="background:#617783"></i>Куртка<code>#617783</code></div><div><i style="background:#394854"></i>Манжеты и пояс<code>#394854</code></div><div><i style="background:#777B83"></i>Джинсы<code>#777B83</code></div></article><article><p>Глава 76</p><h3>Сайто · дома после душа</h3><div><i style="background:#EEE8DB"></i>Гольфы<code>#EEE8DB</code></div></article><article><p>Глава 76</p><h3>Такамацу · вечерний комплект</h3><div><i style="background:#645160"></i>Куртка<code>#645160</code></div><div><i style="background:#493945"></i>Юбка<code>#493945</code></div><div><i style="background:#B6A397"></i>Сумка<code>#B6A397</code></div></article><article><p>Глава 77</p><h3>Ёкои · тонкие полосы</h3><div><i style="background:#75889C"></i>Полоски<code>#75889C</code></div></article><article><p>Глава 78</p><h3>Инвентаризация</h3><div><i style="background:#CAA984"></i>Коробка<code>#CAA984</code></div><div><i style="background:#B5B9B8"></i>Пол<code>#B5B9B8</code></div></article><article><p>Глава 78</p><h3>Сайто · первый день инвентаризации</h3><div><i style="background:#4D4950"></i>Брюки<code>#4D4950</code></div></article><article><p>Глава 80</p><h3>Сайто · второй день инвентаризации</h3><div><i style="background:#4D4950"></i>Брюки<code>#4D4950</code></div></article><article><p>Глава 81</p><h3>Гостья Ёкои · у двери</h3><div><i style="background:#211D25"></i>Волосы<code>#211D25</code></div><div><i style="background:#9C9194"></i>Куртка<code>#9C9194</code></div><div><i style="background:#433642"></i>Верх<code>#433642</code></div></article><article><p>Глава 81</p><h3>Сайто · третий день, возвращение домой</h3><div><i style="background:#4D4950"></i>Брюки<code>#4D4950</code></div></article><article><p>Глава 82</p><h3>Соума · встреча с Ёкои</h3><div><i style="background:#5D625B"></i>Куртка<code>#5D625B</code></div><div><i style="background:#EDE5D9"></i>Футболка<code>#EDE5D9</code></div></article><article><p>Глава 82</p><h3>Ямамура · встреча с Ёкои</h3><div><i style="background:#647F78"></i>Футболка<code>#647F78</code></div></article><article><p>Глава 83</p><h3>Ёкои дома в мелкую клетку</h3><div><i style="background:#638B89"></i>Футболка<code>#638B89</code></div><div><i style="background:#405957"></i>Синяя клетка<code>#405957</code></div></article><article><p>Глава 83</p><h3>Квартира в начале тома</h3><div><i style="background:#B59B86"></i>Пол<code>#B59B86</code></div><div><i style="background:#D8D0C7"></i>Фон<code>#D8D0C7</code></div><div><i style="background:#CFCCC5"></i>Постель<code>#CFCCC5</code></div><div><i style="background:#455371"></i>Небо<code>#455371</code></div></article><article><p>Глава 83</p><h3>Посетительница с тёмными волосами</h3><div><i style="background:#24232A"></i>Волосы<code>#24232A</code></div><div><i style="background:#898B78"></i>Куртка<code>#898B78</code></div><div><i style="background:#79868B"></i>Футболка<code>#79868B</code></div><div><i style="background:#665F5B"></i>Брюки<code>#665F5B</code></div></article><article><p>Глава 83</p><h3>Сайто дома в начале тома</h3><div><i style="background:#8E809A"></i>Футболка<code>#8E809A</code></div><div><i style="background:#CBBDB1"></i>Брюки<code>#CBBDB1</code></div></article><article><p>Глава 83</p><h3>Сайто на диване</h3><div><i style="background:#90A098"></i>Водолазка<code>#90A098</code></div><div><i style="background:#6D777D"></i>Телефон<code>#6D777D</code></div></article><article><p>Глава 84</p><h3>Ёкои в больнице</h3><div><i style="background:#788B97"></i>Рубашка в клетку<code>#788B97</code></div><div><i style="background:#4C626F"></i>Синяя клетка<code>#4C626F</code></div><div><i style="background:#F4E7D7"></i>Футболка<code>#F4E7D7</code></div><div><i style="background:#687689"></i>Джинсы<code>#687689</code></div></article><article><p>Глава 84</p><h3>Ёкои у двери утром</h3><div><i style="background:#F4E7D7"></i>Футболка<code>#F4E7D7</code></div><div><i style="background:#71878D"></i>Горловина<code>#71878D</code></div><div><i style="background:#687689"></i>Джинсы<code>#687689</code></div></article><article><p>Глава 84</p><h3>Больница</h3><div><i style="background:#E7E4D9"></i>Фон<code>#E7E4D9</code></div><div><i style="background:#AEBFBE"></i>Занавеска<code>#AEBFBE</code></div><div><i style="background:#EAE9E0"></i>Постель<code>#EAE9E0</code></div><div><i style="background:#C3C5B9"></i>Пол<code>#C3C5B9</code></div></article><article><p>Глава 84</p><h3>Длинноволосая посетительница</h3><div><i style="background:#C1A17B"></i>Волосы<code>#C1A17B</code></div><div><i style="background:#A58A9A"></i>Свитер<code>#A58A9A</code></div><div><i style="background:#8A8292"></i>Юбка<code>#8A8292</code></div></article><article><p>Глава 84</p><h3>Сайто на складе в полосатом свитере</h3><div><i style="background:#DCCCB6"></i>Свитер<code>#DCCCB6</code></div><div><i style="background:#AA99A7"></i>Полоски<code>#AA99A7</code></div></article><article><p>Глава 84</p><h3>Сайто на складе</h3><div><i style="background:#E0D1C0"></i>Куртка<code>#E0D1C0</code></div><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#B5A38C"></i>Сумка<code>#B5A38C</code></div><div><i style="background:#49464F"></i>Брюки<code>#49464F</code></div></article><article><p>Глава 84</p><h3>Склад</h3><div><i style="background:#C5AD8A"></i>Коробка<code>#C5AD8A</code></div><div><i style="background:#D9D8CB"></i>Фон<code>#D9D8CB</code></div></article><article><p>Глава 84</p><h3>Сотрудник склада с зачёсом и бородой</h3><div><i style="background:#A39789"></i>Волосы<code>#A39789</code></div><div><i style="background:#849398"></i>Форма<code>#849398</code></div><div><i style="background:#333A42"></i>Футболка<code>#333A42</code></div></article><article><p>Глава 86</p><h3>Сайто вечером дома в полоску</h3><div><i style="background:#E0CFB4"></i>Футболка<code>#E0CFB4</code></div><div><i style="background:#A8A19A"></i>Полоски<code>#A8A19A</code></div><div><i style="background:#484550"></i>Брюки<code>#484550</code></div></article><article><p>Глава 86</p><h3>Собеседник Ёкои в редакции</h3><div><i style="background:#463A3A"></i>Волосы<code>#463A3A</code></div><div><i style="background:#DDD9C8"></i>Куртка<code>#DDD9C8</code></div></article><article><p>Глава 87</p><h3>Ёкои под дождём</h3><div><i style="background:#DDD2DE"></i>Реглан<code>#DDD2DE</code></div><div><i style="background:#558D94"></i>Рукава и ворот<code>#558D94</code></div></article><article><p>Глава 87</p><h3>Сайто под дождём</h3><div><i style="background:#75658C"></i>Водолазка<code>#75658C</code></div><div><i style="background:#E0D1C0"></i>Куртка<code>#E0D1C0</code></div><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#B39A73"></i>Брюки<code>#B39A73</code></div><div><i style="background:#736048"></i>Коричневая клетка<code>#736048</code></div></article><article><p>Глава 88</p><h3>Дождливая ночь</h3><div><i style="background:#475469"></i>Небо<code>#475469</code></div><div><i style="background:#E7DDD4"></i>Постель<code>#E7DDD4</code></div><div><i style="background:#C5BFBD"></i>Занавеска<code>#C5BFBD</code></div><div><i style="background:#BE9878"></i>Медведь<code>#BE9878</code></div></article><article><p>Глава 90</p><h3>Ёкои после стрижки Сайто</h3><div><i style="background:#75889C"></i>Футболка<code>#75889C</code></div><div><i style="background:#DBD2C3"></i>Полоски<code>#DBD2C3</code></div></article><article><p>Глава 90</p><h3>Сайто в детском воспоминании</h3><div><i style="background:#17151B"></i>Волосы<code>#17151B</code></div><div><i style="background:#777A93"></i>Свитер<code>#777A93</code></div></article><article><p>Глава 90</p><h3>Сайто в клетчатом платье</h3><div><i style="background:#474750"></i>Верх<code>#474750</code></div><div><i style="background:#929397"></i>Синяя клетка<code>#929397</code></div></article><article><p>Глава 90</p><h3>Сайто на прогулке после стрижки</h3><div><i style="background:#9A9E96"></i>Куртка<code>#9A9E96</code></div><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#5D5653"></i>Брюки<code>#5D5653</code></div><div><i style="background:#A5917B"></i>Сумка<code>#A5917B</code></div></article><article><p>Глава 90</p><h3>Сайто после стрижки</h3><div><i style="background:#D9C5B5"></i>Водолазка<code>#D9C5B5</code></div><div><i style="background:#B7A494"></i>Полоски<code>#B7A494</code></div><div><i style="background:#E4C193"></i>Волосы<code>#E4C193</code></div></article><article><p>Глава 91</p><h3>Ёкои в аэропорту</h3><div><i style="background:#708395"></i>Футболка<code>#708395</code></div><div><i style="background:#727D87"></i>Джинсы<code>#727D87</code></div><div><i style="background:#B2A99B"></i>Рюкзак<code>#B2A99B</code></div></article><article><p>Глава 91</p><h3>Аэропорт и дорога</h3><div><i style="background:#D7D3C8"></i>Фон<code>#D7D3C8</code></div><div><i style="background:#ACBAC2"></i>Стекло<code>#ACBAC2</code></div><div><i style="background:#7F8C72"></i>Деревья<code>#7F8C72</code></div></article><article><p>Глава 91</p><h3>Одежда на похоронах</h3><div><i style="background:#F2EDE4"></i>Футболка<code>#F2EDE4</code></div></article><article><p>Глава 91</p><h3>Сайто в аэропорту</h3><div><i style="background:#F2E3D2"></i>Берет<code>#F2E3D2</code></div><div><i style="background:#BCC3B6"></i>Водолазка<code>#BCC3B6</code></div><div><i style="background:#928980"></i>Брюки<code>#928980</code></div><div><i style="background:#6A6660"></i>Сумка<code>#6A6660</code></div></article><article><p>Глава 91</p><h3>Священник на похоронах</h3><div><i style="background:#A58D60"></i>Отделка<code>#A58D60</code></div></article><article><p>Глава 91</p><h3>Хироки в аэропорту</h3><div><i style="background:#D8D3C7"></i>Футболка<code>#D8D3C7</code></div><div><i style="background:#6B7075"></i>Брюки<code>#6B7075</code></div><div><i style="background:#242128"></i>Волосы<code>#242128</code></div></article><article><p>Глава 92</p><h3>Квартира Ёкои</h3><div><i style="background:#C2D6E8"></i>Шторы<code>#C2D6E8</code></div><div><i style="background:#D1D6E1"></i>Пол<code>#D1D6E1</code></div><div><i style="background:#C3D4E3"></i>Постель<code>#C3D4E3</code></div></article><article><p>Глава 94</p><h3>Воспоминания о школе</h3><div><i style="background:#303B58"></i>Матросский воротник<code>#303B58</code></div><div><i style="background:#E9EFF5"></i>Отделка<code>#E9EFF5</code></div><div><i style="background:#31394F"></i>Юбка<code>#31394F</code></div></article><article><p>Глава 96</p><h3>Парк</h3><div><i style="background:#94967B"></i>Листва<code>#94967B</code></div><div><i style="background:#CCDDE9"></i>Небо<code>#CCDDE9</code></div></article></section><!-- looks:end --></details></dialog>
@@ -219,6 +227,7 @@ body.focus-read #editor{display:none}
     </div>
     <div class="stage" id="stage" tabindex="0" aria-label="Сверху или Escape — показать или скрыть меню, слева — назад, по центру и справа — вперёд">
       <p id="color-note" role="status" hidden>Цветная копия этой страницы недоступна.</p>
+      <p id="partial-color-note" role="status" hidden>Частичная раскраска</p>
       <div class="pages" id="pages" data-edition="single">
         <div class="page-pane">
           <div class="page-caption" id="original-caption" hidden>Оригинал</div>
@@ -581,17 +590,584 @@ body.focus-read #editor{display:none}
   </div>
 </div>
 </template><script src="pages/happiness/chapters.js?v=twilight-1"></script>
+<template id="koi-looks">
+<style>
+  #looks:has(.koi-looks) {
+    width: min(1040px, calc(100vw - 24px));
+    max-width: none;
+    max-height: min(92vh, calc(100dvh - 24px));
+    padding: 0;
+  }
+  .koi-looks {
+    padding: clamp(16px, 4vw, 40px);
+    color: var(--ink);
+  }
+  .koi-looks-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: clamp(18px, 4vw, 32px);
+  }
+  #looks .koi-looks-heading form { float: none; margin: 0; }
+  #looks .koi-looks :is(h2, h3, h4) { margin: 0; line-height: 1.15; }
+  .koi-looks h2 { font-size: clamp(30px, 5vw, 48px); letter-spacing: -.04em; }
+  .koi-looks h3 { font-size: clamp(23px, 3vw, 32px); letter-spacing: -.025em; }
+  .koi-looks h4 { font-size: 20px; }
+  #looks .koi-looks p { margin: 7px 0 0; color: var(--sub); font-size: 18px; line-height: 1.42; }
+  .koi-looks-feature,
+  .koi-looks-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--canvas);
+  }
+  .koi-looks-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(16px, 3vw, 28px);
+    padding: clamp(12px, 2vw, 22px);
+  }
+  #looks .koi-looks-group { display: block; margin-top: clamp(28px, 5vw, 44px); }
+  .koi-looks-deck,
+  .koi-looks-palette { margin: 0; padding: 0; list-style: none; }
+  .koi-looks-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  #looks .koi-looks-card h4 { margin-top: 12px; }
+  .koi-looks-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+    gap: 9px 10px;
+    margin-top: 14px;
+  }
+  .koi-looks-palette li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.15;
+  }
+  .koi-looks-swatch {
+    flex: 0 0 20px;
+    height: 20px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--swatch);
+  }
+  .koi-looks-palette small {
+    display: block;
+    margin-top: 3px;
+    color: var(--sub);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .koi-looks-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--ratio, 1);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .koi-looks-feature .koi-looks-frame img { width: 100%; height: 100%; object-fit: contain; }
+  .koi-looks-frame img {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--zoom, 100%);
+    max-width: none;
+    height: auto;
+    transform: translate(var(--x, 0%), var(--y, 0%));
+  }
+  .koi-looks-frame img:not([src]) { visibility: hidden; }
+  .koi-looks-page,
+  .koi-looks-source {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .koi-looks-source { inset: 7px auto auto 7px; color: var(--sub); }
+  .koi-looks-frame:is(:hover, :focus-visible) .koi-looks-page { color: var(--accent); }
+  .koi-looks-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .koi-looks-dossiers a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 710px) {
+    .koi-looks-feature { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+<div class="koi-looks">
+  <div class="koi-looks-heading">
+    <div>
+      <h2 id="looks-name">Образы</h2>
+      <p>«Город - Любовная тюрьма»</p>
+    </div>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <div class="koi-looks-feature" role="group" aria-labelledby="koi-looks-group-art">
+    <a class="koi-looks-frame" href="#read/1/1/3" style="--ratio:1480 / 1080" onclick="this.closest('dialog').close()">
+      <img alt="Групповой цветной разворот с Юкико, Макото и Ай" loading="lazy" decoding="async">
+      <span class="koi-looks-page">Гл. 1 · стр. 3 ↗</span>
+    </a>
+    <div>
+      <h3 id="koi-looks-group-art">Юкико, Макото и Ай</h3>
+      <p>На цветном развороте Юкико слева, Макото в центре, Ай справа. Серебристые волосы, холодный тёмно-синий и тёплый медный цвет различают героев даже при смене одежды.</p>
+      <ul class="koi-looks-palette">
+        <li><span class="koi-looks-swatch" style="--swatch:#E1DCE8" aria-hidden="true"></span><span>Юкико<small>#E1DCE8</small></span></li>
+        <li><span class="koi-looks-swatch" style="--swatch:#202842" aria-hidden="true"></span><span>Макото<small>#202842</small></span></li>
+        <li><span class="koi-looks-swatch" style="--swatch:#ECA668" aria-hidden="true"></span><span>Ай<small>#ECA668</small></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-makoto">
+    <h3 id="koi-looks-makoto">Макото Ширатори</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/4" style="--zoom:178.571%;--x:-43%;--y:-43%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото в светлой толстовке на станции" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 4 ↗</span>
+        </a>
+        <h4>Толстовка и наушники</h4>
+        <p>Молочная толстовка с капюшоном, тёмный рюкзак и наушники с бирюзовыми вставками.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#202842" aria-hidden="true"></span><span>Волосы<small>#202842</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#419DCB" aria-hidden="true"></span><span>Глаза<small>#419DCB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F8F5F0" aria-hidden="true"></span><span>Толстовка<small>#F8F5F0</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#232A39" aria-hidden="true"></span><span>Наушники<small>#232A39</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#36D8EF" aria-hidden="true"></span><span>Вставки<small>#36D8EF</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/8" style="--zoom:113.636%;--x:-6%;--y:-29%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото в белой рубашке поверх полосатой футболки" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 8 ↗</span>
+        </a>
+        <h4>Белая рубашка</h4>
+        <p>Светлая рубашка нараспашку, полосатая футболка, синие джинсы и наушники на шее.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F7F2EE" aria-hidden="true"></span><span>Рубашка<small>#F7F2EE</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#282D43" aria-hidden="true"></span><span>Полосы<small>#282D43</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#516D8D" aria-hidden="true"></span><span>Джинсы<small>#516D8D</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/3" style="--zoom:227.273%;--x:-28%;--y:-31%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото в тёмной рубашке на групповом арте" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 3 ↗</span>
+        </a>
+        <h4>Тёмная рубашка</h4>
+        <p>На групповом арте поверх полосатой футболки у Макото тёмно-синяя рубашка.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#20263E" aria-hidden="true"></span><span>Рубашка<small>#20263E</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#D9D9E4" aria-hidden="true"></span><span>Светлые полосы<small>#D9D9E4</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#232A39" aria-hidden="true"></span><span>Наушники<small>#232A39</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-ai">
+    <h3 id="koi-looks-ai">Ай Куросава</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/12" style="--zoom:185.185%;--x:-45%;--y:-2%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Ай в футболке с буквой A и узлом на талии" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 12 ↗</span>
+        </a>
+        <h4>Футболка с буквой A</h4>
+        <p>Светлая футболка с узлом на талии, высокие джинсовые шорты и тёмная сумка.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#ECA668" aria-hidden="true"></span><span>Волосы<small>#ECA668</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#90B957" aria-hidden="true"></span><span>Глаза<small>#90B957</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F8EDF1" aria-hidden="true"></span><span>Футболка<small>#F8EDF1</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#526989" aria-hidden="true"></span><span>Деним<small>#526989</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/29" style="--zoom:149.254%;--x:-17%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Ай в светлом топе с открытыми плечами" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 29 ↗</span>
+        </a>
+        <h4>Топ с оборкой</h4>
+        <p>Светлый топ с открытыми плечами, тонкая подвеска и тёмные лямки рюкзака.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#ECA668" aria-hidden="true"></span><span>Волосы<small>#ECA668</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#90B957" aria-hidden="true"></span><span>Глаза<small>#90B957</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F6ECE4" aria-hidden="true"></span><span>Топ<small>#F6ECE4</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#26232D" aria-hidden="true"></span><span>Лямки<small>#26232D</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-friends">
+    <h3 id="koi-looks-friends">Юкико Инаба и Изуми</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/17" style="--zoom:161.29%;--x:-32%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико с серебристыми волосами и в тёмной куртке" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 17 ↗</span>
+        </a>
+        <h4>Юкико в куртке</h4>
+        <p>Два высоких хвоста, тёмная куртка, молочный топ, чокер и светлый деним.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E1DCE8" aria-hidden="true"></span><span>Волосы<small>#E1DCE8</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#807B9E" aria-hidden="true"></span><span>Глаза<small>#807B9E</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#292437" aria-hidden="true"></span><span>Куртка и чокер<small>#292437</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F7F1ED" aria-hidden="true"></span><span>Топ<small>#F7F1ED</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#A3B5CA" aria-hidden="true"></span><span>Деним<small>#A3B5CA</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/42" style="--zoom:208.333%;--x:-51%;--y:-1.4%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико в молочном топе с тёмной повязкой на руке" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 42 ↗</span>
+        </a>
+        <h4>Юкико без куртки</h4>
+        <p>Дома верхний слой снят. Видны проймы молочного топа, чокер и тёмная повязка на плече.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F7F1ED" aria-hidden="true"></span><span>Топ<small>#F7F1ED</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#292437" aria-hidden="true"></span><span>Чокер и повязка<small>#292437</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E1DCE8" aria-hidden="true"></span><span>Волосы<small>#E1DCE8</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/10" style="--zoom:222.222%;--x:-1%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Изуми в свитере с мятно-синими полосами" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 10 ↗</span>
+        </a>
+        <h4>Изуми в полосатом свитере</h4>
+        <p>У друга Макото светлые волосы, голубые глаза и широкие мятно-синие полосы на свитере.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#EAD3BB" aria-hidden="true"></span><span>Волосы<small>#EAD3BB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#65C8D3" aria-hidden="true"></span><span>Глаза<small>#65C8D3</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#70A7B2" aria-hidden="true"></span><span>Полосы<small>#70A7B2</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F4F4F1" aria-hidden="true"></span><span>Светлая ткань<small>#F4F4F1</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-later">
+    <h3 id="koi-looks-later">Главы 2 и 4</h3>
+    <p>Свотчи для раскраски. Пока цветной версии кадра нет, карточка показывает оригинал.</p>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/2/18" style="--zoom:238.095%;--x:-57%;--y:-11.5%;--ratio:0.72" onclick="this.closest('dialog').close()">
+          <img alt="Девочка с косами в кепке на станции" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 2 · стр. 18 ↗</span>
+          <span class="koi-looks-source" hidden>Оригинал</span>
+        </a>
+        <h4>Девочка с косами</h4>
+        <p>Светлый медовый блонд и янтарные глаза. Мятная кепка, белая рубашка, тёмная юбка и охристая сумка.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F2C99D" aria-hidden="true"></span><span>Волосы<small>#F2C99D</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C08354" aria-hidden="true"></span><span>Глаза<small>#C08354</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#CAD1CA" aria-hidden="true"></span><span>Кепка<small>#CAD1CA</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F9F1F3" aria-hidden="true"></span><span>Рубашка<small>#F9F1F3</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#343965" aria-hidden="true"></span><span>Юбка<small>#343965</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C9793E" aria-hidden="true"></span><span>Сумка<small>#C9793E</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/4/13" style="--zoom:185.185%;--x:-45%;--y:-43%;--ratio:0.805" onclick="this.closest('dialog').close()">
+          <img alt="Шота Кашиваги в спортивной футболке с номером 7" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 4 · стр. 13 ↗</span>
+          <span class="koi-looks-source" hidden>Оригинал</span>
+        </a>
+        <h4>Шота Кашиваги · форма № 7</h4>
+        <p>Белая спортивная футболка с тёмно-синим номером, полосами на плечах и эмблемой.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F4F0F6" aria-hidden="true"></span><span>Форма<small>#F4F0F6</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#263151" aria-hidden="true"></span><span>Номер и отделка<small>#263151</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/4/21" style="--zoom:166.667%;--x:-19.5%;--y:0%;--ratio:0.92" onclick="this.closest('dialog').close()">
+          <img alt="Рюка Миказуки в тёмной футболке, без очков" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 4 · стр. 21 ↗</span>
+          <span class="koi-looks-source" hidden>Оригинал</span>
+        </a>
+        <h4>Рюка Миказуки · без очков</h4>
+        <p>Розовато-каштановые волосы и янтарные глаза. Угольно-серая футболка, голубые джинсовые шорты с отворотами и светлый напульсник.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#BC9396" aria-hidden="true"></span><span>Волосы<small>#BC9396</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#EAAF64" aria-hidden="true"></span><span>Глаза<small>#EAAF64</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#2D2E38" aria-hidden="true"></span><span>Футболка<small>#2D2E38</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#9FBBD9" aria-hidden="true"></span><span>Деним<small>#9FBBD9</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F2EBEE" aria-hidden="true"></span><span>Напульсник<small>#F2EBEE</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-one">
+    <h3 id="koi-looks-volume-one">Знакомство и досье</h3>
+    <p class="koi-looks-dossiers">Досье главы 7.1 · <a href="#read/1/7.1/5" onclick="this.closest('dialog').close()">Макото Ширатори</a> · <a href="#read/1/7.1/6" onclick="this.closest('dialog').close()">Ай Куросава</a> · <a href="#read/1/7.1/7" onclick="this.closest('dialog').close()">Юкико Инаба</a> · <a href="#read/1/7.1/8" onclick="this.closest('dialog').close()">Шота Кашиваги</a> · <a href="#read/1/7.1/9" onclick="this.closest('dialog').close()">Рюка Миказуки</a></p>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/5/10" style="--zoom:188.679%;--x:-8%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Рюка Миказуки · в очках" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 5 · стр. 10 ↗</span>
+        </a>
+        <h4>Рюка Миказуки · в очках</h4>
+        <p>Розово-каштановые волосы, круглая чёрная оправа, тёмная футболка и голубые шорты. Рюка представляется в главе 5, портрет в очках есть в досье 7.1.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#B08380" aria-hidden="true"></span><span>Волосы<small>#B08380</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B9915A" aria-hidden="true"></span><span>Глаза<small>#B9915A</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#242329" aria-hidden="true"></span><span>Оправа<small>#242329</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#91ADCC" aria-hidden="true"></span><span>Деним<small>#91ADCC</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/7/14" style="--zoom:185.185%;--x:-45%;--y:-1%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Рюка · камуфляж и длинная прядь" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 7 · стр. 14 ↗</span>
+        </a>
+        <h4>Рюка · камуфляж и длинная прядь</h4>
+        <p>Розово-каштановые волосы с длинной прядью и серо-оливковая камуфляжная куртка с песочными пятнами.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#B08380" aria-hidden="true"></span><span>Волосы<small>#B08380</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#74716B" aria-hidden="true"></span><span>Основа<small>#74716B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B2AA9B" aria-hidden="true"></span><span>Светлые пятна<small>#B2AA9B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#4C4B4B" aria-hidden="true"></span><span>Тень<small>#4C4B4B</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-two">
+    <h3 id="koi-looks-volume-two">Том 2 · город и база</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/8/19" style="--zoom:151.515%;--x:-34%;--y:-54%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Рюка · серый камуфляж" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 8 · стр. 19 ↗</span>
+        </a>
+        <h4>Рюка · серый камуфляж</h4>
+        <p>Застёгнутая камуфляжная куртка с воротником-стойкой. Рисунок держится на серо-оливковых и песочных оттенках.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#B08380" aria-hidden="true"></span><span>Волосы<small>#B08380</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#74716B" aria-hidden="true"></span><span>Серо-оливковый<small>#74716B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B2AA9B" aria-hidden="true"></span><span>Песочные пятна<small>#B2AA9B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#4C4B4B" aria-hidden="true"></span><span>Тень<small>#4C4B4B</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/9/12" style="--zoom:106.383%;--x:-3%;--y:-36%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · синяя ветровка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 9 · стр. 12 ↗</span>
+        </a>
+        <h4>Макото · синяя ветровка</h4>
+        <p>На переходе он в тёмно-синей куртке поверх светлого капюшона и в вытертых голубых джинсах.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#29364F" aria-hidden="true"></span><span>Куртка<small>#29364F</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C9C6C1" aria-hidden="true"></span><span>Капюшон<small>#C9C6C1</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#8E9EAE" aria-hidden="true"></span><span>Джинсы<small>#8E9EAE</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/10/4" style="--zoom:200.000%;--x:-50%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Хана Фуюсаки · жилет с бантом" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 10 · стр. 4 ↗</span>
+        </a>
+        <h4>Хана Фуюсаки · жилет с бантом</h4>
+        <p>Песочный блонд, графитовый двубортный жилет и кремовая блуза с бантом. Хана представляется на странице 6.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#D8B887" aria-hidden="true"></span><span>Волосы<small>#D8B887</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#51515A" aria-hidden="true"></span><span>Жилет<small>#51515A</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E9DFCB" aria-hidden="true"></span><span>Блуза<small>#E9DFCB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#A48B5F" aria-hidden="true"></span><span>Пуговицы<small>#A48B5F</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/17/2" style="--zoom:200.000%;--x:-49%;--y:-2%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Берет и серебристые косы" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 17 · стр. 2 ↗</span>
+        </a>
+        <h4>Берет и серебристые косы</h4>
+        <p>Чёрный берет, две серебристые косы и кремовая блуза с тёмной лентой у воротника.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#161522" aria-hidden="true"></span><span>Берет<small>#161522</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#DDD5E4" aria-hidden="true"></span><span>Волосы<small>#DDD5E4</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E8DAC9" aria-hidden="true"></span><span>Блуза<small>#E8DAC9</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-three">
+    <h3 id="koi-looks-volume-three">Том 3 · в квартире детектива</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/3/26/1" style="--zoom:181.818%;--x:-12%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Детектив · серый жилет" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 26 · стр. 1 ↗</span>
+        </a>
+        <h4>Детектив · серый жилет</h4>
+        <p>Седые волосы зачёсаны назад. Серый жилет, белая рубашка с подвёрнутыми рукавами и тёмный галстук.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#D2CEC6" aria-hidden="true"></span><span>Волосы<small>#D2CEC6</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#88878C" aria-hidden="true"></span><span>Жилет<small>#88878C</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#EEE5DF" aria-hidden="true"></span><span>Рубашка<small>#EEE5DF</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#25232A" aria-hidden="true"></span><span>Галстук<small>#25232A</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/3/26/2" style="--zoom:192.308%;--x:-47%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · светлая толстовка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 26 · стр. 2 ↗</span>
+        </a>
+        <h4>Макото · светлая толстовка</h4>
+        <p>Светлая толстовка и серо-голубые джинсы. Тёплый свет квартиры уводит ткань в бежево-розовый оттенок.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E3D6CC" aria-hidden="true"></span><span>Толстовка<small>#E3D6CC</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B5A8A8" aria-hidden="true"></span><span>Тени ткани<small>#B5A8A8</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#74828E" aria-hidden="true"></span><span>Джинсы<small>#74828E</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-four">
+    <h3 id="koi-looks-volume-four">Том 4 · чёрный, белый и графит</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/35/3" style="--zoom:156.250%;--x:-2%;--y:-59%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · чёрная футболка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 35 · стр. 3 ↗</span>
+        </a>
+        <h4>Макото · чёрная футболка</h4>
+        <p>Простая чёрная футболка со светлой окантовкой круглого ворота.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#17171B" aria-hidden="true"></span><span>Футболка<small>#17171B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E5DDE0" aria-hidden="true"></span><span>Окантовка<small>#E5DDE0</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/35/13" style="--zoom:185.185%;--x:-45%;--y:-1%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Элизабет · чёрное платье с бантом" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 35 · стр. 13 ↗</span>
+        </a>
+        <h4>Элизабет · чёрное платье с бантом</h4>
+        <p>Чёрное двубортное платье с белыми пуговицами и крупным светлым бантом у воротника.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#1D1A25" aria-hidden="true"></span><span>Платье<small>#1D1A25</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E7E3EB" aria-hidden="true"></span><span>Бант<small>#E7E3EB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#D9D3E1" aria-hidden="true"></span><span>Волосы<small>#D9D3E1</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/36/7" style="--zoom:200.000%;--x:-50%;--y:-2%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Очки и высокий ворот" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 36 · стр. 7 ↗</span>
+        </a>
+        <h4>Очки и высокий ворот</h4>
+        <p>Пепельно-каштановые волосы, тонкая оправа и дымчато-серый верх с высоким воротом.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#A2928D" aria-hidden="true"></span><span>Волосы<small>#A2928D</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#A5B3CF" aria-hidden="true"></span><span>Глаза<small>#A5B3CF</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#37323E" aria-hidden="true"></span><span>Оправа<small>#37323E</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#77727B" aria-hidden="true"></span><span>Ворот<small>#77727B</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/36/12" style="--zoom:212.766%;--x:-53%;--y:-2.5%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · жилет с белой отделкой" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 36 · стр. 12 ↗</span>
+        </a>
+        <h4>Макото · жилет с белой отделкой</h4>
+        <p>Чёрный жилет с белой окантовкой поверх светлой рубашки. Серые брюки поддерживают контраст верхней части.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#17161D" aria-hidden="true"></span><span>Жилет<small>#17161D</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E9E5EC" aria-hidden="true"></span><span>Рубашка<small>#E9E5EC</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#87858D" aria-hidden="true"></span><span>Брюки<small>#87858D</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-five">
+    <h3 id="koi-looks-volume-five">Том 5 · ночь и финал</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/44/14" style="--zoom:188.679%;--x:-46%;--y:-1.5%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико · тёмный верх ночью" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 44 · стр. 14 ↗</span>
+        </a>
+        <h4>Юкико · тёмный верх ночью</h4>
+        <p>Тёмный облегающий верх, серебристые волосы и холодные отблески ночного неба на ткани.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#272637" aria-hidden="true"></span><span>Ткань<small>#272637</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#5D5B78" aria-hidden="true"></span><span>Блики ткани<small>#5D5B78</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#DCD7E5" aria-hidden="true"></span><span>Волосы<small>#DCD7E5</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/45/12" style="--zoom:128.205%;--x:-18%;--y:-42%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико · голубая куртка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 45 · стр. 12 ↗</span>
+        </a>
+        <h4>Юкико · голубая куртка</h4>
+        <p>Короткая голубая джинсовая куртка поверх молочного топа. Дневная сцена показывает цвета ткани без ночного света.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#647C9B" aria-hidden="true"></span><span>Деним<small>#647C9B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F3EDF0" aria-hidden="true"></span><span>Топ<small>#F3EDF0</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#DCD6E3" aria-hidden="true"></span><span>Волосы<small>#DCD6E3</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/46/6" style="--zoom:131.579%;--x:-11%;--y:-1%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Ай · кремовый трикотаж" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 46 · стр. 6 ↗</span>
+        </a>
+        <h4>Ай · кремовый трикотаж</h4>
+        <p>Кремовый трикотаж с выраженной резинкой, медные волосы и зелёные глаза.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E6CBB7" aria-hidden="true"></span><span>Трикотаж<small>#E6CBB7</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C9845F" aria-hidden="true"></span><span>Волосы<small>#C9845F</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#899E6C" aria-hidden="true"></span><span>Глаза<small>#899E6C</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/47/18" style="--zoom:105.263%;--x:-2%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · светлая футболка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 47 · стр. 18 ↗</span>
+        </a>
+        <h4>Макото · светлая футболка</h4>
+        <p>На финальном крупном плане светлая футболка, тёмно-синие волосы и приглушённые голубые глаза.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E7D9CB" aria-hidden="true"></span><span>Футболка<small>#E7D9CB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#2A3855" aria-hidden="true"></span><span>Волосы<small>#2A3855</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#698CA5" aria-hidden="true"></span><span>Глаза<small>#698CA5</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</div>
+</template>
+<script id="koi-data" src="pages/koi-goku-no-toshi/chapters.js"></script>
 <script>
 const phone = matchMedia('(max-width:700px), (pointer:coarse) and (max-height:540px)');
 if (location.search === '?resume' && !location.hash) {
   try {
     const last = localStorage.getItem('reader:last');
-    history.replaceState(null, '', './' + (last === 'happiness' ? '?manga=happiness#read' : last === 'asuperu' ? '#read' : '#library'));
+    const manga = ['happiness', 'koi'].includes(last);
+    history.replaceState(null, '', './' + (manga ? '?manga=' + last + '#read' : last === 'asuperu' ? '#read' : '#library'));
   } catch {}
 }
-const book = new URLSearchParams(location.search).get('manga') === 'happiness' ? 'happiness' : 'asuperu';
+const requestedBook = new URLSearchParams(location.search).get('manga');
+const book = ['happiness', 'koi'].includes(requestedBook) ? requestedBook : 'asuperu';
 const editing = book === 'happiness' && (location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
-const data = book === 'happiness' ? window.happinessData : JSON.parse(document.getElementById('reader-data').textContent);
+const data = book === 'koi' ? window.koiData : book === 'happiness' ? window.happinessData : JSON.parse(document.getElementById('reader-data').textContent);
 const chapters = data.chapters;
 const $ = id => document.getElementById(id);
 const make = (tag, name, text) => {
@@ -600,6 +1176,31 @@ const make = (tag, name, text) => {
   if (text) node.textContent = text;
   return node;
 };
+if (book === 'koi') {
+  $('book-title').textContent = 'Город - Любовная тюрьма';
+  $('book-original').textContent = 'Koi Goku no Toshi';
+  $('color-tab').hidden = !data.artworks.length;
+  const dialog = $('looks');
+  dialog.replaceChildren($('koi-looks').content.cloneNode(true));
+  dialog.setAttribute('aria-labelledby', 'looks-name');
+  dialog.addEventListener('toggle', () => {
+    if (!dialog.open) return;
+    for (const image of dialog.querySelectorAll('.koi-looks-frame img')) {
+      if (image.hasAttribute('src')) continue;
+      const frame = image.closest('a');
+      const [, volume, chapterNumber, pageNumber] = frame.getAttribute('href').split('/');
+      const chapter = chapters[index.get(volume + ':' + chapterNumber)];
+      const page = Number(pageNumber);
+      if (!chapter?.pages[page - 1]) {
+        frame.remove();
+        continue;
+      }
+      const source = frame.querySelector('.koi-looks-source');
+      if (source) source.hidden = canReadInColor(chapter, page);
+      image.src = hasColorVersion(chapter, page) ? colorPath(chapter, page) : imagePath(chapter, page);
+    }
+  });
+}
 if (book === 'happiness') {
   $('book-title').textContent = 'Счастье';
   $('book-original').textContent = 'Happiness';
@@ -620,16 +1221,29 @@ const settingKey = key => (key === 'theme' ? 'asuperu' : book) + ':' + key;
 const readSetting = key => { try { return localStorage.getItem(settingKey(key)); } catch { return null; } };
 const saveSetting = (key, value) => { try { localStorage.setItem(settingKey(key), value); } catch {} };
 const link = (c, p) => '#read/' + chapters[c].volume + '/' + chapters[c].chapter + '/' + p;
+const koiMediaPrefix = 'https://raw.githubusercontent.com/RaMoonMilk/asuperu-kanojo/82f4af691c886d1fb3fae0391ab24cf341c542f2/';
+const unavailableImage = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22700%22%20height%3D%221050%22%20viewBox%3D%220%200%20700%201050%22%3E%3Crect%20width%3D%22700%22%20height%3D%221050%22%20fill%3D%22%23e8e6e3%22%2F%3E%3Ctext%20x%3D%22350%22%20y%3D%22525%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%2342413f%22%20font-family%3D%22sans-serif%22%20font-size%3D%2229%22%3E%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%B0%3C%2Ftext%3E%3C%2Fsvg%3E';
+const unavailablePage = (chapter, page) => book === 'koi' && Boolean(chapter.unavailablePages?.includes(page));
+const partialColorPage = (chapter, page) => book === 'koi' && !unavailablePage(chapter, page) && Boolean(chapter.partialColorPages?.includes(page));
+const koiMediaPath = path => koiMediaPrefix + path;
 const imagePath = (chapter, page) => {
+  if (unavailablePage(chapter, page)) return unavailableImage;
   const path = chapter.folder + '/' + encodeURIComponent(chapter.pages[page - 1]);
+  if (book === 'koi') return koiMediaPath(path);
   if (book === 'happiness' || !chapter.colorPages.includes(page) || artworks.has(chapter.volume + ':' + chapter.chapter + ':' + page)) return path;
   return 'https://raw.githubusercontent.com/RaMoonMilk/asuperu-kanojo/33003154aa3f327f5e222c5f7a3b440f32973c78/' + path;
 };
-const hasColorVersion = (chapter, page) => chapter.colorPages?.includes(page) ?? false;
-const canReadInColor = (chapter, page) => hasColorVersion(chapter, page) || chapter.originalColorPages?.includes(page);
-const colorPath = (chapter, page) => chapter.colorFolder
-  ? chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg?v=twilight-1'
-  : chapter.folder + '/color/' + chapter.pages[page - 1];
+const hasColorVersion = (chapter, page) => !unavailablePage(chapter, page) && (chapter.colorPages?.includes(page) ?? false);
+const canReadInColor = (chapter, page) => !unavailablePage(chapter, page) && (hasColorVersion(chapter, page) || chapter.originalColorPages?.includes(page));
+const colorPath = (chapter, page) => {
+  if (unavailablePage(chapter, page)) return unavailableImage;
+  if (book === 'koi') {
+    return koiMediaPath(chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg');
+  }
+  return chapter.colorFolder
+    ? chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg?v=twilight-1'
+    : chapter.folder + '/color/' + chapter.pages[page - 1];
+};
 const index = new Map(chapters.map((chapter, c) => [chapter.volume + ':' + chapter.chapter, c]));
 const artworks = new Map(data.artworks.map(art => [art.volume + ':' + art.chapter + ':' + art.page, art]));
 let active = { c: 0, p: 1 };
@@ -832,7 +1446,8 @@ function drawEdition(chapter, page, title) {
     : enabled && right !== 'original' ? $('page-color-single') : null;
 
   const original = $('page-image');
-  original.alt = title + ', страница ' + page;
+  original.alt = title + ', страница ' + page + (unavailablePage(chapter, page) ? ' · Страница недоступна' : '');
+  $('partial-color-note').hidden = !enabled || !partialColorPage(chapter, page) || (mode === 'single' && right === 'original');
   singleFallback = currentColorImage === $('page-color-single') ? imagePath(chapter, page) : null;
   updateImage(original, singleFallback ? null :
     left === 'original' ? imagePath(chapter, page) : colorPath(chapter, page, left));
