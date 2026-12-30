@@ -74,10 +74,13 @@ body.focus-read #reader,body.focus-read #reader:not(.art-only){
 body.focus-read .reading{grid-template-rows:minmax(0,1fr)}
 body.focus-read .reading>.stage{grid-row:1;padding:0;outline:none}
 .stage{cursor:pointer;touch-action:manipulation}
+#stage:has(#partial-color-note:not([hidden])){position:relative}
+#partial-color-note{position:absolute;z-index:2;inset:auto 8px 8px auto;margin:0;padding:4px 8px;border-radius:6px;background:var(--panel);color:var(--ink);font-size:13px;pointer-events:none}
 .stage img{user-select:none;-webkit-user-drag:none}
 #library{max-width:960px;margin:auto;padding:clamp(24px,6vw,74px) 24px}
 #library h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;margin:0 0 28px}
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,44px)}
+@media(min-width:900px){.shelf:has([data-book=koi]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .book{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .book img{display:block;width:100%;height:clamp(210px,46vh,475px);object-fit:contain;background:var(--stage);border-radius:5px}
 .book strong{font-size:clamp(20px,3vw,28px);margin:16px 0 4px;letter-spacing:-.025em}
@@ -114,7 +117,12 @@ body.focus-read #editor{display:none}
     </a>
     <a class="book" href="?manga=happiness#read" data-book="happiness">
       <img src="pages/happiness/cover.jpg" alt="">
-      <strong>Счастье</strong><small>50 глав · Первая глава в цвете · 18+</small>
+      <strong>Счастье</strong><small>50 глав · 1 712 цветных версий · 18+</small>
+      <span>Начать чтение →</span>
+    </a>
+    <a class="book" href="?manga=koi#read" data-book="koi">
+      <img src="pages/koi-goku-no-toshi/cover.jpg" alt="">
+      <strong>Город - Любовная тюрьма</strong><small>48 глав · Koi Goku no Toshi · 18+</small>
       <span>Начать чтение →</span>
     </a>
   </div>
@@ -137,6 +145,7 @@ body.focus-read #editor{display:none}
     </div>
     <div class="stage" id="stage" tabindex="0" aria-label="По краям — перелистнуть, по центру или Escape — показать или скрыть меню">
       <p id="color-note" role="status" hidden>Цветная копия этой страницы недоступна.</p>
+      <p id="partial-color-note" role="status" hidden>Частичная раскраска</p>
       <div class="pages" id="pages" data-edition="single">
         <div class="page-pane">
           <div class="page-caption" id="original-caption" hidden>Оригинал</div>
@@ -340,7 +349,7 @@ body.focus-read #editor{display:none}
   <div class="happiness-looks-heading">
     <div>
       <h2 id="looks-name">Образы</h2>
-      <p>«Счастье» · том 1</p>
+      <p>«Счастье» · Персонажи и одежда</p>
     </div>
     <form method="dialog">
       <button type="submit" autofocus>Закрыть</button>
@@ -481,12 +490,661 @@ body.focus-read #editor{display:none}
       </li>
     </ul>
   </div>
-</div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v2"><h3 id="happiness-v2">Том 2 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/2/7/14" onclick="this.closest('dialog').close()" aria-label="Пальто Макото, глава 7, страница 14">
+<img loading="lazy" data-volume="2" data-chapter="7" data-page="14" alt="Пальто Макото" style="--focus:58%">
+<span>Гл. 7 · стр. 14 ↗</span></a>
+<h4>Пальто Макото</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#8898AF" aria-hidden="true"></span><span>Шерсть на свету<small>#8898AF</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#50636C" aria-hidden="true"></span><span>Тень<small>#50636C</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/2/6/18" onclick="this.closest('dialog').close()" aria-label="Клетчатый шарф Госё, глава 6, страница 18">
+<img loading="lazy" data-volume="2" data-chapter="6" data-page="18" alt="Клетчатый шарф Госё" style="--focus:10%">
+<span>Гл. 6 · стр. 18 ↗</span></a>
+<h4>Клетчатый шарф Госё</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#CA8E8D" aria-hidden="true"></span><span>Светлая клетка<small>#CA8E8D</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#76444B" aria-hidden="true"></span><span>Тёмная клетка<small>#76444B</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/2/6/15" onclick="this.closest('dialog').close()" aria-label="Парка Юки, глава 6, страница 15">
+<img loading="lazy" data-volume="2" data-chapter="6" data-page="15" alt="Парка Юки" style="--focus:60%">
+<span>Гл. 6 · стр. 15 ↗</span></a>
+<h4>Парка Юки</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#5C5F6A" aria-hidden="true"></span><span>Ткань парки<small>#5C5F6A</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#F4D9C7" aria-hidden="true"></span><span>Мех<small>#F4D9C7</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/2/8/16" onclick="this.closest('dialog').close()" aria-label="Светлая одежда Саку, глава 8, страница 16">
+<img loading="lazy" data-volume="2" data-chapter="8" data-page="16" alt="Светлая одежда Саку" style="--focus:37%">
+<span>Гл. 8 · стр. 16 ↗</span></a>
+<h4>Светлая одежда Саку</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#FFFFFF" aria-hidden="true"></span><span>Футболка<small>#FFFFFF</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#FFFEFF" aria-hidden="true"></span><span>Брюки<small>#FFFEFF</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/2/10/27" onclick="this.closest('dialog').close()" aria-label="Плащ Норы, глава 10, страница 27">
+<img loading="lazy" data-volume="2" data-chapter="10" data-page="27" alt="Плащ Норы" style="--focus:78%">
+<span>Гл. 10 · стр. 27 ↗</span></a>
+<h4>Плащ Норы</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#4C1819" aria-hidden="true"></span><span>Плащ<small>#4C1819</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#08070C" aria-hidden="true"></span><span>Волосы<small>#08070C</small></span></li></ul></li></ul></div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v3"><h3 id="happiness-v3">Том 3 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/3/13/12" onclick="this.closest('dialog').close()" aria-label="Плащ Норы, глава 13, страница 12">
+<img loading="lazy" data-volume="3" data-chapter="13" data-page="12" alt="Плащ Норы" style="--focus:48%">
+<span>Гл. 13 · стр. 12 ↗</span></a>
+<h4>Плащ Норы</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#4C1819" aria-hidden="true"></span><span>Плащ<small>#4C1819</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#08070C" aria-hidden="true"></span><span>Волосы<small>#08070C</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/3/12/20" onclick="this.closest('dialog').close()" aria-label="Домашняя одежда Макото, глава 12, страница 20">
+<img loading="lazy" data-volume="3" data-chapter="12" data-page="20" alt="Домашняя одежда Макото" style="--focus:93%">
+<span>Гл. 12 · стр. 20 ↗</span></a>
+<h4>Домашняя одежда Макото</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#FDECD2" aria-hidden="true"></span><span>Верх<small>#FDECD2</small></span></li></ul></li></ul></div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v4"><h3 id="happiness-v4">Том 4 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/4/17/20" onclick="this.closest('dialog').close()" aria-label="Клетчатый шарф Госё, глава 17, страница 20">
+<img loading="lazy" data-volume="4" data-chapter="17" data-page="20" alt="Клетчатый шарф Госё" style="--focus:8%">
+<span>Гл. 17 · стр. 20 ↗</span></a>
+<h4>Клетчатый шарф Госё</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#CA8E8D" aria-hidden="true"></span><span>Светлая клетка<small>#CA8E8D</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#76444B" aria-hidden="true"></span><span>Тёмная клетка<small>#76444B</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/4/18/36" onclick="this.closest('dialog').close()" aria-label="Дафлкот Юки, глава 18, страница 36">
+<img loading="lazy" data-volume="4" data-chapter="18" data-page="36" alt="Дафлкот Юки" style="--focus:46%">
+<span>Гл. 18 · стр. 36 ↗</span></a>
+<h4>Дафлкот Юки</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#9096A7" aria-hidden="true"></span><span>Ткань пальто<small>#9096A7</small></span></li></ul></li></ul></div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v5"><h3 id="happiness-v5">Том 5 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/5/22/3" onclick="this.closest('dialog').close()" aria-label="Вязаная шапка и дафлкот Юки, глава 22, страница 3">
+<img loading="lazy" data-volume="5" data-chapter="22" data-page="3" alt="Вязаная шапка и дафлкот Юки" style="--focus:66%">
+<span>Гл. 22 · стр. 3 ↗</span></a>
+<h4>Вязаная шапка и дафлкот Юки</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#C29984" aria-hidden="true"></span><span>Дафлкот<small>#C29984</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#A8ACC8" aria-hidden="true"></span><span>Шапка<small>#A8ACC8</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/5/26/1" onclick="this.closest('dialog').close()" aria-label="Взрослая Госё, глава 26, страница 1">
+<img loading="lazy" data-volume="5" data-chapter="26" data-page="1" alt="Взрослая Госё" style="--focus:60%">
+<span>Гл. 26 · стр. 1 ↗</span></a>
+<h4>Взрослая Госё</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#A2ACC5" aria-hidden="true"></span><span>Топ<small>#A2ACC5</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#97A0B7" aria-hidden="true"></span><span>Волосы<small>#97A0B7</small></span></li></ul></li></ul></div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v6"><h3 id="happiness-v6">Том 6 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/6/30/3" onclick="this.closest('dialog').close()" aria-label="Светлая рубашка Судо, глава 30, страница 3">
+<img loading="lazy" data-volume="6" data-chapter="30" data-page="3" alt="Светлая рубашка Судо" style="--focus:19%">
+<span>Гл. 30 · стр. 3 ↗</span></a>
+<h4>Светлая рубашка Судо</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#FBE7E1" aria-hidden="true"></span><span>Рубашка<small>#FBE7E1</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/6/29/35" onclick="this.closest('dialog').close()" aria-label="Шляпа Госё, глава 29, страница 35">
+<img loading="lazy" data-volume="6" data-chapter="29" data-page="35" alt="Шляпа Госё" style="--focus:17%">
+<span>Гл. 29 · стр. 35 ↗</span></a>
+<h4>Шляпа Госё</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#FADBC5" aria-hidden="true"></span><span>Шляпа<small>#FADBC5</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#827062" aria-hidden="true"></span><span>Поля в тени<small>#827062</small></span></li></ul></li></ul></div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v7"><h3 id="happiness-v7">Том 7 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/7/32/18" onclick="this.closest('dialog').close()" aria-label="Одежда Госё в доме, глава 32, страница 18">
+<img loading="lazy" data-volume="7" data-chapter="32" data-page="18" alt="Одежда Госё в доме" style="--focus:85%">
+<span>Гл. 32 · стр. 18 ↗</span></a>
+<h4>Одежда Госё в доме</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#EEDAD3" aria-hidden="true"></span><span>Ткань<small>#EEDAD3</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/7/33/14" onclick="this.closest('dialog').close()" aria-label="Ритуальный кубок, глава 33, страница 14">
+<img loading="lazy" data-volume="7" data-chapter="33" data-page="14" alt="Ритуальный кубок" style="--focus:32%">
+<span>Гл. 33 · стр. 14 ↗</span></a>
+<h4>Ритуальный кубок</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#5A2C2E" aria-hidden="true"></span><span>Металл<small>#5A2C2E</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#ECE4DE" aria-hidden="true"></span><span>Кромка<small>#ECE4DE</small></span></li></ul></li></ul></div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v8"><h3 id="happiness-v8">Том 8 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/8/40/12" onclick="this.closest('dialog').close()" aria-label="Госё с повязками, глава 40, страница 12">
+<img loading="lazy" data-volume="8" data-chapter="40" data-page="12" alt="Госё с повязками" style="--focus:8%">
+<span>Гл. 40 · стр. 12 ↗</span></a>
+<h4>Госё с повязками</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#FFECE5" aria-hidden="true"></span><span>Повязка на носу<small>#FFECE5</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#F9E7E0" aria-hidden="true"></span><span>Повязка на щеке<small>#F9E7E0</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/8/39/18" onclick="this.closest('dialog').close()" aria-label="Светлая рубашка Юки в воспоминании, глава 39, страница 18">
+<img loading="lazy" data-volume="8" data-chapter="39" data-page="18" alt="Светлая рубашка Юки в воспоминании" style="--focus:93%">
+<span>Гл. 39 · стр. 18 ↗</span></a>
+<h4>Светлая рубашка Юки в воспоминании</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#FCE6D5" aria-hidden="true"></span><span>Рубашка<small>#FCE6D5</small></span></li></ul></li></ul></div>
+<div class="happiness-looks-group" role="group" aria-labelledby="happiness-v9"><h3 id="happiness-v9">Том 9 · Образы</h3><ul class="happiness-looks-deck"><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/9/42/3" onclick="this.closest('dialog').close()" aria-label="Макото с повязками, глава 42, страница 3">
+<img loading="lazy" data-volume="9" data-chapter="42" data-page="3" alt="Макото с повязками" style="--focus:12%">
+<span>Гл. 42 · стр. 3 ↗</span></a>
+<h4>Макото с повязками</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#B2B6D2" aria-hidden="true"></span><span>Ткань<small>#B2B6D2</small></span></li></ul></li><li class="happiness-looks-card">
+<a class="happiness-looks-frame" href="#read/9/50/3" onclick="this.closest('dialog').close()" aria-label="Юката Норы, глава 50, страница 3">
+<img loading="lazy" data-volume="9" data-chapter="50" data-page="3" alt="Юката Норы" style="--focus:96%">
+<span>Гл. 50 · стр. 3 ↗</span></a>
+<h4>Юката Норы</h4><ul class="happiness-looks-palettes"><li><span class="happiness-looks-swatch" style="--swatch:#FFE1C6" aria-hidden="true"></span><span>Основа<small>#FFE1C6</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#C66E6D" aria-hidden="true"></span><span>Цветы<small>#C66E6D</small></span></li><li><span class="happiness-looks-swatch" style="--swatch:#7C6F98" aria-hidden="true"></span><span>Пояс<small>#7C6F98</small></span></li></ul></li></ul></div></div>
 </template><script src="pages/happiness/chapters.js"></script>
+<template id="koi-looks">
+<style>
+  #looks:has(.koi-looks) {
+    width: min(1040px, calc(100vw - 24px));
+    max-width: none;
+    max-height: min(92vh, calc(100dvh - 24px));
+    padding: 0;
+  }
+  .koi-looks {
+    padding: clamp(16px, 4vw, 40px);
+    color: var(--ink);
+  }
+  .koi-looks-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: clamp(18px, 4vw, 32px);
+  }
+  #looks .koi-looks-heading form { float: none; margin: 0; }
+  #looks .koi-looks :is(h2, h3, h4) { margin: 0; line-height: 1.15; }
+  .koi-looks h2 { font-size: clamp(30px, 5vw, 48px); letter-spacing: -.04em; }
+  .koi-looks h3 { font-size: clamp(23px, 3vw, 32px); letter-spacing: -.025em; }
+  .koi-looks h4 { font-size: 20px; }
+  #looks .koi-looks p { margin: 7px 0 0; color: var(--sub); font-size: 18px; line-height: 1.42; }
+  .koi-looks-feature,
+  .koi-looks-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--canvas);
+  }
+  .koi-looks-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(16px, 3vw, 28px);
+    padding: clamp(12px, 2vw, 22px);
+  }
+  #looks .koi-looks-group { display: block; margin-top: clamp(28px, 5vw, 44px); }
+  .koi-looks-deck,
+  .koi-looks-palette { margin: 0; padding: 0; list-style: none; }
+  .koi-looks-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  #looks .koi-looks-card h4 { margin-top: 12px; }
+  .koi-looks-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+    gap: 9px 10px;
+    margin-top: 14px;
+  }
+  .koi-looks-palette li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.15;
+  }
+  .koi-looks-swatch {
+    flex: 0 0 20px;
+    height: 20px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--swatch);
+  }
+  .koi-looks-palette small {
+    display: block;
+    margin-top: 3px;
+    color: var(--sub);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .koi-looks-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--ratio, 1);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .koi-looks-feature .koi-looks-frame img { width: 100%; height: 100%; object-fit: contain; }
+  .koi-looks-frame img {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--zoom, 100%);
+    max-width: none;
+    height: auto;
+    transform: translate(var(--x, 0%), var(--y, 0%));
+  }
+  .koi-looks-frame img:not([src]) { visibility: hidden; }
+  .koi-looks-page,
+  .koi-looks-source {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .koi-looks-source { inset: 7px auto auto 7px; color: var(--sub); }
+  .koi-looks-frame:is(:hover, :focus-visible) .koi-looks-page { color: var(--accent); }
+  .koi-looks-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .koi-looks-dossiers a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 710px) {
+    .koi-looks-feature { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+<div class="koi-looks">
+  <div class="koi-looks-heading">
+    <div>
+      <h2 id="looks-name">Образы</h2>
+      <p>«Город - Любовная тюрьма»</p>
+    </div>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <div class="koi-looks-feature" role="group" aria-labelledby="koi-looks-group-art">
+    <a class="koi-looks-frame" href="#read/1/1/3" style="--ratio:1480 / 1080" onclick="this.closest('dialog').close()">
+      <img alt="Групповой цветной разворот с Юкико, Макото и Ай" loading="lazy" decoding="async">
+      <span class="koi-looks-page">Гл. 1 · стр. 3 ↗</span>
+    </a>
+    <div>
+      <h3 id="koi-looks-group-art">Юкико, Макото и Ай</h3>
+      <p>На цветном развороте Юкико слева, Макото в центре, Ай справа. Серебристые волосы, холодный тёмно-синий и тёплый медный цвет различают героев даже при смене одежды.</p>
+      <ul class="koi-looks-palette">
+        <li><span class="koi-looks-swatch" style="--swatch:#E1DCE8" aria-hidden="true"></span><span>Юкико<small>#E1DCE8</small></span></li>
+        <li><span class="koi-looks-swatch" style="--swatch:#202842" aria-hidden="true"></span><span>Макото<small>#202842</small></span></li>
+        <li><span class="koi-looks-swatch" style="--swatch:#ECA668" aria-hidden="true"></span><span>Ай<small>#ECA668</small></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-makoto">
+    <h3 id="koi-looks-makoto">Макото Ширатори</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/4" style="--zoom:178.571%;--x:-43%;--y:-43%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото в светлой толстовке на станции" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 4 ↗</span>
+        </a>
+        <h4>Толстовка и наушники</h4>
+        <p>Молочная толстовка с капюшоном, тёмный рюкзак и наушники с бирюзовыми вставками.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#202842" aria-hidden="true"></span><span>Волосы<small>#202842</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#419DCB" aria-hidden="true"></span><span>Глаза<small>#419DCB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F8F5F0" aria-hidden="true"></span><span>Толстовка<small>#F8F5F0</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#232A39" aria-hidden="true"></span><span>Наушники<small>#232A39</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#36D8EF" aria-hidden="true"></span><span>Вставки<small>#36D8EF</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/8" style="--zoom:113.636%;--x:-6%;--y:-29%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото в белой рубашке поверх полосатой футболки" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 8 ↗</span>
+        </a>
+        <h4>Белая рубашка</h4>
+        <p>Светлая рубашка нараспашку, полосатая футболка, синие джинсы и наушники на шее.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F7F2EE" aria-hidden="true"></span><span>Рубашка<small>#F7F2EE</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#282D43" aria-hidden="true"></span><span>Полосы<small>#282D43</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#516D8D" aria-hidden="true"></span><span>Джинсы<small>#516D8D</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/3" style="--zoom:227.273%;--x:-28%;--y:-31%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото в тёмной рубашке на групповом арте" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 3 ↗</span>
+        </a>
+        <h4>Тёмная рубашка</h4>
+        <p>На групповом арте поверх полосатой футболки у Макото тёмно-синяя рубашка.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#20263E" aria-hidden="true"></span><span>Рубашка<small>#20263E</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#D9D9E4" aria-hidden="true"></span><span>Светлые полосы<small>#D9D9E4</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#232A39" aria-hidden="true"></span><span>Наушники<small>#232A39</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-ai">
+    <h3 id="koi-looks-ai">Ай Куросава</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/12" style="--zoom:185.185%;--x:-45%;--y:-2%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Ай в футболке с буквой A и узлом на талии" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 12 ↗</span>
+        </a>
+        <h4>Футболка с буквой A</h4>
+        <p>Светлая футболка с узлом на талии, высокие джинсовые шорты и тёмная сумка.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#ECA668" aria-hidden="true"></span><span>Волосы<small>#ECA668</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#90B957" aria-hidden="true"></span><span>Глаза<small>#90B957</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F8EDF1" aria-hidden="true"></span><span>Футболка<small>#F8EDF1</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#526989" aria-hidden="true"></span><span>Деним<small>#526989</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/29" style="--zoom:149.254%;--x:-17%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Ай в светлом топе с открытыми плечами" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 29 ↗</span>
+        </a>
+        <h4>Топ с оборкой</h4>
+        <p>Светлый топ с открытыми плечами, тонкая подвеска и тёмные лямки рюкзака.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#ECA668" aria-hidden="true"></span><span>Волосы<small>#ECA668</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#90B957" aria-hidden="true"></span><span>Глаза<small>#90B957</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F6ECE4" aria-hidden="true"></span><span>Топ<small>#F6ECE4</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#26232D" aria-hidden="true"></span><span>Лямки<small>#26232D</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-friends">
+    <h3 id="koi-looks-friends">Юкико Инаба и Изуми</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/17" style="--zoom:161.29%;--x:-32%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико с серебристыми волосами и в тёмной куртке" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 17 ↗</span>
+        </a>
+        <h4>Юкико в куртке</h4>
+        <p>Два высоких хвоста, тёмная куртка, молочный топ, чокер и светлый деним.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E1DCE8" aria-hidden="true"></span><span>Волосы<small>#E1DCE8</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#807B9E" aria-hidden="true"></span><span>Глаза<small>#807B9E</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#292437" aria-hidden="true"></span><span>Куртка и чокер<small>#292437</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F7F1ED" aria-hidden="true"></span><span>Топ<small>#F7F1ED</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#A3B5CA" aria-hidden="true"></span><span>Деним<small>#A3B5CA</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/42" style="--zoom:208.333%;--x:-51%;--y:-1.4%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико в молочном топе с тёмной повязкой на руке" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 42 ↗</span>
+        </a>
+        <h4>Юкико без куртки</h4>
+        <p>Дома верхний слой снят. Видны проймы молочного топа, чокер и тёмная повязка на плече.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F7F1ED" aria-hidden="true"></span><span>Топ<small>#F7F1ED</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#292437" aria-hidden="true"></span><span>Чокер и повязка<small>#292437</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E1DCE8" aria-hidden="true"></span><span>Волосы<small>#E1DCE8</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/1/10" style="--zoom:222.222%;--x:-1%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Изуми в свитере с мятно-синими полосами" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 1 · стр. 10 ↗</span>
+        </a>
+        <h4>Изуми в полосатом свитере</h4>
+        <p>У друга Макото светлые волосы, голубые глаза и широкие мятно-синие полосы на свитере.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#EAD3BB" aria-hidden="true"></span><span>Волосы<small>#EAD3BB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#65C8D3" aria-hidden="true"></span><span>Глаза<small>#65C8D3</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#70A7B2" aria-hidden="true"></span><span>Полосы<small>#70A7B2</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F4F4F1" aria-hidden="true"></span><span>Светлая ткань<small>#F4F4F1</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-later">
+    <h3 id="koi-looks-later">Главы 2 и 4</h3>
+    <p>Свотчи для раскраски. Пока цветной версии кадра нет, карточка показывает оригинал.</p>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/2/18" style="--zoom:238.095%;--x:-57%;--y:-11.5%;--ratio:0.72" onclick="this.closest('dialog').close()">
+          <img alt="Девочка с косами в кепке на станции" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 2 · стр. 18 ↗</span>
+          <span class="koi-looks-source" hidden>Оригинал</span>
+        </a>
+        <h4>Девочка с косами</h4>
+        <p>Светлый медовый блонд и янтарные глаза. Мятная кепка, белая рубашка, тёмная юбка и охристая сумка.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F2C99D" aria-hidden="true"></span><span>Волосы<small>#F2C99D</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C08354" aria-hidden="true"></span><span>Глаза<small>#C08354</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#CAD1CA" aria-hidden="true"></span><span>Кепка<small>#CAD1CA</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F9F1F3" aria-hidden="true"></span><span>Рубашка<small>#F9F1F3</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#343965" aria-hidden="true"></span><span>Юбка<small>#343965</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C9793E" aria-hidden="true"></span><span>Сумка<small>#C9793E</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/4/13" style="--zoom:185.185%;--x:-45%;--y:-43%;--ratio:0.805" onclick="this.closest('dialog').close()">
+          <img alt="Шота Кашиваги в спортивной футболке с номером 7" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 4 · стр. 13 ↗</span>
+          <span class="koi-looks-source" hidden>Оригинал</span>
+        </a>
+        <h4>Шота Кашиваги · форма № 7</h4>
+        <p>Белая спортивная футболка с тёмно-синим номером, полосами на плечах и эмблемой.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#F4F0F6" aria-hidden="true"></span><span>Форма<small>#F4F0F6</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#263151" aria-hidden="true"></span><span>Номер и отделка<small>#263151</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/4/21" style="--zoom:166.667%;--x:-19.5%;--y:0%;--ratio:0.92" onclick="this.closest('dialog').close()">
+          <img alt="Рюка Миказуки в тёмной футболке, без очков" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 4 · стр. 21 ↗</span>
+          <span class="koi-looks-source" hidden>Оригинал</span>
+        </a>
+        <h4>Рюка Миказуки · без очков</h4>
+        <p>Розовато-каштановые волосы и янтарные глаза. Угольно-серая футболка, голубые джинсовые шорты с отворотами и светлый напульсник.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#BC9396" aria-hidden="true"></span><span>Волосы<small>#BC9396</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#EAAF64" aria-hidden="true"></span><span>Глаза<small>#EAAF64</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#2D2E38" aria-hidden="true"></span><span>Футболка<small>#2D2E38</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#9FBBD9" aria-hidden="true"></span><span>Деним<small>#9FBBD9</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F2EBEE" aria-hidden="true"></span><span>Напульсник<small>#F2EBEE</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-one">
+    <h3 id="koi-looks-volume-one">Знакомство и досье</h3>
+    <p class="koi-looks-dossiers">Досье главы 7.1 · <a href="#read/1/7.1/5" onclick="this.closest('dialog').close()">Макото Ширатори</a> · <a href="#read/1/7.1/6" onclick="this.closest('dialog').close()">Ай Куросава</a> · <a href="#read/1/7.1/7" onclick="this.closest('dialog').close()">Юкико Инаба</a> · <a href="#read/1/7.1/8" onclick="this.closest('dialog').close()">Шота Кашиваги</a> · <a href="#read/1/7.1/9" onclick="this.closest('dialog').close()">Рюка Миказуки</a></p>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/5/10" style="--zoom:188.679%;--x:-8%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Рюка Миказуки · в очках" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 5 · стр. 10 ↗</span>
+        </a>
+        <h4>Рюка Миказуки · в очках</h4>
+        <p>Розово-каштановые волосы, круглая чёрная оправа, тёмная футболка и голубые шорты. Рюка представляется в главе 5, портрет в очках есть в досье 7.1.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#B08380" aria-hidden="true"></span><span>Волосы<small>#B08380</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B9915A" aria-hidden="true"></span><span>Глаза<small>#B9915A</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#242329" aria-hidden="true"></span><span>Оправа<small>#242329</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#91ADCC" aria-hidden="true"></span><span>Деним<small>#91ADCC</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/1/7/14" style="--zoom:185.185%;--x:-45%;--y:-1%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Рюка · камуфляж и длинная прядь" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 7 · стр. 14 ↗</span>
+        </a>
+        <h4>Рюка · камуфляж и длинная прядь</h4>
+        <p>Розово-каштановые волосы с длинной прядью и серо-оливковая камуфляжная куртка с песочными пятнами.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#B08380" aria-hidden="true"></span><span>Волосы<small>#B08380</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#74716B" aria-hidden="true"></span><span>Основа<small>#74716B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B2AA9B" aria-hidden="true"></span><span>Светлые пятна<small>#B2AA9B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#4C4B4B" aria-hidden="true"></span><span>Тень<small>#4C4B4B</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-two">
+    <h3 id="koi-looks-volume-two">Том 2 · город и база</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/8/19" style="--zoom:151.515%;--x:-34%;--y:-54%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Рюка · серый камуфляж" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 8 · стр. 19 ↗</span>
+        </a>
+        <h4>Рюка · серый камуфляж</h4>
+        <p>Застёгнутая камуфляжная куртка с воротником-стойкой. Рисунок держится на серо-оливковых и песочных оттенках.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#B08380" aria-hidden="true"></span><span>Волосы<small>#B08380</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#74716B" aria-hidden="true"></span><span>Серо-оливковый<small>#74716B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B2AA9B" aria-hidden="true"></span><span>Песочные пятна<small>#B2AA9B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#4C4B4B" aria-hidden="true"></span><span>Тень<small>#4C4B4B</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/9/12" style="--zoom:106.383%;--x:-3%;--y:-36%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · синяя ветровка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 9 · стр. 12 ↗</span>
+        </a>
+        <h4>Макото · синяя ветровка</h4>
+        <p>На переходе он в тёмно-синей куртке поверх светлого капюшона и в вытертых голубых джинсах.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#29364F" aria-hidden="true"></span><span>Куртка<small>#29364F</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C9C6C1" aria-hidden="true"></span><span>Капюшон<small>#C9C6C1</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#8E9EAE" aria-hidden="true"></span><span>Джинсы<small>#8E9EAE</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/10/4" style="--zoom:200.000%;--x:-50%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Хана Фуюсаки · жилет с бантом" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 10 · стр. 4 ↗</span>
+        </a>
+        <h4>Хана Фуюсаки · жилет с бантом</h4>
+        <p>Песочный блонд, графитовый двубортный жилет и кремовая блуза с бантом. Хана представляется на странице 6.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#D8B887" aria-hidden="true"></span><span>Волосы<small>#D8B887</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#51515A" aria-hidden="true"></span><span>Жилет<small>#51515A</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E9DFCB" aria-hidden="true"></span><span>Блуза<small>#E9DFCB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#A48B5F" aria-hidden="true"></span><span>Пуговицы<small>#A48B5F</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/2/17/2" style="--zoom:200.000%;--x:-49%;--y:-2%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Берет и серебристые косы" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 17 · стр. 2 ↗</span>
+        </a>
+        <h4>Берет и серебристые косы</h4>
+        <p>Чёрный берет, две серебристые косы и кремовая блуза с тёмной лентой у воротника.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#161522" aria-hidden="true"></span><span>Берет<small>#161522</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#DDD5E4" aria-hidden="true"></span><span>Волосы<small>#DDD5E4</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E8DAC9" aria-hidden="true"></span><span>Блуза<small>#E8DAC9</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-three">
+    <h3 id="koi-looks-volume-three">Том 3 · в квартире детектива</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/3/26/1" style="--zoom:181.818%;--x:-12%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Детектив · серый жилет" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 26 · стр. 1 ↗</span>
+        </a>
+        <h4>Детектив · серый жилет</h4>
+        <p>Седые волосы зачёсаны назад. Серый жилет, белая рубашка с подвёрнутыми рукавами и тёмный галстук.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#D2CEC6" aria-hidden="true"></span><span>Волосы<small>#D2CEC6</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#88878C" aria-hidden="true"></span><span>Жилет<small>#88878C</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#EEE5DF" aria-hidden="true"></span><span>Рубашка<small>#EEE5DF</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#25232A" aria-hidden="true"></span><span>Галстук<small>#25232A</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/3/26/2" style="--zoom:192.308%;--x:-47%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · светлая толстовка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 26 · стр. 2 ↗</span>
+        </a>
+        <h4>Макото · светлая толстовка</h4>
+        <p>Светлая толстовка и серо-голубые джинсы. Тёплый свет квартиры уводит ткань в бежево-розовый оттенок.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E3D6CC" aria-hidden="true"></span><span>Толстовка<small>#E3D6CC</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#B5A8A8" aria-hidden="true"></span><span>Тени ткани<small>#B5A8A8</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#74828E" aria-hidden="true"></span><span>Джинсы<small>#74828E</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-four">
+    <h3 id="koi-looks-volume-four">Том 4 · чёрный, белый и графит</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/35/3" style="--zoom:156.250%;--x:-2%;--y:-59%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · чёрная футболка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 35 · стр. 3 ↗</span>
+        </a>
+        <h4>Макото · чёрная футболка</h4>
+        <p>Простая чёрная футболка со светлой окантовкой круглого ворота.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#17171B" aria-hidden="true"></span><span>Футболка<small>#17171B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E5DDE0" aria-hidden="true"></span><span>Окантовка<small>#E5DDE0</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/35/13" style="--zoom:185.185%;--x:-45%;--y:-1%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Элизабет · чёрное платье с бантом" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 35 · стр. 13 ↗</span>
+        </a>
+        <h4>Элизабет · чёрное платье с бантом</h4>
+        <p>Чёрное двубортное платье с белыми пуговицами и крупным светлым бантом у воротника.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#1D1A25" aria-hidden="true"></span><span>Платье<small>#1D1A25</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E7E3EB" aria-hidden="true"></span><span>Бант<small>#E7E3EB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#D9D3E1" aria-hidden="true"></span><span>Волосы<small>#D9D3E1</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/36/7" style="--zoom:200.000%;--x:-50%;--y:-2%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Очки и высокий ворот" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 36 · стр. 7 ↗</span>
+        </a>
+        <h4>Очки и высокий ворот</h4>
+        <p>Пепельно-каштановые волосы, тонкая оправа и дымчато-серый верх с высоким воротом.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#A2928D" aria-hidden="true"></span><span>Волосы<small>#A2928D</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#A5B3CF" aria-hidden="true"></span><span>Глаза<small>#A5B3CF</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#37323E" aria-hidden="true"></span><span>Оправа<small>#37323E</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#77727B" aria-hidden="true"></span><span>Ворот<small>#77727B</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/4/36/12" style="--zoom:212.766%;--x:-53%;--y:-2.5%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · жилет с белой отделкой" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 36 · стр. 12 ↗</span>
+        </a>
+        <h4>Макото · жилет с белой отделкой</h4>
+        <p>Чёрный жилет с белой окантовкой поверх светлой рубашки. Серые брюки поддерживают контраст верхней части.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#17161D" aria-hidden="true"></span><span>Жилет<small>#17161D</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#E9E5EC" aria-hidden="true"></span><span>Рубашка<small>#E9E5EC</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#87858D" aria-hidden="true"></span><span>Брюки<small>#87858D</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+  <section class="koi-looks-group" aria-labelledby="koi-looks-volume-five">
+    <h3 id="koi-looks-volume-five">Том 5 · ночь и финал</h3>
+    <ul class="koi-looks-deck">
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/44/14" style="--zoom:188.679%;--x:-46%;--y:-1.5%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико · тёмный верх ночью" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 44 · стр. 14 ↗</span>
+        </a>
+        <h4>Юкико · тёмный верх ночью</h4>
+        <p>Тёмный облегающий верх, серебристые волосы и холодные отблески ночного неба на ткани.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#272637" aria-hidden="true"></span><span>Ткань<small>#272637</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#5D5B78" aria-hidden="true"></span><span>Блики ткани<small>#5D5B78</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#DCD7E5" aria-hidden="true"></span><span>Волосы<small>#DCD7E5</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/45/12" style="--zoom:128.205%;--x:-18%;--y:-42%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Юкико · голубая куртка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 45 · стр. 12 ↗</span>
+        </a>
+        <h4>Юкико · голубая куртка</h4>
+        <p>Короткая голубая джинсовая куртка поверх молочного топа. Дневная сцена показывает цвета ткани без ночного света.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#647C9B" aria-hidden="true"></span><span>Деним<small>#647C9B</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#F3EDF0" aria-hidden="true"></span><span>Топ<small>#F3EDF0</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#DCD6E3" aria-hidden="true"></span><span>Волосы<small>#DCD6E3</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/46/6" style="--zoom:131.579%;--x:-11%;--y:-1%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Ай · кремовый трикотаж" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 46 · стр. 6 ↗</span>
+        </a>
+        <h4>Ай · кремовый трикотаж</h4>
+        <p>Кремовый трикотаж с выраженной резинкой, медные волосы и зелёные глаза.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E6CBB7" aria-hidden="true"></span><span>Трикотаж<small>#E6CBB7</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#C9845F" aria-hidden="true"></span><span>Волосы<small>#C9845F</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#899E6C" aria-hidden="true"></span><span>Глаза<small>#899E6C</small></span></li>
+        </ul>
+      </li>
+      <li class="koi-looks-card">
+        <a class="koi-looks-frame" href="#read/5/47/18" style="--zoom:105.263%;--x:-2%;--y:0%;--ratio:1" onclick="this.closest('dialog').close()">
+          <img alt="Макото · светлая футболка" loading="lazy" decoding="async">
+          <span class="koi-looks-page">Гл. 47 · стр. 18 ↗</span>
+        </a>
+        <h4>Макото · светлая футболка</h4>
+        <p>На финальном крупном плане светлая футболка, тёмно-синие волосы и приглушённые голубые глаза.</p>
+        <ul class="koi-looks-palette">
+          <li><span class="koi-looks-swatch" style="--swatch:#E7D9CB" aria-hidden="true"></span><span>Футболка<small>#E7D9CB</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#2A3855" aria-hidden="true"></span><span>Волосы<small>#2A3855</small></span></li>
+          <li><span class="koi-looks-swatch" style="--swatch:#698CA5" aria-hidden="true"></span><span>Глаза<small>#698CA5</small></span></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</div>
+</template>
+<script id="koi-data" src="pages/koi-goku-no-toshi/chapters.js"></script>
 <script>
-const book = new URLSearchParams(location.search).get('manga') === 'happiness' ? 'happiness' : 'asuperu';
+const requestedBook = new URLSearchParams(location.search).get('manga');
+const book = ['happiness', 'koi'].includes(requestedBook) ? requestedBook : 'asuperu';
 const editing = book === 'happiness' && (location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname));
-const data = book === 'happiness' ? window.happinessData : JSON.parse(document.getElementById('reader-data').textContent);
+const data = book === 'koi' ? window.koiData : book === 'happiness' ? window.happinessData : JSON.parse(document.getElementById('reader-data').textContent);
 const chapters = data.chapters;
 const $ = id => document.getElementById(id);
 const make = (tag, name, text) => {
@@ -495,6 +1153,31 @@ const make = (tag, name, text) => {
   if (text) node.textContent = text;
   return node;
 };
+if (book === 'koi') {
+  $('book-title').textContent = 'Город - Любовная тюрьма';
+  $('book-original').textContent = 'Koi Goku no Toshi';
+  $('color-tab').hidden = !data.artworks.length;
+  const dialog = $('looks');
+  dialog.replaceChildren($('koi-looks').content.cloneNode(true));
+  dialog.setAttribute('aria-labelledby', 'looks-name');
+  dialog.addEventListener('toggle', () => {
+    if (!dialog.open) return;
+    for (const image of dialog.querySelectorAll('.koi-looks-frame img')) {
+      if (image.hasAttribute('src')) continue;
+      const frame = image.closest('a');
+      const [, volume, chapterNumber, pageNumber] = frame.getAttribute('href').split('/');
+      const chapter = chapters[index.get(volume + ':' + chapterNumber)];
+      const page = Number(pageNumber);
+      if (!chapter?.pages[page - 1]) {
+        frame.remove();
+        continue;
+      }
+      const source = frame.querySelector('.koi-looks-source');
+      if (source) source.hidden = canReadInColor(chapter, page);
+      image.src = hasColorVersion(chapter, page) ? colorPath(chapter, page) : imagePath(chapter, page);
+    }
+  });
+}
 if (book === 'happiness') {
   $('book-title').textContent = 'Счастье';
   $('book-original').textContent = 'Happiness';
@@ -504,7 +1187,7 @@ if (book === 'happiness') {
   $('looks').addEventListener('toggle', () => {
     if (!$('looks').open) return;
     for (const img of $('looks').querySelectorAll('img[data-page]')) {
-      const chapter = chapters.find(ch => +ch.volume === 1 && +ch.chapter === Number(img.dataset.chapter || 1));
+      const chapter = chapters.find(ch => +ch.volume === Number(img.dataset.volume || 1) && +ch.chapter === Number(img.dataset.chapter || 1));
       const page = Number(img.dataset.page);
       const url = hasColorVersion(chapter,page) ? colorPath(chapter,page) : imagePath(chapter,page);
       if (!img.hasAttribute('src')) img.src = url;
@@ -515,12 +1198,27 @@ const settingKey = key => (key === 'theme' ? 'asuperu' : book) + ':' + key;
 const readSetting = key => { try { return localStorage.getItem(settingKey(key)); } catch { return null; } };
 const saveSetting = (key, value) => { try { localStorage.setItem(settingKey(key), value); } catch {} };
 const link = (c, p) => '#read/' + chapters[c].volume + '/' + chapters[c].chapter + '/' + p;
-const imagePath = (chapter, page) => chapter.folder + '/' + encodeURIComponent(chapter.pages[page - 1]);
-const hasColorVersion = (chapter, page) => chapter.colorPages?.includes(page) ?? false;
-const canReadInColor = (chapter, page) => hasColorVersion(chapter, page) || chapter.originalColorPages?.includes(page);
-const colorPath = (chapter, page) => chapter.colorFolder
-  ? chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg'
-  : chapter.folder + '/color/' + chapter.pages[page - 1];
+const koiMediaPrefix = '';
+const unavailableImage = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22700%22%20height%3D%221050%22%20viewBox%3D%220%200%20700%201050%22%3E%3Crect%20width%3D%22700%22%20height%3D%221050%22%20fill%3D%22%23e8e6e3%22%2F%3E%3Ctext%20x%3D%22350%22%20y%3D%22525%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%20fill%3D%22%2342413f%22%20font-family%3D%22sans-serif%22%20font-size%3D%2229%22%3E%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%B0%3C%2Ftext%3E%3C%2Fsvg%3E';
+const unavailablePage = (chapter, page) => book === 'koi' && Boolean(chapter.unavailablePages?.includes(page));
+const partialColorPage = (chapter, page) => !unavailablePage(chapter, page) && Boolean(chapter.partialColorPages?.includes(page));
+const koiMediaPath = path => koiMediaPrefix + path;
+const imagePath = (chapter, page) => {
+  if (unavailablePage(chapter, page)) return unavailableImage;
+  const path = chapter.folder + '/' + encodeURIComponent(chapter.pages[page - 1]);
+  return book === 'koi' ? koiMediaPath(path) : path;
+};
+const hasColorVersion = (chapter, page) => !unavailablePage(chapter, page) && (chapter.colorPages?.includes(page) ?? false);
+const canReadInColor = (chapter, page) => !unavailablePage(chapter, page) && (hasColorVersion(chapter, page) || chapter.originalColorPages?.includes(page));
+const colorPath = (chapter, page) => {
+  if (unavailablePage(chapter, page)) return unavailableImage;
+  if (book === 'koi') {
+    return koiMediaPath(chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg');
+  }
+  return chapter.colorFolder
+    ? chapter.colorFolder + '/' + String(page).padStart(3, '0') + '.svg'
+    : chapter.folder + '/color/' + chapter.pages[page - 1];
+};
 const index = new Map(chapters.map((chapter, c) => [chapter.volume + ':' + chapter.chapter, c]));
 const artworks = new Map(data.artworks.map(art => [art.volume + ':' + art.chapter + ':' + art.page, art]));
 let active = { c: 0, p: 1 };
@@ -720,7 +1418,8 @@ function drawEdition(chapter, page, title) {
     : enabled && right !== 'original' ? $('page-color-single') : null;
 
   const original = $('page-image');
-  original.alt = title + ', страница ' + page;
+  original.alt = title + ', страница ' + page + (unavailablePage(chapter, page) ? ' · Страница недоступна' : '');
+  $('partial-color-note').hidden = !enabled || !partialColorPage(chapter, page) || (mode === 'single' && right === 'original');
   singleFallback = currentColorImage === $('page-color-single') ? imagePath(chapter, page) : null;
   updateImage(original, singleFallback ? null :
     left === 'original' ? imagePath(chapter, page) : colorPath(chapter, page, left));
