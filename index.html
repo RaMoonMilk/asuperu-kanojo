@@ -123,7 +123,7 @@ body.focus-read #editor{display:none}
   .reading>#dock{inset:auto 0 0;height:82px}
   .reading>.stage{grid-row:1;padding:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;outline:none}
   .reading>.stage.zoomed{touch-action:manipulation;overscroll-behavior:auto}
-  .stage.width .pages{padding-bottom:50dvh}
+  .stage.width .pages{padding-bottom:20dvh}
   .stage img{-webkit-touch-callout:none}
   body:not(.focus-read) .mobile-ui{display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}
   .mobile-ui button,.mobile-ui a,#sheet button,#sheet a{border:0;min-height:44px;min-width:44px;display:flex;
@@ -181,7 +181,7 @@ body.focus-read #editor{display:none}
     left:calc(var(--left) + var(--short)/2);top:calc(var(--top) + var(--wide)/2);
     transform:translate(-50%,-50%) rotate(var(--angle));transform-origin:center}
   body[data-turn] #reader{width:var(--wide);height:var(--short)!important}
-  body[data-turn] .stage.width .pages{padding-bottom:calc(var(--short)/2)}
+  body[data-turn] .stage.width .pages{padding-bottom:calc(var(--short)/5)}
   body[data-turn] #sheet[open],body[data-turn] #looks[open]{
     width:min(560px,calc(var(--wide) - 24px));max-width:none;max-height:calc(var(--short) - 20px);
     padding:10px 18px 16px;border-radius:20px}
